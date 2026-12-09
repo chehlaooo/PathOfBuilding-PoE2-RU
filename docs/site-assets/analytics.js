@@ -3,7 +3,7 @@
 (() => {
   // Replace only with the GA4 web-stream ID owned by the project author.
   const measurementId = 'G-RJD35VBT5C';
-  const host = 'chehlao1989-oss.github.io';
+  const host = 'chehlaooo.github.io';
   const path = '/PathOfBuilding-PoE2-RU/';
   const location = window.location;
   if (!/^G-[A-Z0-9]+$/.test(measurementId)) return;
@@ -52,7 +52,7 @@
       return;
     }
     if (url.origin !== 'https://github.com' ||
-        !url.pathname.startsWith('/chehlao1989-oss/PathOfBuilding-PoE2-RU/releases/download/') ||
+        !url.pathname.startsWith('/chehlaooo/PathOfBuilding-PoE2-RU/releases/download/') ||
         !url.pathname.endsWith('.zip')) return;
     const button = link.closest('.hero') ? 'hero' : link.closest('.download-section') ? 'footer' : 'other';
     const filename = url.pathname.split('/').pop();
