@@ -4,25 +4,35 @@
 -- Item DB control.
 --
 local utf8 = require("lua-utf8")
+local function localeItemName(item)
+	if not UILocale or UILocale.language ~= "ru" then return item.name end
+	local title = UILocale.itemTitle(item)
+	local base = UILocale.itemBaseName(item.baseName, item.title)
+	if not title or title == "" then return base or item.name end
+	return title .. (base and base ~= title and ", " .. base or "")
+end
+
 local pairs = pairs
 local ipairs = ipairs
 local t_insert = table.insert
 local m_max = math.max
 local m_floor = math.floor
-local russianTypeLabels = LoadModule("Data/Locale/item_filter_ru")
-local shortRussianTypeLabels = {
-	["One Handed Melee"] = "Одноручн. (ближ. бой)",
-	["Two Handed Melee"] = "Двуручн. (ближ. бой)",
-}
-local filterKeys = { "slot", "type", "sort", "league", "requirement", "obtainable", "searchMode" }
-local function localizedOptionLabel(option)
-	local label = type(option) == "table" and option.label or option
-	return StripEscapes(UILocale.translate(label))
-end
 
 
-local ItemDBClass = newClass("ItemDBControl", "ListControl", function(self, anchor, rect, itemsTab, db, dbType)
-	self.ListControl(anchor, rect, 16, "VERTICAL", false)
+---@class ItemDBControl: ListControl
+local ItemDBClass = newClass("ItemDBControl", "ListControl")
+
+---@class ItemDBData
+---@field list table<string, Item>
+---@field loading boolean?
+
+---@param anchor Anchor?
+---@param rect Rect?
+---@param itemsTab ItemsTab
+---@param db ItemDBData
+---@param dbType "RARE"|"UNIQUE"
+function ItemDBClass:ItemDBControl(anchor, rect, itemsTab, db, dbType)
+	self:ListControl(anchor, rect, 16, "VERTICAL", false)
 	self.itemsTab = itemsTab
 	self.db = db
 	self.dbType = dbType
@@ -39,65 +49,35 @@ local ItemDBClass = newClass("ItemDBControl", "ListControl", function(self, anch
 	self.typeList = { "Any type", "Armour", "Jewellery", "One Handed Melee", "Two Handed Melee" }
 	self.slotList = { "Any slot", "Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boots", "Amulet", "Ring", "Belt", "Jewel" }
 	local baseY = dbType == "RARE" and -22 or -62
-	self.controls.slot = new("DropDownControl", {"BOTTOMLEFT",self,"TOPLEFT"}, {0, baseY, 179, 18}, self.slotList, function(index, value)
+	self.controls.slot = new("DropDownControl"):DropDownControl({ "BOTTOMLEFT", self, "TOPLEFT" }, { 0, baseY, 179, 18 }, self.slotList, function(index, value)
 		self.listBuildFlag = true
 	end)
-	self.controls.type = new("DropDownControl", {"LEFT",self.controls.slot,"RIGHT"}, {2, 0, 179, 18}, nil, function(index, value)
+	self.controls.type = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.slot, "RIGHT" }, { 2, 0, 179, 18 }, self.typeList, function(index, value)
 		self.listBuildFlag = true
 	end)
 	if dbType == "UNIQUE" then
-		self.controls.sort = new("DropDownControl", {"BOTTOMLEFT",self,"TOPLEFT"}, {0, baseY + 20, 179, 18}, self.sortDropList, function(index, value)
+		self.controls.sort = new("DropDownControl"):DropDownControl({ "BOTTOMLEFT", self, "TOPLEFT" }, { 0, baseY + 20, 179, 18 }, self.sortDropList, function(index, value)
 			self:SetSortMode(value.sortMode)
 		end)
-		self.controls.league = new("DropDownControl", {"LEFT",self.controls.sort,"RIGHT"}, {2, 0, 179, 18}, self.leagueList, function(index, value)
+		self.controls.league = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.sort, "RIGHT" }, { 2, 0, 179, 18 }, self.leagueList, function(index, value)
 			self.listBuildFlag = true
 		end)
-		self.controls.requirement = new("DropDownControl", {"LEFT",self.controls.sort,"BOTTOMLEFT"}, {0, 11, 179, 18}, { "Any requirements", "Current level", "Current attributes", "Current useable" }, function(index, value)
+		self.controls.requirement = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.sort, "BOTTOMLEFT" }, { 0, 11, 179, 18 }, { "Any requirements", "Current level", "Current attributes", "Current useable" }, function(index, value)
 			self.listBuildFlag = true
 		end)
-		self.controls.obtainable = new("DropDownControl", {"LEFT",self.controls.requirement,"RIGHT"}, {2, 0, 179, 18}, { "Obtainable", "Any source", "Unobtainable", "Vendor Recipe", "Upgraded", "Boss Item", "Corruption"}, function(index, value)
+		self.controls.obtainable = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.requirement, "RIGHT" }, { 2, 0, 179, 18 }, { "Obtainable", "Any source", "Unobtainable", "Vendor Recipe", "Upgraded", "Boss Item", "Corruption" }, function(index, value)
 			self.listBuildFlag = true
 		end)
 	end
-	self.controls.search = new("EditControl", {"BOTTOMLEFT",self,"TOPLEFT"}, {0, -2, 258, 18}, "", "Search", "%c", 100, function()
+	self.controls.search = new("EditControl"):EditControl({ "BOTTOMLEFT", self, "TOPLEFT" }, { 0, -2, 258, 18 }, "", "Search", "%c", 100, function()
 		self.listBuildFlag = true
 	end, nil, nil, true)
-	self.controls.searchMode = new("DropDownControl", {"LEFT",self.controls.search,"RIGHT"}, {2, 0, 100, 18}, { "Anywhere", "Names", "Modifiers" }, function(index, value)
+	self.controls.searchMode = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.search, "RIGHT" }, { 2, 0, 100, 18 }, { "Anywhere", "Names", "Modifiers" }, function(index, value)
 		self.listBuildFlag = true
 	end)
-	for _, key in ipairs(filterKeys) do
-		local dropdown = self.controls[key]
-		if dropdown then
-			dropdown.fitSelectedLabel = true
-			dropdown.droppedLabelPadding = 28
-			dropdown.maxDroppedWidth = 480
-			dropdown.localizedSearchAccessor = localizedOptionLabel
-		end
-	end
 	self:BuildSortOrder()
-	self:UpdateTypeLabels()
 	self.listBuildFlag = true
-end)
-
-function ItemDBClass:UpdateTypeLabels()
-	local entries = {}
-	local russian = UILocale.language == "ru"
-	for index, typeKey in ipairs(self.typeList) do
-		entries[index] = {
-			label = russian and (russianTypeLabels[typeKey] or UILocale.translate(typeKey)) or typeKey,
-			selectedLabel = russian and shortRussianTypeLabels[typeKey] or nil,
-			searchFilter = typeKey,
-		}
-	end
-	self.controls.type:SetList(entries)
-	for _, key in ipairs(filterKeys) do
-		local dropdown = self.controls[key]
-		if dropdown then
-			dropdown:CheckDroppedWidth(true)
-			dropdown:UpdateSearch()
-		end
-	end
-	self.typeLabelLanguage = UILocale.language
+	return self
 end
 
 function ItemDBClass:LoadLeaguesAndTypes()
@@ -118,7 +98,6 @@ function ItemDBClass:LoadLeaguesAndTypes()
 		t_insert(self.typeList, type)
 	end
 	self.leaguesAndTypesLoaded = true
-	self:UpdateTypeLabels()
 end
 
 function ItemDBClass:DoesItemMatchFilters(item)
@@ -185,43 +164,36 @@ function ItemDBClass:DoesItemMatchFilters(item)
 		local found = false
 		local mode = self.controls.searchMode.selIndex
 		if mode == 1 or mode == 2 then
-			local err, match = PCall(string.matchOrPattern, item.name:lower(), searchStr)
-			found = not err and match
-			local label = UILocale.itemName(item)
-			if not found and label ~= item.name then
-				err, match = PCall(string.matchOrPattern, utf8.lower(label), searchStr)
-				found = not err and match
+			local err, match = PCall(string.matchOrPattern, utf8.lower(item.name .. " " .. localeItemName(item)), searchStr)
+			if not err and match then
+				found = true
 			end
 		end
 		if mode == 1 or mode == 3 then
-			local function matchesModifier(line)
-				local err, match = PCall(string.matchOrPattern, line.line:lower(), searchStr)
-				if not err and match then return true end
-				local localized = UILocale.itemModifier(line.line, line, item)
-				if localized == line.line then return false end
-				err, match = PCall(string.matchOrPattern, utf8.lower(localized), searchStr)
-				return not err and match
-			end
 			for _, line in pairs(item.enchantModLines) do
-				if matchesModifier(line) then
+				local err, match = PCall(string.matchOrPattern, line.line:lower(), searchStr)
+				if not err and match then
 					found = true
 					break
 				end
 			end
 			for _, line in pairs(item.runeModLines) do
-				if matchesModifier(line) then
+				local err, match = PCall(string.matchOrPattern, line.line:lower(), searchStr)
+				if not err and match then
 					found = true
 					break
 				end
 			end
 			for _, line in pairs(item.implicitModLines) do
-				if matchesModifier(line) then
+				local err, match = PCall(string.matchOrPattern, line.line:lower(), searchStr)
+				if not err and match then
 					found = true
 					break
 				end
 			end
 			for _, line in pairs(item.explicitModLines) do
-				if matchesModifier(line) then
+				local err, match = PCall(string.matchOrPattern, line.line:lower(), searchStr)
+				if not err and match then
 					found = true
 					break
 				end
@@ -288,10 +260,11 @@ function ItemDBClass:ListBuilder()
 		local useFullDPS = self.sortDetail.stat == "FullDPS"
 		local start = GetTime()
 		local calcFunc, calcBase = self.itemsTab.build.calcsTab:GetMiscCalculator(self.build)
+		local weaponSet = self.itemsTab.build.calcsTab.mainEnv and self.itemsTab.build.calcsTab.mainEnv.weaponSet or (self.itemsTab.activeItemSet.useSecondWeaponSet and 2 or 1)
 		for itemIndex, item in ipairs(list) do
 			item.measuredPower = nil
 			for slotName, slot in pairs(self.itemsTab.slots) do
-				if self.itemsTab:IsItemValidForSlot(item, slotName) and not slot.inactive and (not slot.weaponSet or slot.weaponSet == (self.itemsTab.activeItemSet.useSecondWeaponSet and 2 or 1)) then
+				if self.itemsTab:IsItemValidForSlot(item, slotName) and not slot.inactive and (not slot.weaponSet or slot.weaponSet == weaponSet) then
 					local output = calcFunc(item.base.flask and { toggleFlask = item } or item.base.charm and { toggleCharm = item } or { repSlotName = slotName, repItem = item }, useFullDPS)
 					local measuredPower = data.powerStatList.GetFromOutput(output, self.sortDetail)
 					item.measuredPower = item.measuredPower and m_max(item.measuredPower, measuredPower) or measuredPower
@@ -300,7 +273,7 @@ function ItemDBClass:ListBuilder()
 			item.measuredPower = item.measuredPower or -math.huge
 			local now = GetTime()
 			if now - start > 50 then
-				self.defaultText = "^7"..UILocale.format("Sorting... (%d%%)", m_floor(itemIndex / #list * 100))
+				self.defaultText = "^7Sorting... ("..m_floor(itemIndex/#list*100).."%)"
 				coroutine.yield()
 				start = now
 			end
@@ -334,10 +307,6 @@ function ItemDBClass:ListBuilder()
 end
 
 function ItemDBClass:Draw(viewPort)
-	if self.typeLabelLanguage ~= UILocale.language then
-		self:UpdateTypeLabels()
-		self.listBuildFlag = true
-	end
 	if self.itemsTab.build.outputRevision ~= self.listOutputRevision then
 		self.listBuildFlag = true
 	end
@@ -365,8 +334,8 @@ function ItemDBClass:Draw(viewPort)
 end
 
 function ItemDBClass:GetRowValue(column, index, item)
-	if column == 1 then
-		return colorCodes[item.rarity] .. UILocale.itemName(item)
+	if item and column == 1 then
+		return colorCodes[item.rarity] .. localeItemName(item)
 	end
 end
 
@@ -387,7 +356,7 @@ end
 function ItemDBClass:OnSelClick(index, item, doubleClick)
 	if IsKeyDown("CTRL") then
 		-- Add item
-		local newItem = new("Item", item.raw)
+		local newItem = new("Item"):Item(item.raw)
 		newItem:NormaliseQuality()
 		self.itemsTab:AddItem(newItem, true)
 
@@ -412,7 +381,12 @@ function ItemDBClass:OnSelClick(index, item, doubleClick)
 		self.itemsTab:AddUndoState()
 		self.itemsTab.build.buildFlag = true
 	elseif doubleClick then
+		-- disallow dragging after double click since the window can jump when
+		-- the display item tooltip is created, which might cause the drag item
+		-- to get stuck to the cursor
+		self.selDragging = false
 		self.itemsTab:CreateDisplayItemFromRaw(item.raw, true)
+		return false
 	end
 end
 

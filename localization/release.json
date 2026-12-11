@@ -1,16 +1,20 @@
 {
-  "tag": "v0.23.1-ru.1-beta.5",
-  "ruVersion": "0.23.1-ru.1-beta.5",
-  "pobVersion": "0.23.1",
-  "gameVersion": "0.5.5g",
-  "steamBuildId": 26650308,
+  "tag": "v0.24.0-ru.1-beta.1",
+  "ruVersion": "0.24.0-ru.1-beta.1",
+  "pobVersion": "0.24.0",
+  "gameVersion": "1.0",
+  "steamBuildId": 27312575,
   "upstream": "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2",
-  "upstreamCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
-  "unicodeRuntime": "https://github.com/woolkingx/PathOfBuilding-PoE2-i18n/releases/tag/v0.1.0",
-  "unicodeRuntimeCommit": "8cb176392b923627c42879e6af17d27d4806a4a4",
-  "font": "Liberation Sans 2.1.5",
-  "buildDate": "2026-11-25",
+  "upstreamCommit": "b9e4a10212dead152ee8e8227425c417513f821c",
+  "gameDataSources": {
+    "gems": "cc18990ed01454c4a39a4fa7dc32c18097ce5e0a",
+    "uniques": "21f0db41a8c65280621b77582288665ee0c56fbb"
+  },
+  "repository": "chehlaooo/PathOfBuilding-PoE2-RU",
   "prerelease": true,
-  "archiveRoot": "PoB2-RU-0.23.1-ru.1-beta.5",
-  "archiveName": "PoB2-RU-0.23.1-ru.1-beta.5-Windows.zip"
+  "buildDate": "2026-12-11",
+  "fontSha256": "21c15363eb66c733130b42450c5ec8b21396aa60d10f18017a03fa6d2618fdf9",
+  "archiveRoot": "PoB2-RU-0.24.0-ru.1-beta.1",
+  "archiveName": "PoB2-RU-0.24.0-ru.1-beta.1-Windows.zip",
+  "limitations": "First public beta for PoE2 1.0; data and selected backports, not full upstream0.25 application; some mechanics unsupported and some item data inherited."
 }

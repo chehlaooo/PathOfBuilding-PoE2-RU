@@ -61,7 +61,7 @@ def main() -> None:
     with ZipFile(archive, "w", ZIP_DEFLATED, compresslevel=6) as zipped:
         for entry in sorted(entries, key=lambda e: e["path"]):
             name = folder_name + "/" + entry["path"]
-            info = ZipInfo(name, (2026, 11, 18, 0, 0, 0))
+            info = ZipInfo(name, (2026, 12, 11, 0, 0, 0))
             info.compress_type = ZIP_DEFLATED
             info.external_attr = 0o100644 << 16
             zipped.writestr(info, (target / entry["path"]).read_bytes())

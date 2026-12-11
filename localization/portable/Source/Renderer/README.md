@@ -1,0 +1,3 @@
+Renderer source provenance
+
+Base: PathOfBuildingCommunity/PathOfBuilding-SimpleGraphic commit c062b29, plus woolkingx/PathOfBuilding-PoE2-i18n simplegraphic overlay commit8cb176392b923627c42879e6af17d27d4806a4a4 and supplied alpha/DirectWrite modifications. Original advances preserved, grayscale text brightness0.82. Existing extended Lua runtime retained. Supplied SimpleGraphic.dll SHA25621c15363eb66c733130b42450c5ec8b21396aa60d10f18017a03fa6d2618fdf9. Recompilation may have different PE debug metadata; byte-identical native rebuild is not claimed. See root LICENSE-i18n.md and font OFL notice.

@@ -3,8 +3,8 @@
 -- Active Strength skill gems
 -- Skill data (c) Grinding Gear Games
 --
-local skills, mod, flag, skill = ...
-
+return function(skills, mod, flag, skill)
+---@cast mod SkillModFunction
 #skill AncestralCryPlayer
 #set AncestralCryPlayer
 #flags warcry area duration
@@ -493,7 +493,7 @@ statMap = {
 },
 #mods
 #set HeraldOfBloodExplosionPlayer
-#flags
+#flags attack area
 #mods
 #skillEnd
 
@@ -1091,7 +1091,6 @@ statMap = {
 		mod("Speed", "INC", nil, ModFlag.Cast, 0, { type = "PerStat", stat = "TotemsSummoned" }),
 	},
 },
-#baseMod mod("ActiveTotemLimit", "OVERRIDE", 2) -- Should fix to take from active part of gem
 #mods
 #skillEnd
 
@@ -1300,3 +1299,4 @@ statMap = {
 #flags minion
 #mods
 #skillEnd
+end

@@ -1,6 +1,6 @@
 local json = require("dkjson")
 local update = {}
-local repository = "chehlao1989-oss/PathOfBuilding-PoE2-RU"
+local repository = "chehlaooo/PathOfBuilding-PoE2-RU"
 local base = "https://github.com/" .. repository .. "/releases/download/"
 
 local function parts(tag)

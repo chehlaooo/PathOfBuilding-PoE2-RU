@@ -4,10 +4,22 @@
 -- Section control used in the Calcs tab
 --
 local t_insert = table.insert
+local m_max = math.max
+local m_min = math.min
 
-local CalcSectionClass = newClass("CalcSectionControl", "Control", "ControlHost", function(self, calcsTab, width, id, group, colour, subSection, updateFunc)
-	self.Control(calcsTab, {0, 0, width, 0})
-	self.ControlHost()
+---@class CalcSectionControl: Control, ControlHost
+local CalcSectionClass = newClass("CalcSectionControl", "Control", "ControlHost")
+
+---@param calcsTab CalcsTab
+---@param width any
+---@param id any
+---@param group any
+---@param colour any
+---@param subSection any
+---@param updateFunc any
+function CalcSectionClass:CalcSectionControl(calcsTab, width, id, group, colour, subSection, updateFunc)
+	self:Control(nil, {0, 0, width, 0})
+	self:ControlHost()
 	self.calcsTab = calcsTab
 	self.id = id
 	self.group = group
@@ -23,7 +35,9 @@ local CalcSectionClass = newClass("CalcSectionControl", "Control", "ControlHost"
 
 		for _, data in ipairs(subSec.data) do
 			for _, colData in ipairs(data) do
+				colData.calcSection = self
 				if colData.control then
+					self.hasControls = true
 					-- Add control to the section's control list and set show/hide function
 					self.controls[colData.controlName] = colData.control
 					colData.control.shown = function()
@@ -33,7 +47,7 @@ local CalcSectionClass = newClass("CalcSectionControl", "Control", "ControlHost"
 			end
 		end
 		subSec.collapsed = subSec.defaultCollapsed
-		self.controls["toggle"..i] = new("ButtonControl", {"TOPRIGHT",self,"TOPRIGHT"}, {-3, -13 + (16 * i), 16, 16}, function()
+		self.controls["toggle" .. i] = new("ButtonControl"):ButtonControl({ "TOPRIGHT", self, "TOPRIGHT" }, { -3, -13 + (16 * i), 16, 16 }, function()
 			return subSec.collapsed and "+" or "-"
 		end, function()
 			subSec.collapsed = not subSec.collapsed
@@ -49,10 +63,23 @@ local CalcSectionClass = newClass("CalcSectionControl", "Control", "ControlHost"
 			end
 		end
 	end
-	self.shown = function()
-		return self.enabled
+	self.controls.popOut = new("ButtonControl"):ButtonControl({ "TOPRIGHT", self, "TOPRIGHT" }, { -22, 3, 16, 16 }, "^", function()
+		self:ToggleOverlay()
+	end)
+	self.controls.popOut.shown = function()
+		return self.enabled and not self.isOverlay and not self.hasControls
 	end
-end)
+	self.isOverlay = false
+	self.overlayX = 320
+	self.overlayY = 50
+	self.dragging = false
+	self.dragOffX = 0
+	self.dragOffY = 0
+	self.shown = function()
+		return self.enabled and not self.isOverlay
+	end
+	return self
+end
 
 function CalcSectionClass:IsMouseOver()
 	if not self:IsShown() then
@@ -84,119 +111,94 @@ function CalcSectionClass:IsMouseOver()
 	return mOver
 end
 
-local function layoutHeading(subSec, actor, width, top)
-	local title = UILocale.translate(subSec.label .. ":")
-	local titleWidth = UILocale.measureRaw(16, "VAR BOLD", title)
-	local titleText, titleLines = UILocale.wrap(subSec, title, 16, "VAR BOLD", width)
-	local heading = { title = titleText, y = top, height = titleLines * 16 + 6 }
-	if subSec.data.extra then
-		local summary = "^7"..formatCalcStr(UILocale.translate(subSec.data.extra), actor)
-		local summaryWidth = DrawStringWidth(14, "VAR", summary)
-		if titleLines == 1 and titleWidth + 6 + summaryWidth <= width then
-			heading.summaryX = 4 + titleWidth + 6
-			heading.summaryY = top + 4
-			heading.summary = UILocale.translate(summary)
-		else
-			local text, lines = UILocale.wrap(subSec.data, summary, 14, "VAR", width)
-			heading.summaryX = 4
-			heading.summaryY = top + titleLines * 16 + 3
-			heading.summary = text
-			heading.height = heading.height + lines * 14
+-- Keep translated labels inside the same geometry used for drawing and hit tests.
+function CalcSectionClass:PrepareTextLayout(width)
+	local localized = UILocale and UILocale.language == "ru"
+	self.labelWidth = math.min(260, math.max(126, math.floor(self.calcsTab.colWidth * 0.58)))
+	local actor = self.calcsTab.calcsEnv and (self.calcsTab.input.showMinion and self.calcsTab.calcsEnv.minion or self.calcsTab.calcsEnv.player)
+	for _, subSec in ipairs(self.subSection) do
+		subSec.layoutHeaderHeight = 22
+		subSec.layoutTitle, subSec.layoutExtra = nil, nil
+		if localized then
+			subSec.titleWrap = subSec.titleWrap or {}
+			local titleLines
+			subSec.layoutTitle, titleLines = UILocale.wrap(subSec.titleWrap, (subSec.label or "")..":", 16, "VAR BOLD", width - 48)
+			subSec.layoutHeaderHeight = math.max(22, titleLines * 18 + 4)
+			if subSec.data.extra and actor then
+				subSec.extraWrap = subSec.extraWrap or {}
+				local extraLines
+				subSec.layoutExtra, extraLines = UILocale.wrap(subSec.extraWrap, formatCalcStr(subSec.data.extra, actor), 16, "VAR", width - 48)
+				subSec.layoutExtraOffset = subSec.layoutHeaderHeight
+				subSec.layoutHeaderHeight = subSec.layoutHeaderHeight + extraLines * 18
+			end
+		end
+		subSec.layoutColumnCount = 1
+		for _, rowData in ipairs(subSec.data) do subSec.layoutColumnCount = math.max(subSec.layoutColumnCount, #rowData) end
+		for _, rowData in ipairs(subSec.data) do
+			rowData.layoutHeight = 18
+			rowData.layoutLabel = nil
+			if localized and rowData.label then
+				local lines
+				rowData.layoutLabel, lines = UILocale.wrap(rowData, rowData.label..":", 16, "VAR", self.labelWidth)
+				rowData.layoutHeight = math.max(18, lines * 18)
+			end
 		end
 	end
-	return heading
 end
 
 function CalcSectionClass:UpdateSize()
-	self.enabled = false
-	self.height = 0
-	if not self.calcsTab:CheckFlag(self) then
-		return
-	end
-
-	for _, subSec in ipairs(self.subSection) do
-		for _, row in ipairs(subSec.data) do
-			local eligible = self.calcsTab:CheckFlag(row)
-			self.enabled = self.enabled or eligible
-			row.enabled = eligible and not self.subSection[1].collapsed and not subSec.collapsed
-		end
-	end
+	self.enabled = self.calcsTab:CheckFlag(self)
 	if not self.enabled then
+		self.height = 22
 		return
 	end
-	if self.updateFunc and not self.subSection[1].collapsed then
-		self:updateFunc()
-	end
-
-	local actor = self.calcsTab.input.showMinion and self.calcsTab.calcsEnv.minion or self.calcsTab.calcsEnv.player
-	local top = 0
-	for index, subSec in ipairs(self.subSection) do
-		subSec.heading = layoutHeading(subSec, actor, self.width - 29, top)
-		self.controls["toggle"..index].y = top + 3
-		top = top + subSec.heading.height
-
-		local columns, labelWidth = 1, 0
-		for _, row in ipairs(subSec.data) do
-			if row.enabled then
-				columns = math.max(columns, #row)
-				if row.label then
-					labelWidth = math.max(labelWidth, DrawStringWidth(14, "VAR", row.label .. ":") + 12)
-				end
-			end
-		end
-		labelWidth = math.min(labelWidth, math.floor(self.width * (columns == 1 and 0.61 or 0.34)))
-		subSec.labelWidth = labelWidth
-
-		for _, row in ipairs(subSec.data) do
-			if row.enabled then
-				row.y = top
-				row.height = 18
-				if row.label then
-					local text, lines = UILocale.wrap(row, row.label .. ":", 14, "VAR", labelWidth - 10)
-					row.labelText = text
-					row.height = math.max(row.height, lines * 14 + 4)
-				end
-
-				for column, cell in ipairs(row) do
-					local valueWidth = self.width - labelWidth - 4
-					local left = math.floor(valueWidth * (column - 1) / columns)
-					local right = math.floor(valueWidth * column / columns)
-					cell.xOffset = 2 + labelWidth + left
-					cell.yOffset = top
-					cell.width = right - left
-					if cell.control then
-						local control = cell.control
-						cell.controlWidth = cell.controlWidth or control:GetProperty("width")
-						local width = math.min(cell.controlWidth, cell.width - 8)
-						if control.width ~= width then
-							control.width = width
-							if control.CheckDroppedWidth then
-								control:CheckDroppedWidth(control.enableDroppedWidth)
-							end
-						end
-						row.height = math.max(row.height, control:GetProperty("height") + 4)
-					elseif cell.format and self.calcsTab:CheckFlag(cell) then
-						local size = row.textSize or 14
-						local text = formatCalcStr(cell.format, actor, cell)
-						if cell.format == "{output:BuffList}" then text = UILocale.effectList(text) end
-						local wrapped, lines = UILocale.wrap(cell, text, size, "VAR", cell.width - 8)
-						cell.displayText = wrapped
-						row.height = math.max(row.height, lines * size + 4)
-					else
-						cell.displayText = nil
+	local x, y = self:GetPos()
+	local width = self:GetSize()
+	self:PrepareTextLayout(width)
+	self.height = 2
+	self.enabled = false
+	local yOffset = 0
+	for i, subSec in ipairs(self.subSection) do
+		self.controls["toggle"..i].y = yOffset + 3
+		local tempHeight = 0
+		yOffset = yOffset + subSec.layoutHeaderHeight
+		for _, rowData in ipairs(subSec.data) do
+			rowData.enabled = self.calcsTab:CheckFlag(rowData)
+			if rowData.enabled then
+				self.enabled = true
+				local xOffset = self.labelWidth + 8
+				for colour, colData in ipairs(rowData) do
+					colData.xOffset = xOffset
+					colData.yOffset = yOffset
+					colData.width = subSec.data.colWidth and (width - self.labelWidth - 10) / subSec.layoutColumnCount or width - self.labelWidth - 10
+					do -- display cells must fit their available width in both languages
+						colData.width = math.min(colData.width, math.max(1, (width - self.labelWidth - 10) / math.max(1, #rowData)))
 					end
+					colData.height = rowData.layoutHeight
+					xOffset = xOffset + colData.width
 				end
-				for _, cell in ipairs(row) do
-					cell.height = row.height
-				end
-				top = top + row.height
+				yOffset = yOffset + rowData.layoutHeight
+				self.height = self.height + rowData.layoutHeight
+				tempHeight = tempHeight + rowData.layoutHeight
+			end
+			if subSec.collapsed then
+				rowData.enabled = false
 			end
 		end
-		if self.subSection[1].collapsed then
-			break
+		if self.enabled and not subSec.collapsed then
+			self.height = self.height + subSec.layoutHeaderHeight
+		else
+			self.height = self.height - tempHeight + subSec.layoutHeaderHeight - 2
+			yOffset = yOffset - tempHeight - 2
 		end
 	end
-	self.height = top + 2
+	if self.enabled and not self.subSection[1].collapsed then
+		if self.updateFunc then
+			self:updateFunc()
+		end
+	else
+		self.height = self.subSection[1].layoutHeaderHeight or 22
+	end
 end
 
 function CalcSectionClass:UpdatePos()
@@ -213,7 +215,7 @@ function CalcSectionClass:UpdatePos()
 					colData.y = y + colData.yOffset
 				if colData.control then
 					colData.control.x = colData.x + 4
-					colData.control.y = colData.y + math.floor((colData.height - colData.control:GetProperty("height")) / 2)
+					colData.control.y = colData.y + colData.height/2 - colData.control.height/2
 				end
 			end
 			end
@@ -280,67 +282,35 @@ function CalcSectionClass:FormatStr(str, actor, colData)
 	return str
 end
 
+local function calcRect(viewPort, image, x, y, width, height)
+	local right = math.min(x + width, viewPort.x + viewPort.width)
+	local bottom = math.min(y + height, viewPort.y + viewPort.height)
+	x, y = math.max(x, viewPort.x), math.max(y, viewPort.y)
+	if right > x and bottom > y then DrawImage(image, x, y, right - x, bottom - y) end
+end
+
+local function calcText(viewPort, x, y, align, height, font, text)
+	local _, lines = text:gsub("\n", "")
+	local top = math.max(y, viewPort.y)
+	local bottom = math.min(y + height * (lines + 1), viewPort.y + viewPort.height)
+	if bottom <= top then return end
+	SetViewport(viewPort.x, top, viewPort.width, bottom - top)
+	DrawString(x - viewPort.x, y - top, align, height, font, text)
+	SetViewport()
+end
+
 function CalcSectionClass:Draw(viewPort, noTooltip)
 	local x, y = self:GetPos()
 	local width, height = self:GetSize()
-	if y + height <= viewPort.y or y >= viewPort.y + viewPort.height then
-		return
-	end
-	local cursorX, cursorY = GetCursorPos()
+	local actor = self.calcsTab.input.showMinion and self.calcsTab.calcsEnv.minion or self.calcsTab.calcsEnv.player
+	-- Draw border and background
 	SetDrawLayer(nil, -10)
 	SetDrawColor(self.colour)
-	DrawImage(nil, x, y, width, height)
+	calcRect(viewPort, nil, x, y, width, height)
 	SetDrawColor(0.10, 0.10, 0.10)
-	DrawImage(nil, x + 2, y + 2, width - 4, height - 4)
+	calcRect(viewPort, nil, x + 2, y + 2, width - 4, height - 4)
 
-	for _, subSec in ipairs(self.subSection) do
-		local heading = subSec.heading
-		local top = y + heading.y
-		SetDrawColor(self.colour)
-		DrawImage(nil, x + 2, top, width - 4, 2)
-		DrawImage(nil, x + 2, top + heading.height - 2, width - 4, 2)
-		local titleColor = self.calcsTab:SearchMatch(subSec.label) and colorCodes.HIGHLIGHT or "^7"
-		UILocale.drawRaw(x + 4, top + 3, "LEFT", 16, "VAR BOLD", titleColor..heading.title)
-		if heading.summary then
-			UILocale.drawRaw(x + heading.summaryX, y + heading.summaryY, "LEFT", 14, "VAR", heading.summary)
-		end
-		for _, row in ipairs(subSec.data) do
-			local rowY = row.enabled and y + row.y
-			if rowY and rowY + row.height > viewPort.y and rowY < viewPort.y + viewPort.height then
-				if row.label then
-					SetDrawColor(row.bgCol or "^0")
-					DrawImage(nil, x + 2, rowY, subSec.labelWidth, row.height)
-					local color = self.calcsTab:SearchMatch(row.label) and colorCodes.HIGHLIGHT or row.color or "^7"
-					UILocale.drawRaw(x + subSec.labelWidth - 3, rowY + 2, "RIGHT_X", 14, "VAR", color..row.labelText)
-				end
-				for _, cell in ipairs(row) do
-					SetDrawColor(self.colour)
-					DrawImage(nil, cell.x, rowY, 2, row.height)
-					if cell.displayText then
-						if cursorY >= viewPort.y and cursorY < viewPort.y + viewPort.height
-							and cursorX >= cell.x and cursorY >= cell.y
-							and cursorX < cell.x + cell.width and cursorY < cell.y + cell.height then
-							self.calcsTab:SetDisplayStat(cell)
-						end
-						SetDrawColor(row.bgCol or "^0")
-						DrawImage(nil, cell.x + 2, rowY, cell.width - 2, row.height)
-						if self.calcsTab.displayData == cell then
-							SetDrawColor(0.25, 1, 0.25)
-							DrawImage(nil, cell.x + 2, rowY, cell.width - 2, row.height)
-							SetDrawColor(row.bgCol or "^0")
-							DrawImage(nil, cell.x + 3, rowY + 1, cell.width - 4, row.height - 2)
-						end
-						UILocale.drawRaw(cell.x + 4, rowY + 2, "LEFT", row.textSize or 14, "VAR", "^7"..cell.displayText)
-					end
-				end
-			end
-		end
-		if self.subSection[1].collapsed then
-			break
-		end
-	end
-	SetDrawLayer(nil, 0)
-	self:DrawControls(viewPort, noTooltip and self.calcsTab.selControl)
+	self:DrawContent(x, y, width, actor, viewPort, false, noTooltip)
 end
 
 function CalcSectionClass:OnKeyDown(key, doubleClick)
@@ -374,4 +344,352 @@ function CalcSectionClass:OnKeyUp(key)
 		return mOverControl:OnKeyUp(key)
 	end
 	return
+end
+
+function CalcSectionClass:ToggleOverlay()
+	self.isOverlay = not self.isOverlay
+	if self.isOverlay then
+		local x, y = self:GetPos()
+		self.overlayX = x
+		self.overlayY = y
+		t_insert(self.calcsTab.build.overlayPanes, self)
+	else
+		local panes = self.calcsTab.build.overlayPanes
+		for i, pane in ipairs(panes) do
+			if pane == self then
+				table.remove(panes, i)
+				break
+			end
+		end
+		self.dragging = false
+	end
+end
+
+function CalcSectionClass:RaiseOverlay()
+	local panes = self.calcsTab.build.overlayPanes
+	for i, pane in ipairs(panes) do
+		if pane == self then
+			table.remove(panes, i)
+			t_insert(panes, self)
+			break
+		end
+	end
+end
+
+function CalcSectionClass:IsMouseInOverlay(cursorX, cursorY)
+	if not self.isOverlay or not self.calcsTab.calcsEnv then return false end
+	local x = self.overlayX
+	local y = self.overlayY
+	if cursorX < x or cursorX > x + self.width or cursorY < y then return false end
+	return cursorY < y + self:GetOverlayHeight()
+end
+
+function CalcSectionClass:GetOverlayHeight()
+	local height = 28
+	local enabled = self.calcsTab.calcsEnv and self.calcsTab:CheckFlag(self)
+	for i, subSec in ipairs(self.subSection) do
+		height = height + (subSec.layoutHeaderHeight or 22)
+		if not subSec.collapsed and enabled then
+			for _, rowData in ipairs(subSec.data) do
+				if self.calcsTab:CheckFlag(rowData) then
+					height = height + (rowData.layoutHeight or 18)
+				end
+			end
+			height = height + 2
+		elseif i == 1 then
+			break
+		end
+	end
+	return height
+end
+
+function CalcSectionClass:HandleOverlayClick(key, cursorX, cursorY)
+	if key ~= "LEFTBUTTON" then return end
+
+	self:RaiseOverlay()
+
+	local x = self.overlayX
+	local y = self.overlayY
+	local overlayWidth = self.width
+
+	-- Check close button
+	local closeX = x + overlayWidth - 18
+	local closeY = y + 2
+	if cursorX >= closeX and cursorX <= closeX + 14 and cursorY >= closeY and cursorY <= closeY + 16 then
+		self:ToggleOverlay()
+		return
+	end
+
+	local lineY = y + 26
+	local primary = true
+	for i, subSec in ipairs(self.subSection) do
+		local secEnabled = self.calcsTab:CheckFlag(self)
+
+		-- Check subsection toggle
+		if secEnabled then
+			local toggleX = x + overlayWidth - 18
+			local toggleY = lineY + 3
+			if cursorX >= toggleX and cursorX <= toggleX + 14 and cursorY >= toggleY and cursorY <= toggleY + 16 then
+				subSec.collapsed = not subSec.collapsed
+				self.overlayRevision = nil
+				self.calcsTab.modFlag = true
+				return
+			end
+		end
+
+		if subSec.collapsed or not secEnabled then
+			if primary then
+				break
+			else
+				lineY = lineY + (subSec.layoutHeaderHeight or 22) - 2
+				primary = false
+			end
+		else
+			lineY = lineY + (subSec.layoutHeaderHeight or 22) - 2
+			primary = false
+			for _, rowData in ipairs(subSec.data) do
+				if self.calcsTab:CheckFlag(rowData) then
+					for _, colData in ipairs(rowData) do
+						local cellX = x + (colData.xOffset or (self.labelWidth + 8))
+						local cellW = colData.width or (overlayWidth - self.labelWidth - 10)
+						if cursorX >= cellX and cursorX <= cellX + cellW and cursorY >= lineY + 2 and cursorY < lineY + 2 + (rowData.layoutHeight or 18) then
+							if colData.format and self.calcsTab:CheckFlag(colData) then
+								self.calcsTab:SetDisplayStat(colData, true)
+							end
+							return
+						end
+					end
+					lineY = lineY + (rowData.layoutHeight or 18)
+				end
+			end
+			lineY = lineY + 2
+		end
+	end
+
+	-- Start dragging
+	if cursorY >= y and cursorY <= y + 24 then
+		self.dragging = true
+		self.dragOffX = cursorX - self.overlayX
+		self.dragOffY = cursorY - self.overlayY
+	end
+end
+
+function CalcSectionClass:HandleOverlayRelease(key)
+	if key == "LEFTBUTTON" then
+		self.dragging = false
+	end
+end
+
+function CalcSectionClass:DrawOverlay(viewPort, inputEvents)
+	local cursorX, cursorY = GetCursorPos()
+	self.overlayBreakdownCell = nil
+
+	if self.overlayRevision ~= self.calcsTab.build.outputRevision then
+		self:UpdateSize()
+		self.overlayRevision = self.calcsTab.build.outputRevision
+	end
+
+	if self.dragging then
+		self.overlayX = cursorX - self.dragOffX
+		self.overlayY = cursorY - self.dragOffY
+	end
+
+	self.overlayX = m_max(viewPort.x, m_min(self.overlayX, viewPort.x + viewPort.width - self.width))
+	self.overlayY = m_max(viewPort.y, m_min(self.overlayY, viewPort.y + viewPort.height - 24))
+
+	local x = self.overlayX
+	local y = self.overlayY
+	local overlayWidth = self.width
+	local actor = self.calcsTab.calcsEnv and (self.calcsTab.input.showMinion and self.calcsTab.calcsEnv.minion or self.calcsTab.calcsEnv.player)
+
+	-- Calculate content height
+	local totalHeight = self:GetOverlayHeight()
+
+	-- Ensure it's above most other controls
+	SetDrawLayer(12)
+
+	-- Draw background
+	SetDrawColor(0.08, 0.08, 0.08, 0.95)
+	DrawImage(nil, x, y, overlayWidth, totalHeight)
+
+	-- Draw border
+	SetDrawColor(self.colour)
+	DrawImage(nil, x, y, overlayWidth, 1)
+	DrawImage(nil, x, y + totalHeight - 1, overlayWidth, 1)
+	DrawImage(nil, x, y, 1, totalHeight)
+	DrawImage(nil, x + overlayWidth - 1, y, 1, totalHeight)
+
+	-- Draw header
+	SetDrawColor(0.18, 0.18, 0.18)
+	DrawImage(nil, x + 1, y + 1, overlayWidth - 2, 22)
+	SetDrawColor(1, 1, 1)
+	local cbx = x + overlayWidth - 16
+	local cby = y + 3
+	DrawImageQuad(nil, cbx + 3, cby + 5, cbx + 5, cby + 3, cbx + 13, cby + 11, cbx + 11, cby + 13)
+	DrawImageQuad(nil, cbx + 11, cby + 3, cbx + 13, cby + 5, cbx + 5, cby + 13, cbx + 3, cby + 11)
+
+	-- Separator
+	SetDrawColor(self.colour)
+	DrawImage(nil, x + 2, y + 24, overlayWidth - 4, 1)
+
+	-- Draw content
+	self:DrawContent(x, y + 26, overlayWidth, actor, viewPort, true)
+
+	-- Draw stat breakdown
+	if self.calcsTab.displayData and (self.overlayBreakdownCell or (self.calcsTab.displayPinned and self.calcsTab.displayData.calcSection == self)) then
+		local cd = self.calcsTab.displayData
+		local origX, origY = cd.x, cd.y
+		cd.x = x + (cd.xOffset or (self.labelWidth + 8))
+		cd.y = y + 26 + (cd.yOffset or 0)
+		self.calcsTab.controls.breakdown:Draw(viewPort)
+		cd.x, cd.y = origX, origY
+	end
+	self.overlayBreakdownCell = nil
+
+	SetDrawLayer(0)
+end
+
+function CalcSectionClass:SetOverlayDisplayStat(colData)
+	self.calcsTab:SetDisplayStat(colData)
+	self.overlayBreakdownCell = self.calcsTab.displayData == colData
+end
+
+function CalcSectionClass:DrawContent(drawX, startLineY, drawWidth, actor, viewPort, isOverlay, noTooltip)
+	local function drawText(...) if isOverlay then DrawString(...) else calcText(viewPort, ...) end end
+	local function drawRect(...) if isOverlay then DrawImage(...) else calcRect(viewPort, ...) end end
+	local cursorX, cursorY = GetCursorPos()
+	local lineY = startLineY
+	local primary = true
+	local enabled = isOverlay and (actor and self.calcsTab:CheckFlag(self)) or self.enabled
+
+	for _, subSec in ipairs(self.subSection) do
+		-- Top border
+		SetDrawColor(self.colour)
+		drawRect(nil, drawX + 2, lineY, drawWidth - 4, 2)
+
+		-- Label
+		if not enabled then
+			local lx = isOverlay and drawX + 4 or drawX + 3
+			drawText(lx, lineY + 3, "LEFT", 16, "VAR BOLD", "^8"..(subSec.layoutTitle or subSec.label or ""))
+		else
+			local lx = isOverlay and drawX + 4 or drawX + 3
+			local textColor = "^7"
+			if not isOverlay and self.calcsTab:SearchMatch(subSec.label) then
+				textColor = colorCodes.HIGHLIGHT
+			end
+			drawText(lx, lineY + 3, "LEFT", 16, "VAR BOLD", textColor..(subSec.layoutTitle or ((subSec.label or "")..":")))
+			if subSec.data.extra then
+				if subSec.layoutExtra then
+					drawText(lx, lineY + subSec.layoutExtraOffset, "LEFT", 16, "VAR", "^7"..subSec.layoutExtra)
+				else
+					local ex = lx + DrawStringWidth(16, "VAR BOLD", subSec.label) + (isOverlay and 12 or 10)
+					drawText(ex, lineY + 3, "LEFT", 16, "VAR", "^7"..formatCalcStr(subSec.data.extra, actor))
+				end
+			end
+		end
+
+		-- Bottom border
+		SetDrawColor(self.colour)
+		drawRect(nil, drawX + 2, lineY + (subSec.layoutHeaderHeight or 22) - 2, drawWidth - 4, 2)
+
+		-- Toggle
+		if isOverlay then
+			if enabled then
+				drawText(drawX + drawWidth - 16, lineY + 3, "LEFT", 14, "VAR", "^7"..(subSec.collapsed and "+" or "-"))
+			end
+		else
+			SetDrawLayer(nil, 0)
+			for _, control in pairs(self.controls) do
+				local _, cy = control:GetPos()
+				local _, ch = control:GetSize()
+				if control:IsShown() and control.Draw and cy >= viewPort.y and cy + ch <= viewPort.y + viewPort.height then
+					control:Draw(viewPort, noTooltip and self.calcsTab.selControl)
+				end
+			end
+		end
+
+		if subSec.collapsed or not enabled then
+			if primary then
+				return
+			else
+				lineY = lineY + (subSec.layoutHeaderHeight or 22) - 2
+				primary = false
+			end
+		else
+			lineY = lineY + (subSec.layoutHeaderHeight or 22) - 2
+			primary = false
+			local rows = 0
+			for _, rowData in ipairs(subSec.data) do
+				if (isOverlay and actor and self.calcsTab:CheckFlag(rowData)) or (not isOverlay and rowData.enabled) then
+					rows = rows + 1
+					if not isOverlay then
+						local textColor = rowData.color or "^7"
+						if rowData.label then
+							SetDrawColor(rowData.bgCol or "^0")
+							drawRect(nil, drawX + 2, lineY + 2, 130, rowData.layoutHeight or 18)
+							if self.calcsTab:SearchMatch(rowData.label) then
+								textColor = colorCodes.HIGHLIGHT
+							end
+							drawText(drawX + self.labelWidth + 6, lineY + 2, "RIGHT_X", 16, "VAR", textColor..(rowData.layoutLabel or (rowData.label.."^7:")))
+						end
+					elseif rowData.label then
+						drawText(drawX + self.labelWidth + 6, lineY + 2, "RIGHT_X", 16, "VAR", "^7"..(rowData.layoutLabel or (rowData.label.."^7:")))
+					end
+					for _, colData in ipairs(rowData) do
+						local cellX = isOverlay and (drawX + (colData.xOffset or (self.labelWidth + 8))) or colData.x
+						local cellW = isOverlay and (colData.width or (drawWidth - self.labelWidth - 10)) or colData.width
+						local cellY = isOverlay and lineY + 2 or colData.y
+						local cellH = colData.height or rowData.layoutHeight or 18
+
+						SetDrawColor(self.colour)
+						drawRect(nil, cellX, lineY + 2, 2, cellH)
+
+						if colData.format and (isOverlay or self.calcsTab:CheckFlag(colData)) then
+							if (isOverlay and actor and self.calcsTab:CheckFlag(colData)) or not isOverlay then
+								if isOverlay then
+									if cursorY >= lineY + 2 and cursorY < lineY + 20 and cursorX >= cellX and cursorX < cellX + cellW then
+										self:SetOverlayDisplayStat(colData)
+									end
+								elseif cursorY >= viewPort.y and cursorY < viewPort.y + viewPort.height and cursorX >= cellX and cursorY >= cellY and cursorX < cellX + cellW and cursorY < cellY + cellH then
+									self.calcsTab:SetDisplayStat(colData)
+								end
+
+								if not isOverlay and self.calcsTab.displayData == colData then
+									SetDrawColor(0.25, 1, 0.25)
+									drawRect(nil, cellX + 2, cellY, cellW - 2, cellH)
+									SetDrawColor(rowData.bgCol or "^0")
+									drawRect(nil, cellX + 3, cellY + 1, cellW - 4, cellH - 2)
+								else
+									SetDrawColor(rowData.bgCol or "^0")
+									drawRect(nil, cellX + 2, lineY + 2, cellW - 2, cellH)
+								end
+
+								local textSize = rowData.textSize or 14
+								local ty = isOverlay and lineY + 2 or cellY
+								local cx, cy, cw, ch = cellX + 3, ty, cellW - 4, cellH
+								if not isOverlay then
+									cx, cy = math.max(cx, viewPort.x), math.max(cy, viewPort.y)
+									cw = math.min(cellX + cellW - 1, viewPort.x + viewPort.width) - cx
+									ch = math.min(ty + cellH, viewPort.y + viewPort.height) - cy
+								end
+								if cw > 0 and ch > 0 then
+									SetViewport(cx, cy, cw, ch)
+									local valueText = formatCalcStr(colData.format, actor, colData)
+                                    if UILocale and (colData.format == "{output:BuffList}" or colData.format == "{output:CurseList}") then
+                                        valueText = UILocale.effectList(valueText)
+                                    end
+                                    DrawString(cellX + 4 - cx, ty + cellH / 2 - textSize / 2 - cy, "LEFT", textSize, "VAR", "^7"..valueText)
+									SetViewport()
+								end
+							end
+						end
+					end
+					lineY = lineY + (rowData.layoutHeight or 18)
+				end
+			end
+			if rows > 0 then
+				lineY = lineY + 2
+			end
+		end
+	end
 end

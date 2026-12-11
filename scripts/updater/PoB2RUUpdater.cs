@@ -14,7 +14,7 @@ using System.Collections.Generic;
 internal static class PoB2RUUpdater
 {
     internal const string ProgramName = "Path of Building-PoE2.exe";
-    const string Releases = "https://github.com/chehlao1989-oss/PathOfBuilding-PoE2-RU/releases/download/";
+    const string Releases = "https://github.com/chehlaooo/PathOfBuilding-PoE2-RU/releases/download/";
 
     internal sealed class DownloadProgress : IDisposable
     {

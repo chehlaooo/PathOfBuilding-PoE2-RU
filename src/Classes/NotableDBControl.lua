@@ -22,13 +22,18 @@ local function IsAnointableNode(node)
 end
 
 ---@class NotableDBControl : ListControl
-local NotableDBClass = newClass("NotableDBControl", "ListControl", function(self, anchor, rect, itemsTab, db, dbType)
+---@class NotableDBControl: ListControl
+local NotableDBClass = newClass("NotableDBControl", "ListControl")
+
+---@param itemsTab ItemsTab
+function NotableDBClass:NotableDBControl(anchor, rect, itemsTab, db, dbType)
 	local headerHeight = 96
 	local innerRect = {rect[1], rect[2]+headerHeight, rect[3], rect[4]-headerHeight}
-	self.ListControl(anchor, innerRect, 16, "VERTICAL", false)
+	self:ListControl(anchor, innerRect, 16, "VERTICAL", false)
 	self.itemsTab = itemsTab
 	self.db = db
 	self.dbType = dbType
+	local emotionList=UILocale.emotionKeys(itemsTab.build.spec.treeVersion) or emotionList
 	self.dragTargetList = { }
 	self.sortControl = {
 		NAME = { key = "dn", dir = "ASCEND", func = function(a,b) return a < b end },
@@ -37,19 +42,19 @@ local NotableDBClass = newClass("NotableDBControl", "ListControl", function(self
 	self.sortDropList = { }
 	self.sortOrder = { }
 	self.sortMode = "NAME"
-	self.controls.sort = new("DropDownControl", {"TOPLEFT",self,"TOPLEFT"}, {0, -headerHeight, 360, 18}, self.sortDropList, function(index, value)
+	self.controls.sort = new("DropDownControl"):DropDownControl({ "TOPLEFT", self, "TOPLEFT" }, { 0, -headerHeight, 360, 18 }, self.sortDropList, function(index, value)
 		self:SetSortMode(value.sortMode)
 	end)
-	self.controls.search = new("EditControl", {"TOPLEFT",self.controls.sort,"BOTTOMLEFT"}, {0, 2, 258, 18}, "", "Search", "%c", 100, function()
+	self.controls.search = new("EditControl"):EditControl({ "TOPLEFT", self.controls.sort, "BOTTOMLEFT" }, { 0, 2, 258, 18 }, "", "Search", "%c", 100, function()
 		self.listBuildFlag = true
 	end, nil, nil, true)
-	self.controls.searchMode = new("DropDownControl", {"LEFT",self.controls.search,"RIGHT"}, {2, 0, 100, 18}, { "Anywhere", "Names", "Modifiers" }, function(index, value)
+	self.controls.searchMode = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.search, "RIGHT" }, { 2, 0, 100, 18 }, { "Anywhere", "Names", "Modifiers" }, function(index, value)
 		self.listBuildFlag = true
 	end)
 
 	-- Create and set up emotion filters.
 	local function getEmotionImages()
-		local tree = main:LoadTree(latestTreeVersion)
+		local tree = main:LoadTree(itemsTab.build.spec.treeVersion)
 		local images = {}
 		for _, emotionName in ipairs(emotionList) do
 			images[emotionName] = tree:GetAssetByName(emotionName)
@@ -59,7 +64,7 @@ local NotableDBClass = newClass("NotableDBControl", "ListControl", function(self
 	end
 	self.emotionImages = getEmotionImages()
 
-	self.controls.emotionLabel = new("LabelControl", {"TOPLEFT", self.controls.search, "BOTTOMLEFT"}, {0, 6, function() return m_max(100, UILocale.measureRaw(16, "VAR", UILocale.translate("Emotions:")) + 6) end, 16}, "Emotions: ")
+	self.controls.emotionLabel = new("LabelControl"):LabelControl( {"TOPLEFT", self.controls.search, "BOTTOMLEFT"}, {0, 6, function() return m_max(100, UILocale.measureRaw(16, "VAR", UILocale.translate("Emotions:")) + 6) end, 16}, "Emotions: ")
 	self.emotionsAvailable = { }
 	local function emoCheckOnChange(name)
 		self.emotionsAvailable[name] = true
@@ -71,7 +76,7 @@ local NotableDBClass = newClass("NotableDBControl", "ListControl", function(self
 	local function emoCheck(name, relTo)
 		local anchor = {"LEFT", relTo, "RIGHT"}
 		local rect = {2, 0, 26, 26}
-		local ctl = new("CheckBoxControl", anchor, rect, "", emoCheckOnChange(name), function() return UILocale.emotionName(name, true) end, true)
+		local ctl = new("CheckBoxControl"):CheckBoxControl( anchor, rect, "", emoCheckOnChange(name), function() return UILocale.emotionName(name, true) end, true)
 		if self.emotionImages then ctl:SetCheckImage(self.emotionImages[name]) end
 		return ctl
 	end
@@ -80,7 +85,7 @@ local NotableDBClass = newClass("NotableDBControl", "ListControl", function(self
 	for i,emo in ipairs(emotionList) do
 		local emoCtl
 		if i == 8 then
-			local ctl = new("CheckBoxControl", {"TOPLEFT", emotionCheckBoxes[1], "BOTTOMLEFT"}, {0, 2, 26, 26}, "", emoCheckOnChange(emo), function() return UILocale.emotionName(emo, true) end, true)
+			local ctl = new("CheckBoxControl"):CheckBoxControl( {"TOPLEFT", emotionCheckBoxes[1], "BOTTOMLEFT"}, {0, 2, 26, 26}, "", emoCheckOnChange(emo), function() return UILocale.emotionName(emo, true) end, true)
 			if self.emotionImages then ctl:SetCheckImage(self.emotionImages[emo]) end
 			emoCtl = ctl
 		else
@@ -92,7 +97,8 @@ local NotableDBClass = newClass("NotableDBControl", "ListControl", function(self
 
 	self:BuildSortOrder()
 	self.listBuildFlag = true
-end)
+	return self
+end
 
 ---@param node table @The notable node to check
 ---@return boolean @Whether the notable matches the type and search filters.

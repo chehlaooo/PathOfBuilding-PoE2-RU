@@ -3,6 +3,7 @@ local messages = LoadModule("Data/Locale/ru")
 local tradeMessages = LoadModule("Data/Locale/trade_ru")
 local tree = LoadModule("Data/Locale/tree_0_5_ru")
 local historicalTree
+local tree10
 local skills = LoadModule("Data/Locale/skills_ru")
 local gemWeaponTypes = LoadModule("Data/Locale/item_filter_ru")
 local itemNames = LoadModule("Data/Locale/item_names_ru")
@@ -165,7 +166,7 @@ end
 
 function ui.fitTradeTotal(control, maxWidth)
 	control.width = maxWidth
-	local host = new("TooltipHost")
+	local host = new("TooltipHost"):TooltipHost()
 	host.tooltipFunc = function(tooltip)
 		tooltip:Clear()
 		tooltip.maxWidth = 600
@@ -645,6 +646,8 @@ function ui.skillGroupName(group)
 end
 
 function ui.effectCaption(name)
+	if type(name) ~= "string" then return name end
+	if ui.language == "ru" and data and data.skills and data.skills[name] then return ui.effectName(data.skills[name]) end
 	if ui.language ~= "ru" then return name end
 	local first, second = name:match("^([^:]+): (.+)$")
 	if first then return ui.effectCaption(first) .. ": " .. ui.effectCaption(second) end
@@ -664,7 +667,10 @@ end
 function ui.passive(version, id, originalName)
 	if ui.language ~= "ru" then return end
 	local catalog = tree
-	if version == "0_4" then
+	if version == "1_0" then
+		tree10 = tree10 or LoadModule("Data/Locale/tree_1_0_ru")
+		catalog = tree10
+	elseif version == "0_4" then
 		historicalTree = historicalTree or LoadModule("Data/Locale/tree_0_4_ru")
 		catalog = historicalTree
 	elseif version ~= "0_5" then
@@ -672,6 +678,10 @@ function ui.passive(version, id, originalName)
 	end
 	local entry = catalog.nodes[id]
 	if entry and entry.en == originalName then return entry end
+	if entry and entry.variants then
+		local variant=entry.variants[originalName]
+		if variant and variant.en==originalName then return variant end
+	end
 end
 
 function ui.passiveName(version, node)
@@ -679,7 +689,20 @@ function ui.passiveName(version, node)
 	return entry and entry.name or node.dn
 end
 
+function ui.emotionKeys(version)
+	if version=="1_0" then
+		tree10=tree10 or LoadModule("Data/Locale/tree_1_0_ru")
+		return tree10.emotionOrder
+	end
+end
+
 function ui.emotionName(key, full)
+	local activeBuild=main and main.modes and main.modes["BUILD"]
+	if activeBuild and activeBuild.spec and activeBuild.spec.treeVersion=="1_0" then
+		tree10=tree10 or LoadModule("Data/Locale/tree_1_0_ru")
+		local current=tree10.emotions[key]
+		if current then return ui.language=="ru" and current.name or current.en end
+	end
 	local emotion = ui.language == "ru" and tree.emotions[key]
 	if emotion then return full and emotion.name or emotion.short end
 	return full and "Distilled " .. key or (key:gsub("Oil$", ""))
@@ -688,6 +711,7 @@ end
 function ui.passiveLine(entry, line)
 	-- Radius jewel bonuses and scaled values are calculated after the tree data is loaded.
 	if ui.language ~= "ru" then return line end
+	if entry and entry.strictTree10 then return entry.stats[line] or line end
 	return (entry and entry.stats[line]) or translateItemModifier(line, "passive") or ui.itemModifier(line)
 end
 
@@ -715,7 +739,13 @@ local function translateLine(text)
 
 	local leading, body, trailing = text:match("^(%s*)(.-)(%s*)$")
 	if not leading then return prefix .. text end
-	local translated = messages[body] or tradeMessages[body] or tree.classes[body]
+	local classNames = tree.classes
+	local activeBuild = main and main.modes and main.modes["BUILD"]
+	if activeBuild and activeBuild.spec and activeBuild.spec.treeVersion == "1_0" then
+		tree10 = tree10 or LoadModule("Data/Locale/tree_1_0_ru")
+		classNames = tree10.classes
+	end
+	local translated = messages[body] or tradeMessages[body] or classNames[body]
 	if translated then return prefix .. leading .. translated .. trailing end
 	local minionSort = body:match("^Sort by Minion (.+)$")
 	if minionSort and messages["Sort by " .. minionSort] then
@@ -846,6 +876,15 @@ end
 
 function DrawStringWidth(height, font, text)
 	return ui.measureRaw(height, font, ui.translate(text))
+end
+
+
+function ui.passiveGroupUnsupported(mods, index, length)
+	for offset = 0, length - 1 do
+		local mod = mods[index + offset]
+		if not mod or mod.extra or not mod.list then return true end
+	end
+	return false
 end
 
 return ui

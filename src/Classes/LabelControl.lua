@@ -3,13 +3,48 @@
 -- Class: Label Control
 -- Simple text label.
 --
-local LabelClass = newClass("LabelControl", "Control", function(self, anchor, rect, label)
-	self.Control(anchor, rect)
+---@class LabelControl: Control
+local LabelClass = newClass("LabelControl", "Control")
+
+---@param anchor? Anchor
+---@param rect? Rect
+---@param label? Prop<string>
+function LabelClass:LabelControl(anchor, rect, label)
+	self:Control(anchor, rect)
 	self.label = label
 	self.width = function()
 		return DrawStringWidth(self:GetProperty("height"), "VAR", self:GetProperty("label"))
 	end
-end)
+	return self
+end
+
+function LabelClass:SetWrapWidth(width)
+	self.wrapWidth = width
+	self.lineHeight = self:GetProperty("height")
+	self.width = width
+	self.height = function(control)
+		local _, lines = control:GetWrappedLabel()
+		return control.lineHeight * lines
+	end
+end
+
+function LabelClass:GetWrappedLabel()
+	return UILocale.wrap(self, self:GetProperty("label"), self.lineHeight, "VAR", self:GetProperty("wrapWidth"))
+end
+
+function LabelClass:SetWrapWidth(width)
+	self.wrapWidth = width
+	self.lineHeight = self:GetProperty("height")
+	self.width = width
+	self.height = function(control)
+		local _, lines = control:GetWrappedLabel()
+		return control.lineHeight * lines
+	end
+end
+
+function LabelClass:GetWrappedLabel()
+	return UILocale.wrap(self, self:GetProperty("label"), self.lineHeight, "VAR", self:GetProperty("wrapWidth"))
+end
 
 function LabelClass:SetWrapWidth(width)
 	self.wrapWidth = width

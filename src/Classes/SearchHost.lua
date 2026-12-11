@@ -4,14 +4,17 @@
 -- Search host
 --
 
-local utf8 = require('lua-utf8')
+---@class SearchHost
+local SearchHostClass = newClass("SearchHost")
 
-local SearchHostClass = newClass("SearchHost", function(self, listAccessor, valueAccessor)
+function SearchHostClass:SearchHost(listAccessor, valueAccessor, ignoreOrder)
 	self.searchListAccessor = listAccessor
 	self.valueAccessor = valueAccessor
 	self.searchTerm = ""
 	self.searchInfos = {}
-end)
+	self.ignoreOrder = ignoreOrder or false
+	return self
+end
 
 local function splitWords(s)
 	local words = {}
@@ -36,7 +39,7 @@ local function wordsToCaselessPatterns(words)
 	return patterns
 end
 
-local function matchWords(searchWords, entry, valueAccessor)
+local function matchWords(searchWords, entry, valueAccessor, ignoreOrder)
 	local value = valueAccessor and valueAccessor(entry) or entry
 	local searchInfo = { ranges = {}, matches = true }
 	local lastMatchEnd = 0
@@ -45,16 +48,37 @@ local function matchWords(searchWords, entry, valueAccessor)
 		if (from) then
 			local range = { from = from, to = to }
 			table.insert(searchInfo.ranges, range)
-			lastMatchEnd = to
+			if not ignoreOrder then
+				lastMatchEnd = to
+			end
 		else
 			-- at least one search word did not match at least once (respecting order)
 			searchInfo.matches = false
 		end
 	end
+	if ignoreOrder then
+		-- sort to be in left to right order
+		table.sort(searchInfo.ranges, function(a, b)
+			return a.from < b.from
+		end)
+		-- merge overlapping ranges
+		local i = 1
+		while searchInfo.ranges[i] do
+			local this = searchInfo.ranges[i]
+			local next = searchInfo.ranges[i + 1]
+			if next and next.from <= this.to then
+				this.to = math.max(this.to, next.to)
+				table.remove(searchInfo.ranges, i + 1)
+				-- Check this range again because another range may overlap it.
+			else
+				i = i + 1
+			end
+		end
+	end
 	return searchInfo
 end
 
-local function matchTerm(searchTerm, list, valueAccessor)
+local function matchTerm(searchTerm, list, valueAccessor, ignoreOrder)
 	if not searchTerm or searchTerm == "" or not list then
 		return {}
 	end
@@ -62,7 +86,7 @@ local function matchTerm(searchTerm, list, valueAccessor)
 	local searchInfos = {}
 	local searchPatterns = wordsToCaselessPatterns(splitWords(searchTerm))
 	for idx, entry in ipairs(list) do
-		searchInfos[idx] = matchWords(searchPatterns, entry, valueAccessor)
+		searchInfos[idx] = matchWords(searchPatterns, entry, valueAccessor, ignoreOrder)
 	end
 	return searchInfos
 end
@@ -113,11 +137,11 @@ end
 function SearchHostClass:UpdateSearch()
 	if self.searchListAccessor then
 		local list = self.searchListAccessor()
-		self.searchInfos = matchTerm(self.searchTerm, list, self.valueAccessor)
+		self.searchInfos = matchTerm(self.searchTerm, list, self.valueAccessor, self.ignoreOrder)
 		if self.localizedSearchAccessor and self:IsSearchActive() then
 			local localized = matchTerm(utf8.lower(self.searchTerm), list, function(entry)
 				return utf8.lower(self.localizedSearchAccessor(entry))
-			end)
+			end, self.ignoreOrder)
 			for index, info in ipairs(localized) do
 				-- English matches still select the same row, while highlight ranges follow the visible text.
 				if not info.matches and self.searchInfos[index].matches then

@@ -9,11 +9,20 @@ local m_min = math.min
 local m_max = math.max
 local m_floor = math.floor
 
-local DropDownClass = newClass("DropDownControl", "Control", "ControlHost", "TooltipHost", "SearchHost", function(self, anchor, rect, list, selFunc, tooltipText)
-	self.Control(anchor, rect)
-	self.ControlHost()
-	self.TooltipHost(tooltipText)
-	self.SearchHost(
+local function drawStrikethrough(label, y, lineHeight)
+	local strWidth = DrawStringWidth(lineHeight, "VAR", label or "")
+	SetDrawColor(0.6, 0.6, 0.6)
+	DrawImage(nil, 0, y + lineHeight / 2, strWidth, 1)
+end
+
+---@class DropDownControl: Control, ControlHost, TooltipHost, SearchHost
+local DropDownClass = newClass("DropDownControl", "Control", "ControlHost", "TooltipHost", "SearchHost")
+
+function DropDownClass:DropDownControl(anchor, rect, list, selFunc, tooltipText, ignoreSearchOrder)
+	self:Control(anchor, rect)
+	self:ControlHost()
+	self:TooltipHost(tooltipText)
+	self:SearchHost(
 			-- list to filter
 			function()
 				return self.list
@@ -29,9 +38,10 @@ local DropDownClass = newClass("DropDownControl", "Control", "ControlHost", "Too
 					end
 				end
 				return StripEscapes(listVal)
-			end
+		end,
+		ignoreSearchOrder
 	)
-	self.controls.scrollBar = new("ScrollBarControl", {"TOPRIGHT",self,"TOPRIGHT"}, {-1, 0, 18, 0}, (self.height - 4) * 4)
+	self.controls.scrollBar = new("ScrollBarControl"):ScrollBarControl({ "TOPRIGHT", self, "TOPRIGHT" }, { -1, 0, 18, 0 }, (self.height - 4) * 4)
 	self.controls.scrollBar.height = function()
 		return self.dropHeight + 2
 	end
@@ -51,7 +61,8 @@ local DropDownClass = newClass("DropDownControl", "Control", "ControlHost", "Too
 	-- Set by the parent control. Activates the auto width of the box component.
 	self.enableChangeBoxWidth = false
 	-- self.tag = "-"
-end)
+	return self
+end
 
 -- maps the actual dropdown row index (after eventual filtering) to the original (unfiltered) list index
 function DropDownClass:DropIndexToListIndex(dropIndex)
@@ -112,13 +123,14 @@ function DropDownClass:DrawSearchHighlights(label, searchInfo, x, y, width, heig
 		local endX = 0
 		local last = 0
 		SetDrawColor(1, 1, 0, 0.2)
+		local strippedLabel = StripEscapes(label)
 		for _, range in ipairs(searchInfo.ranges) do
 			if range.from - last - 1 > 0 then
-				startX = DrawStringWidth(height, "VAR", label:sub(last + 1, range.from - 1)) + x + endX
+				startX = DrawStringWidth(height, "VAR", strippedLabel:sub(last + 1, range.from - 1)) + x + endX
 			else
 				startX = endX
 			end
-			endX = DrawStringWidth(height, "VAR", label:sub(range.from, range.to)) + x + startX
+			endX = DrawStringWidth(height, "VAR", strippedLabel:sub(range.from, range.to)) + x + startX
 			last = range.to
 
 			DrawImage(nil, startX, y, endX - startX, height)
@@ -323,6 +335,7 @@ function DropDownClass:Draw(viewPort, noTooltip)
 	-- draw selected label or search term
 	local selLabel = nil
 	local selDetail = nil
+	local selStrikethrough = false
 	if self:IsSearchActive() then
 		selLabel = "Search: " .. self:GetSearchTermPretty()
 	else
@@ -330,14 +343,15 @@ function DropDownClass:Draw(viewPort, noTooltip)
 		if type(selItem) == "table" then
 			selLabel = self.displayLabelAccessor and self.displayLabelAccessor(selItem) or selItem.selectedLabel or selItem.label
 			selDetail = selItem.detail
+			selStrikethrough = selItem.strikethrough
 		else
 			selLabel = self.displayStringLabelAccessor and self.displayStringLabelAccessor(selItem) or selItem
 		end
 	end
 	SetViewport(x + 2, y + 2, width - height, lineHeight)
 	local labelSize = lineHeight
-	if self.fitSelectedLabel and selLabel and not selDetail and not self:IsSearchActive() then
-		local textWidth = width - height - 2
+	if self.fitSelectedLabel and selLabel and not self:IsSearchActive() then
+		local textWidth = width - height - 2 - (selDetail and DrawStringWidth(lineHeight, "VAR", selDetail) + 8 or 0)
 		while labelSize > (self.minimumLabelSize or 11) and DrawStringWidth(labelSize, "VAR", selLabel) > textWidth do
 			labelSize = labelSize - 1
 		end
@@ -351,6 +365,11 @@ function DropDownClass:Draw(viewPort, noTooltip)
 		end
 	end
 	DrawString(0, m_floor((lineHeight - labelSize) / 2), "LEFT", labelSize, "VAR", selLabel or "")
+	if selStrikethrough then
+		drawStrikethrough(selLabel, 0, lineHeight)
+		local textColor = enabled and 1 or 0.66
+		SetDrawColor(textColor, textColor, textColor)
+	end
 	if selDetail ~= nil then
 		local dx = DrawStringWidth(lineHeight, "VAR", selDetail)
 		DrawString(width - dx - 22, 0, "LEFT", lineHeight, "VAR", selDetail)
@@ -410,6 +429,14 @@ function DropDownClass:Draw(viewPort, noTooltip)
 					label = self.displayStringLabelAccessor and self.displayStringLabelAccessor(listVal) or listVal
 				end
 				DrawString(0, y, "LEFT", lineHeight, "VAR", label)
+				if type(listVal) == "table" and listVal.strikethrough then
+					drawStrikethrough(label, y, lineHeight)
+					if index == self.hoverSel or index == self.selIndex then
+						SetDrawColor(1, 1, 1)
+					else
+						SetDrawColor(0.66, 0.66, 0.66)
+					end
+				end
 				if detail ~= nil then
 					local detail = listVal.detail
 					dx = DrawStringWidth(lineHeight, "VAR", detail)
@@ -552,13 +579,19 @@ function DropDownClass:CheckDroppedWidth(enable)
 		  -- do not be smaller than the created width
 		local dWidth = self.width
 		for _, line in ipairs(self.list) do
+			local detailWidth = 0
 			if type(line) == "table" then
+				if line.detail then
+					-- Reserve the same right padding used when drawing the detail,
+					-- plus spacing between it and the label.
+					detailWidth = DrawStringWidth(lineHeight, "VAR", line.detail) + 26
+				end
 				line = self.displayLabelAccessor and self.displayLabelAccessor(line) or line.label or ""
 			elseif self.displayStringLabelAccessor then
 				line = self.displayStringLabelAccessor(line)
 			end
 			  -- +10 to stop clipping
-			dWidth = m_max(dWidth, DrawStringWidth(lineHeight, "VAR", line or "") + (self.droppedLabelPadding or 10))
+			dWidth = m_max(dWidth, DrawStringWidth(lineHeight, "VAR", line or "") + detailWidth + 10)
 		end
 		  -- no greater than self.maxDroppedWidth
 		self.droppedWidth = m_min(dWidth + scrollWidth, self.maxDroppedWidth)

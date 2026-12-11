@@ -222,6 +222,17 @@ local function applySpecial(val, spec)
 	elseif spec.k == "plus_two_hundred" then
 		val[spec.v].min = val[spec.v].min + 200
 		val[spec.v].max = val[spec.v].max + 200
+	elseif spec.k == "degrees_per_second_to_degrees_2dp_if_required" then
+		-- Current CSD:360deg/s is one orbit/sec; display is seconds/orbit.
+		-- Reciprocal interval conversion reverses the endpoints.
+		local minimum, maximum = val[spec.v].min, val[spec.v].max
+		if minimum <= 0 or maximum <= 0 then
+			-- No finite orbit period is defined; show an explicit unknown marker.
+			val[spec.v] = { min = "?", max = "?", fmt = "s" }
+		else
+			-- Never modify the caller's range table through the shared reference.
+			val[spec.v] = { min = round(360 / maximum, 2), max = round(360 / minimum, 2), fmt = "g" }
+		end
 	elseif spec.k == "reminderstring" or spec.k == "canonical_line" or spec.k == "canonical_stat" then
 	elseif spec.k then
 		ConPrintf("Unknown description function: %s", spec.k)
@@ -278,33 +289,54 @@ return function(stats, scopeName, quality, translateTemplate, qualityRangeStat)
 			for _, spec in ipairs(desc) do
 				applySpecial(val, spec)
 			end
-			local function formatValue(index, sign)
-				local value = val[index]
-				if value.min == value.max then
-					local formatted = s_format("%" .. sign .. value.fmt, value.min)
-					if qualityRangeStat and descriptor.description.stats[index] == qualityRangeStat and type(value.min) == "number" then
-						local prefix = formatted:match("^[+-]") or ""
-						return prefix .. "(0-" .. formatted:sub(#prefix + 1) .. ")"
-					end
-					return formatted
-				elseif sign == "+" then
-					if value.max < 0 then
-						return s_format("-(%d-%d)", -value.min, -value.max)
-					end
-					return s_format("+(%d-%d)", value.min, value.max)
+            local function formatSingleValue(v, formatString)
+                local formatted = s_format(formatString, v.min)
+                if qualityRangeStat and type(v.min) == "number" then
+                    for index, value in ipairs(val) do
+                        if value == v and descriptor.description.stats[index] == qualityRangeStat then
+                            local prefix = formatted:match("^[+-]") or ""
+                            return prefix .. "(0-" .. formatted:sub(#prefix + 1) .. ")"
+                        end
+                    end
+                end
+                return formatted
+            end
+            local template = translateTemplate and translateTemplate(descriptor.scopeName, descriptor.description.stats, desc) or desc.text
+            local statDesc = template:gsub("{(%d)}", function(n) 
+				local v = val[tonumber(n)+1]
+				if v.min == v.max then
+					return formatSingleValue(v, "%"..v.fmt)
+				else
+					return s_format("(%"..v.fmt.."-%"..v.fmt..")", v.min, v.max)
 				end
-				return s_format("(%" .. value.fmt .. "-%" .. value.fmt .. ")", value.min, value.max)
-			end
-			local template = translateTemplate and translateTemplate(descriptor.scopeName, descriptor.description.stats, desc) or desc.text
-			local statDesc = template:gsub("{(%d)}", function(n)
-				return formatValue(tonumber(n) + 1, "")
-			end):gsub("{}", function()
-				return formatValue(1, "")
-			end):gsub("{:%+?d}", function()
-				return formatValue(1, "")
-			end):gsub("{(%d):(%+?)d}", function(n, sign)
-				return formatValue(tonumber(n) + 1, sign)
-			end):gsub("%%%%", "%%")
+			end):gsub("{}", function() 
+				local v = val[1]
+				if v.min == v.max then
+					return formatSingleValue(v, "%"..v.fmt)
+				else
+					return s_format("(%"..v.fmt.."-%"..v.fmt..")", v.min, v.max)
+				end
+			end):gsub("{:%+?d}", function() 
+				local v = val[1]
+				if v.min == v.max then
+					return formatSingleValue(v, "%"..v.fmt)
+				else
+					return s_format("(%"..v.fmt.."-%"..v.fmt..")", v.min, v.max)
+				end
+			end):gsub("{(%d):([%+%-]?)d}", function(n, fmt)
+				local v = val[tonumber(n)+1]
+				if v.min == v.max then
+					return formatSingleValue(v, "%"..fmt..v.fmt)
+				elseif fmt == "+" or fmt == "-" then
+					if v.max < 0 then
+						return s_format("-(%d-%d)", -v.min, -v.max)
+					else
+						return s_format("+(%d-%d)", v.min, v.max)
+					end
+				else
+					return s_format("(%"..fmt..v.fmt.."-%"..fmt..v.fmt..")", v.min, v.max)
+				end
+			end):gsub("%%%%","%%")
 			for line in (statDesc.."\\n"):gmatch("([^\\]+)\\n") do
 				t_insert(out, line)
 				lineMap[line] = stat

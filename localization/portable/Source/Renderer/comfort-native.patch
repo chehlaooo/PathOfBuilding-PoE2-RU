@@ -1,0 +1,170 @@
+--- a/engine/render/r_font.cpp
++++ b/engine/render/r_font.cpp
+@@ -19,9 +19,64 @@
+ #include <vector>
+ #include <cmath>
+ #include <cctype>
++#ifdef _WIN32
++#include <dwrite_2.h>
++#include <wrl/client.h>
++#endif
+ 
+ #define STB_TRUETYPE_IMPLEMENTATION
+ #include "imstb_truetype.h"
++
++// Local QA variant: dim text only; leave images and other UI colours unchanged.
++static void FontColor(r_layer_c* layer, col4_t col) {
++	col4_t visible = { col[0] * 0.82f, col[1] * 0.82f, col[2] * 0.82f, col[3] };
++	layer->Color(visible);
++}
++
++#ifdef _WIN32
++using Microsoft::WRL::ComPtr;
++static IDWriteFactory2* FontFactory() {
++	static ComPtr<IDWriteFactory2> factory;
++	if (!factory) DWriteCreateFactory(DWRITE_FACTORY_TYPE_SHARED, __uuidof(IDWriteFactory2), reinterpret_cast<IUnknown**>(factory.GetAddressOf()));
++	return factory.Get();
++}
++static IDWriteFontFace* OpenFontFace(std::filesystem::path const& path) {
++	auto factory = FontFactory();
++	if (!factory) return nullptr;
++	ComPtr<IDWriteFontFile> file;
++	if (FAILED(factory->CreateFontFileReference(std::filesystem::absolute(path).c_str(), nullptr, file.GetAddressOf()))) return nullptr;
++	BOOL supported = FALSE;
++	DWRITE_FONT_FILE_TYPE fileType;
++	DWRITE_FONT_FACE_TYPE faceType;
++	UINT32 faces = 0;
++	if (FAILED(file->Analyze(&supported, &fileType, &faceType, &faces)) || !supported || !faces) return nullptr;
++	IDWriteFontFile* files[] = { file.Get() };
++	IDWriteFontFace* face = nullptr;
++	if (FAILED(factory->CreateFontFace(faceType, 1, files, 0, DWRITE_FONT_SIMULATIONS_NONE, &face))) return nullptr;
++	return face;
++}
++static bool HintedGlyph(IDWriteFontFace* face, char32_t cp, float emSize, int baseline, RECT& bounds, std::vector<byte>& bitmap) {
++	auto factory = FontFactory();
++	if (!factory || !face) return false;
++	UINT32 character = static_cast<UINT32>(cp);
++	UINT16 glyph = 0;
++	if (FAILED(face->GetGlyphIndices(&character, 1, &glyph)) || !glyph) return false;
++	FLOAT advance = 0;
++	DWRITE_GLYPH_OFFSET offset = {};
++	DWRITE_GLYPH_RUN run = { face, emSize, 1, &glyph, &advance, &offset, FALSE, 0 };
++	ComPtr<IDWriteGlyphRunAnalysis> analysis;
++	if (FAILED(factory->CreateGlyphRunAnalysis(&run, nullptr, DWRITE_RENDERING_MODE_NATURAL_SYMMETRIC,
++		DWRITE_MEASURING_MODE_NATURAL, DWRITE_GRID_FIT_MODE_ENABLED, DWRITE_TEXT_ANTIALIAS_MODE_GRAYSCALE,
++		0, static_cast<FLOAT>(baseline), analysis.GetAddressOf()))) return false;
++	if (FAILED(analysis->GetAlphaTextureBounds(DWRITE_TEXTURE_ALIASED_1x1, &bounds))) return false;
++	auto width = bounds.right - bounds.left;
++	auto height = bounds.bottom - bounds.top;
++	if (width < 0 || height < 0 || width > 1024 || height > 1024) return false;
++	bitmap.resize(static_cast<size_t>(width) * height);
++	if (bitmap.empty()) return true;
++	return SUCCEEDED(analysis->CreateAlphaTexture(DWRITE_TEXTURE_ALIASED_1x1, &bounds, bitmap.data(), static_cast<UINT32>(bitmap.size())));
++}
++#endif
+ 
+ // =======
+ // Classes
+@@ -232,6 +287,9 @@
+ 	}
+ 
+ 	ttfScale = scale;
++#ifdef _WIN32
++	dwriteFace = OpenFontFace(ttfPath);
++#endif
+ 	return true;
+ }
+ 
+@@ -306,9 +364,30 @@
+ 	glyph.spLeft = x0;
+ 	glyph.spRight = (int)std::ceil(advanceWidth * scale) - glyph.spLeft - glyph.width;
+ 
++	std::vector<byte> bitmap;
++	bool hinted = false;
++#ifdef _WIN32
++	RECT bounds = {};
++	float emSize = scale / stbtt_ScaleForMappingEmToPixels(ttfInfo, 1.0f);
++	hinted = HintedGlyph(dwriteFace, cp, emSize, baseline, bounds, bitmap);
++	if (hinted) {
++		glyph.width = bounds.right - bounds.left;
++		glyph.height = bounds.bottom - bounds.top;
++		glyph.yOffset = bounds.top;
++		glyph.spLeft = bounds.left;
++		// Retain the original advance so measurements and input cursor indexes agree.
++		glyph.spRight = (int)std::ceil(advanceWidth * scale) - glyph.spLeft - glyph.width;
++	}
++	if (!dwriteReported && glyph.width > 0) {
++		renderer->sys->con->Printf("Font QA renderer: %s (text brightness 0.82)\n", hinted ? "DirectWrite grayscale grid fit" : "stb fallback");
++		dwriteReported = true;
++	}
++#endif
+ 	if (glyph.width > 0 && glyph.height > 0) {
+-		std::vector<byte> bitmap((size_t)glyph.width * glyph.height);
+-		stbtt_MakeCodepointBitmap(ttfInfo, bitmap.data(), glyph.width, glyph.height, glyph.width, scale, scale, (int)cp);
++		if (!hinted) {
++			bitmap.resize((size_t)glyph.width * glyph.height);
++			stbtt_MakeCodepointBitmap(ttfInfo, bitmap.data(), glyph.width, glyph.height, glyph.width, scale, scale, (int)cp);
++		}
+ 
+ 		// Coverage is alpha, not grayscale RGB with implicit opaque alpha.
+ 		std::vector<byte> rgba(bitmap.size() * 4);
+@@ -333,6 +412,9 @@
+ 
+ r_font_c::~r_font_c()
+ {
++#ifdef _WIN32
++	if (dwriteFace) dwriteFace->Release();
++#endif
+ 	// Delete textures
+ 	for (int i = 0; i < numFontHeight; i++) {
+ 		delete fontHeights[i]->tex;
+@@ -546,7 +628,7 @@
+ 			if (escLen) {
+ 				str = ReadColorEscape(str, col);
+ 				col[3] = 1.0f;
+-				renderer->curLayer->Color(col);
++				FontColor(renderer->curLayer, col);
+ 				continue;
+ 			}
+ 			str = str.substr(1);
+@@ -623,7 +705,7 @@
+ 		if (escLen) {
+ 			tail = ReadColorEscape(tail, col);
+ 			col[3] = 1.0f;
+-			renderer->curLayer->Color(col);
++			FontColor(renderer->curLayer, col);
+ 			continue;
+ 		}
+ 
+@@ -657,7 +739,7 @@
+ 	}
+ 
+ 	// Prepare for rendering
+-	renderer->curLayer->Color(col);
++	FontColor(renderer->curLayer, col);
+ 
+ 	// Separate into lines and render them
+ 	for (auto I = str.begin(); I != str.end(); ++I) {
+--- a/engine/render/r_font.h
++++ b/engine/render/r_font.h
+@@ -15,6 +15,9 @@
+ #include <vector>
+ 
+ struct stbtt_fontinfo;
++#ifdef _WIN32
++struct IDWriteFontFace;
++#endif
+ 
+ // Font
+ class r_font_c {
+@@ -56,6 +59,10 @@
+ 	class r_renderer_c* renderer = nullptr;
+ 	std::vector<byte> ttfData;
+ 	stbtt_fontinfo* ttfInfo = nullptr;
++#ifdef _WIN32
++	IDWriteFontFace* dwriteFace = nullptr;
++	bool dwriteReported = false;
++#endif
+ 	float	ttfScale = 1.0f;
+ 	int		numFontHeight = 0;
+ 	struct f_fontHeight_s *fontHeights[32] = {};

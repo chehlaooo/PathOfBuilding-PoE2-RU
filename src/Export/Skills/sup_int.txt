@@ -3,8 +3,8 @@
 -- Intelligence support gems
 -- Skill data (c) Grinding Gear Games
 --
-local skills, mod, flag, skill = ...
-
+return function(skills, mod, flag, skill)
+---@cast mod SkillModFunction
 #skill SupportAbidingHexPlayer
 #set SupportAbidingHexPlayer
 #mods
@@ -188,6 +188,15 @@ statMap = {
 
 #skill TriggeredBoneShrapnelPlayer
 #set TriggeredBoneShrapnelPlayer
+#flags hit area
+statMap = {
+	["support_bone_shrapnel_physical_damage_equal_to_%_monster_life"] = {
+		skill("corpseExplosionLifeMultiplier", nil),
+		div = 100,
+	},
+},
+#baseMod skill("explodeCorpse", true)
+#baseMod skill("corpseExplosionDamageType", "Physical")
 #mods
 #skillEnd
 
@@ -548,7 +557,14 @@ statMap = {
 
 #skill ChaosFrogExplosionPlayer
 preDamageFunc = function(activeSkill, output)
-	activeSkill.skillData.hitTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "ToadSpawnInterval") / 1000
+	local interval = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "ToadSpawnInterval")
+	if interval == 0 then
+		-- An inactive support cannot spawn toads or deal damage, including ailments.
+		activeSkill.skillData.hitTimeMultiplier = math.huge
+		activeSkill.skillModList:NewMod("DealNoDamage", "FLAG", true, "Doedre's Undoing")
+	else
+		activeSkill.skillData.hitTimeMultiplier = interval / 1000
+	end
 end,
 #set ChaosFrogExplosionPlayer
 #flags spell area triggered
@@ -667,6 +683,15 @@ statMap = {
 #flags hit projectile duration
 #mods
 #set TriggeredEmpoweredSparkColdInfusedPlayer
+#flags hit projectile duration
+#mods
+#skillEnd
+
+#skill TriggeredEmpoweredSparkPlayerTwo
+#set TriggeredEmpoweredSparkPlayerTwo
+#flags hit projectile duration
+#mods
+#set TriggeredEmpoweredSparkColdInfusedPlayerTwo
 #flags hit projectile duration
 #mods
 #skillEnd
@@ -957,8 +982,7 @@ statMap = {
 		mod("DamageGainAsCold", "BASE", nil, 0, 0, { type = "Condition", var = "FrozenEnemyRecently" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Ice Bite" }),
 	},
 	["support_ice_bite_base_buff_duration"] = {
-		mod("Duration", "BASE", nil, 0, 0, { type = "Condition", var = "FrozenEnemyRecently" }, { type = "GlobalEffect", effectType = "Buff" }),
-		div = 1000,
+		-- Display Only
 	},
 },
 #mods
@@ -971,8 +995,7 @@ statMap = {
 		mod("DamageGainAsCold", "BASE", nil, 0, 0, { type = "Condition", var = "FrozenEnemyRecently" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Ice Bite" }),
 	},
 	["support_ice_bite_base_buff_duration"] = {
-		mod("Duration", "BASE", nil, 0, 0, { type = "Condition", var = "FrozenEnemyRecently" }, { type = "GlobalEffect", effectType = "Buff" }),
-		div = 1000,
+		-- Display Only
 	},
 },
 #mods
@@ -1591,3 +1614,4 @@ statMap = {
 #set SupportZenithPlayerTwo
 #mods
 #skillEnd
+end
