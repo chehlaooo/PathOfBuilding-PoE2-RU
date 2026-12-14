@@ -16,20 +16,14 @@ Cannot be Light Stunned by Deflected Hits
 ]],[[
 Birth of Fury
 Stone Greaves
-Version: Pre 0.1.1
-Version: Pre 1.0.0
-Version: Current
-Implicits: 1
-{version:3}Grants Skill: Flamewalker
-{version:1}15% increased Movement Speed
-{version:2,3}20% increased Movement Speed
+Variant: Pre 0.1.1
+Variant: Current
+{variant:1}15% increased Movement Speed
+{variant:2}20% increased Movement Speed
 +(40-60) to maximum Life
-{version:1}+(10-20)% to Fire Resistance
-{version:2,3}+(20-30)% to Fire Resistance
-{version:1,2}Drop Ignited Ground while moving, which lasts 8 seconds and Ignites as though dealing Fire Damage equal to 10% of your maximum Life
-{version:3}+(40-60) to Armour
-{version:3}25% of Armour applies to Fire Damage
-{version:3}Flammability cannot be inflicted on you
+{variant:1}+(10-20)% to Fire Resistance
+{variant:2}+(20-30)% to Fire Resistance
+Drop Ignited Ground while moving, which lasts 8 seconds and Ignites as though dealing Fire Damage equal to 10% of your maximum Life
 ]],[[
 Corpsewade
 Iron Greaves
@@ -42,43 +36,32 @@ Trigger Decompose every 1.2 metres travelled
 ]],[[
 The Infinite Pursuit
 Bronze Greaves
-Version: Pre 0.1.1
-Version: Pre 1.0.0
-Version: Current
-Implicits: 1
-{version:3}Grants Skill: Bonespear Field
-{version:1,2}10% increased Movement Speed
-{version:3}15% increased Movement Speed
+Variant: Pre 0.1.1
+Variant: Current
+15% increased Movement Speed
 (100-150)% increased Armour
 +(80-100) to maximum Life
-{version:1,2}(80-100)% increased Chance to be afflicted by Ailments when Hit
-{version:1}20% increased Movement Speed while affected by an Ailment
-{version:2}25% increased Movement Speed while affected by an Ailment
-{version:3}(10-20)% increased Hazard Critical Hit Chance
-{version:3}50% increased Hazard Critical Hit Damage Bonus
+(80-100)% increased Chance to be afflicted by Ailments when Hit
+{variant:1}20% increased Movement Speed while affected by an Ailment
+{variant:2}25% increased Movement Speed while affected by an Ailment
 ]],[[
 Legionstride
 Rough Greaves
-Version: Pre 0.1.1
-Version: Pre 1.0.0
-Version: Current
-{version:2,3}+(50-70) to Armour
-{version:1}(50-80)% increased Armour
-{version:1}+(30-50) to Stun Threshold
-{version:2,3}+(50-70) to Stun Threshold
+Variant: Pre 0.1.1
+Variant: Current
+{variant:2}+(50-70) to Armour
+{variant:1}(50-80)% increased Armour
+{variant:1}+(30-50) to Stun Threshold
+{variant:2}+(50-70) to Stun Threshold
 +10% to Block chance
 -10 Physical damage taken from Projectile Attacks
-{version:3}20% increased Movement Speed while Sprinting
-{version:3}100% increased Block chance while Sprinting
 ]],[[
 Trampletoe
 Trimmed Greaves
-Version: Pre 0.1.1
-Version: Pre 1.0.0
-Version: Current
-{version:1}10% increased Movement Speed
-{version:2}15% increased Movement Speed
-{version:3}20% increased Movement Speed
+Variant: Pre 0.1.1
+Variant: Current
+{variant:1}10% increased Movement Speed
+{variant:2}20% increased Movement Speed
 (50-100)% increased Armour
 50% increased Attribute Requirements
 Deal 30% of Overkill damage to enemies within 2 metres of the enemy killed
@@ -115,22 +98,16 @@ Variant: Current
 Gain 0% to 40% increased Movement Speed at random when Hit, until Hit again
 ]],[[
 Thunderstep
-Steeltoe Boots
-Version: Pre 0.1.1
-Version: Pre 1.0.0
-Version: Current
-Implicits: 1
-{version:3}Grants Skill: Thunderous Impact
-{version:1}(10-15)% increased Movement Speed
-{version:2}(10-20)% increased Movement Speed
-{version:3}(15-25)% increased Movement Speed
-{version:1,2}(40-60)% increased Evasion Rating
-{version:3}(80-100)% increased Evasion Rating
+Studded Boots
+Source: No longer obtainable
+Variant: Pre 0.1.1
+Variant: Current
+{variant:1}(10-15)% increased Movement Speed
+{variant:2}(15-25)% increased Movement Speed
+(80-100)% increased Evasion Rating
 +(3-5)% to Maximum Lightning Resistance
-{version:1}+(25-35)% to Lightning Resistance
-{version:2,3}+(30-50)% to Lightning Resistance
-{version:3}+(10-15) to Dexterity
-{version:3}Skills which leap into the air Trigger Thunderous Impact when you land
+{variant:1}+(25-35)% to Lightning Resistance
+{variant:2}+(30-50)% to Lightning Resistance
 ]],
 -- Boots: Energy Shield
 [[
@@ -167,17 +144,14 @@ Your speed is unaffected by Slows
 ]],[[
 Windscream
 Feathered Sandals
-Version: Pre 0.1.1
-Version: Pre 1.0.0
-Version: Current
-{version:1}(10-15)% increased Movement Speed
-{version:2}(10-20)% increased Movement Speed
-{version:3}(15-20)% increased Movement Speed
+Variant: Pre 0.1.1
+Variant: Current
+{variant:1}(10-15)% increased Movement Speed
+{variant:2}(15-20)% increased Movement Speed
 (50-100)% increased Energy Shield
 +(10-20) to Intelligence
-{version:2,3}Curse Skills have (10-20)% increased Cast Speed
+{variant:2}Curse Skills have (10-20)% increased Cast Speed
 Curses have no Activation Delay
-Whispers of Doom
 ]],[[
 Wondertrap
 Silk Slippers
@@ -216,10 +190,6 @@ Iron Reflexes
 ]],[[
 Obern's Bastion
 Stacked Sabatons
-Version: Pre 1.0.0
-Version: Current
-Implicits: 1
-{version:2}Grants Skill: Bastion of Light
 (150-200)% increased Armour and Evasion
 (20-25) Life Regeneration per second
 200% increased Stun Recovery
@@ -263,18 +233,12 @@ Drop Shocked Ground while moving, lasting 8 seconds
 -- Boots: Evasion/Energy Shield
 [[
 Beetlebite
-Threaded Shoes
-Version: Pre 1.0.0
-Version: Current
-Source: Drops in Act 2
-Implicits: 1
-{version:2}Grants Skill: Beetle Swarm
-{version:1}(20-30)% increased Movement Speed
-{version:2}(15-20)% increased Movement Speed
+Velour Shoes
+Source: Drops from unique{The King in the Mists} in normal{Crux of Nothingness}
+(15-20)% increased Movement Speed
 (60-120)% increased Evasion and Energy Shield
 Aggravate Bleeding on Enemies when they Enter your Presence
-50% chance to Knock Back Bleeding Enemies
-Adds (5-7) to (10-14) Physical Damage to Attacks
+100% increased Thorns damage
 ]],[[
 Ghostmarch
 Threaded Shoes
@@ -288,38 +252,32 @@ Dodge Roll passes through Enemies
 ]],[[
 Powertread
 Hunting Shoes
-Version: Pre 0.1.1
-Version: Pre 0.4.0
-Version: Pre 1.0.0
-Version: Current
-Implicits: 1
-{version:4}Grants Skill: Power Leylines
-{version:1,2}(10-15)% increased Movement Speed
-{version:3,4}(15-20)% increased Movement Speed
+Variant: Pre 0.1.1
+Variant: Pre 0.4.0
+Variant: Current
+{variant:1,2}(10-15)% increased Movement Speed
+{variant:3}(15-20)% increased Movement Speed
 (60-80)% increased Evasion and Energy Shield
 +(10-20) to Intelligence
 +1 to Maximum Power Charges
-{version:1}8% increased Critical Damage Bonus per Power Charge
-{version:2,3}12% increased Critical Damage Bonus per Power Charge
-{version:4}20% chance for Remnants to be Power Charge Remnants instead
+{variant:1}8% increased Critical Damage Bonus per Power Charge
+{variant:2,3}12% increased Critical Damage Bonus per Power Charge
 ]],
 -- Boots: Armour/Evasion/Energy Shield
 [[
 Ab Aeterno
 Grand Cuisses
 Source: Drops from unique{Arbiter of Ash} in normal{The Burning Monolith}
-Version: Pre 0.4.0
-Version: Pre 0.5.0
-Version: Pre 1.0.0
-Version: Current
-{version:1,2,3}(15-30)% increased Movement Speed
-{version:4}30% increased Movement Speed
-{version:1}(60-80)% increased Armour, Evasion and Energy Shield
-{version:2}(100-150)% increased Armour, Evasion and Energy Shield
-{version:3,4}(200-250)% increased Armour, Evasion and Energy Shield
+Variant: Pre 0.4.0
+Variant: Pre 0.5.0
+Variant: Current
+30% increased Movement Speed
+{variant:1}(60-80)% increased Armour, Evasion and Energy Shield
+{variant:2}(100-150)% increased Armour, Evasion and Energy Shield
+{variant:3}(200-250)% increased Armour, Evasion and Energy Shield
 Dodge Roll avoids all Hits
-{version:3,4}Gain Overencumbrance for 4 seconds when you Dodge Roll
-{version:3,4}Your speed is unaffected by Slows while Sprinting
-{version:1,2}10% less Movement and Skill Speed per Dodge Roll in the past 20 seconds
+{variant:3}Gain Overencumbrance for 4 seconds when you Dodge Roll
+{variant:3}Your speed is unaffected by Slows while Sprinting
+{variant:1,2}10% less Movement and Skill Speed per Dodge Roll in the past 20 seconds
 ]],
 }

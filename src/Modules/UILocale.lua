@@ -452,6 +452,27 @@ function ui.itemModifier(text, modifier, item)
 	return text
 end
 
+-- Resolve an ambiguous reverse phrase only against the identified base's own implicit.
+function ui.englishBaseImplicit(text, base)
+	local result
+	for _, template in ipairs(base.implicitLines or {}) do
+		local values = {}
+		for value in text:gmatch("%d+[.,]?%d*") do values[#values + 1] = tonumber((value:gsub(",", "."))) end
+		local index, valid = 0, true
+		local candidate = template:gsub("%((%d+[.]?%d*)%-(%d+[.]?%d*)%)", function(low, high)
+			index = index + 1
+			local value = values[index]
+			if not value or value < tonumber(low) or value > tonumber(high) then valid = false; return "?" end
+			return tostring(value)
+		end)
+		if valid and index > 0 and index == #values and translateItemModifier(candidate, "forward") == text then
+			if result and result ~= candidate then return end
+			result = candidate
+		end
+	end
+	return result
+end
+
 function ui.englishItemModifier(text)
 	local bondedPrefix = itemClientText("ItemDisplayShamanOnly") .. " "
 	if text:sub(1, #bondedPrefix) == bondedPrefix then

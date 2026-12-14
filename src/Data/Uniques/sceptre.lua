@@ -9,11 +9,11 @@ Variant: Pre 0.1.1
 Variant: Current
 Implicits: 1
 Grants Skill: Level (1-20) Skeletal Warrior Minion
+{variant:1}Gain 3% of Damage as Chaos Damage per Undead Minion
+{variant:2}Gain 5% of Damage as Chaos Damage per Undead Minion
 +(20-30) to maximum Mana
 +(5-10) to Intelligence
 (10-30)% increased Mana Regeneration Rate
-{variant:1}Gain 3% of Damage as Chaos Damage per Undead Minion
-{variant:2}Gain 5% of Damage as Chaos Damage per Undead Minion
 ]],[[
 Font of Power
 Omen Sceptre
@@ -50,8 +50,6 @@ Implicits: 3
 ]],[[
 Guiding Palm of the Eye
 Shrine Sceptre
-Version: Pre 1.0.0
-Version: Current
 League: Dawn of the Hunt
 Requires Level 65
 Implicits: 1
@@ -62,12 +60,9 @@ Allies in your Presence deal (15-23) to (28-35) added Attack Cold Damage
 +(20-30) to Intelligence
 25% increased Light Radius
 Grants effect of Guided Freezing Shrine
-{version:2}50% reduced Spirit
 ]],[[
 Guiding Palm of the Heart
 Shrine Sceptre
-Version: Pre 1.0.0
-Version: Current
 League: Dawn of the Hunt
 Requires Level 65
 Implicits: 1
@@ -78,12 +73,9 @@ Allies in your Presence deal (15-23) to (28-35) added Attack Fire Damage
 +(20-30) to Strength
 25% increased Light Radius
 Grants effect of Guided Meteoric Shrine
-{version:2}50% reduced Spirit
 ]],[[
 Guiding Palm of the Mind
 Shrine Sceptre
-Version: Pre 1.0.0
-Version: Current
 League: Dawn of the Hunt
 Requires Level 65
 Implicits: 1
@@ -94,12 +86,9 @@ Allies in your Presence deal 1 to (56-70) added Attack Lightning Damage
 +(20-30) to Dexterity
 25% increased Light Radius
 Grants effect of Guided Tempest Shrine
-{version:2}50% reduced Spirit
 ]],[[
 Palm of the Dreamer
 Shrine Sceptre
-Version: Pre 1.0.0
-Version: Current
 League: Dawn of the Hunt
 Requires Level 65
 Implicits: 1
@@ -110,12 +99,9 @@ Allies in your Presence deal (13-17) to (25-37) added Attack Chaos Damage
 23% reduced Light Radius
 (-13-13)% reduced Skill Effect Duration
 Grants effect of Dreaming Gloom Shrine
-{version:2}100% reduced Spirit
 ]],[[
 Sacred Flame
 Shrine Sceptre
-Version: Pre 1.0.0
-Version: Current
 Source: Drops from unique{Arbiter of Ash} in normal{The Burning Monolith}
 Requires Level 55
 Implicits: 1
@@ -124,7 +110,6 @@ Gain (40-60)% of Damage as Extra Fire Damage
 Allies in your Presence Regenerate (2-3)% of their Maximum Life per second
 Allies in your Presence Gain (20-30)% of Damage as Extra Fire Damage
 Enemies in your Presence Resist Elemental Damage based on their Lowest Resistance
-{version:2}50% reduced Spirit
 ]],[[
 Sylvan's Effigy
 Stoic Sceptre

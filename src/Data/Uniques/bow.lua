@@ -10,14 +10,14 @@ Variant: 0.3.0
 Variant: 0.5.0
 Variant: Current
 Implicits: 1
-+50% Surpassing chance to fire an additional Arrow
+Bow Attacks have +50% Surpassing chance to fire an additional Projectile
 {variant:1}+(50-70)% to Critical Damage Bonus
 {variant:2}+(30-40)% to Critical Damage Bonus
 {variant:3,4}+(20-25)% to Critical Damage Bonus
 {variant:1,2,3}Bow Attacks fire 3 additional Arrows
 Gain (20-30) Life per enemy killed
 Gain (12-18) Mana per enemy killed
-{variant:4}+(250-330)% Surpassing chance to fire an additional Arrow
+{variant:4}Bow Attacks have +(250-330)% Surpassing chance to fire an additional Projectile
 ]],[[
 Doomfletch
 Composite Bow
@@ -27,18 +27,15 @@ Variant: Current
 Adds (5-7) to (10-12) Physical Damage
 +10 to Dexterity
 (30-50)% increased Mana Regeneration Rate
-{variant:1}Attacks with this Weapon gain 50% of Physical damage as Extra damage of each Element
-{variant:2}Attacks with this Weapon gain 100% of Physical damage as Extra damage of each Element
+{variant:1}Attacks with this Weapon Gain 50% of Physical damage as extra damage of each Element
+{variant:2}Attacks with this Weapon Gain 100% of Physical damage as extra damage of each Element
 ]],[[
 Fairgraves' Curse
 Artillery Bow
 League: Rise of the Abyssal
-Version: Pre 1.0.0
-Version: Current
-Implicits: 3
+Implicits: 2
 Grants Skill: Level (1-20) Phantasmal Arrow
-{version:1}50% reduced Projectile Range
-{version:2}Bow Rain Skills fire 50% increased number of Projectiles
+Bow Rain Skills fire 50% increased number of Projectiles
 Adds (76-98) to (126-193) Fire Damage
 (200-300)% increased Flammability Magnitude
 (75-100)% increased Ignite Magnitude
@@ -50,7 +47,7 @@ Ironbound
 Warden Bow
 League: Runes of Aldur
 Implicits: 1
-(25-35)% chance to Chain an additional time
+Projectile Attacks have (25-35)% chance to Chain
 +(100-150) to Armour
 (5-10)% increased Attack Speed
 +12% to Block chance
@@ -72,19 +69,18 @@ Elemental Damage from Hits Contributes to Flammability, Ignite, and Chill Magnit
 Lioneye's Glare
 Heavy Bow
 League: Dawn of the Hunt
-Version: Pre 0.4.0
-Version: Pre 1.0.0
-Version: Current
+Variant: Pre 0.4.0
+Variant: Current
 Implicits: 1
-{version:3}Mark Skills have +1 to Limit
+Mark Skills have +1 to Limit
 (150-240)% increased Physical Damage
 +(300-500) to Accuracy Rating
 10% increased Attack Speed
 +(20-30) to Dexterity
 +2 metres to Dodge Roll distance if you haven't Dodge Rolled Recently
 -1 metre to Dodge Roll distance if you've Dodge Rolled Recently
-{version:1}Repeatable Attacks with this Bow Repeat +1 time if no enemies are in your Presence
-{version:2,3}Repeatable Attacks with this Bow Repeat +2 times if no enemies are in your Presence
+{variant:1}Repeatable Attacks with this Bow Repeat +1 time if no enemies are in your Presence
+{variant:2}Repeatable Attacks with this Bow Repeat +2 times if no enemies are in your Presence
 ]],[[
 Quill Rain
 Shortbow
@@ -120,8 +116,8 @@ Variant: Pre 0.4.0
 Variant: Current
 {variant:1}Adds 1 to (200-300) Lightning Damage
 {variant:2}Adds 1 to (300-500) Lightning Damage
-(10-15)% increased Attack Speed
 100% of Lightning Damage Converted to Chaos Damage
+(10-15)% increased Attack Speed
 Chaos Damage from Hits also Contributes to Shock Chance
 ]],[[
 Widowhail

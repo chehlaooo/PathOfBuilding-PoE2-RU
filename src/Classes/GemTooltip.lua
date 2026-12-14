@@ -348,6 +348,9 @@ function GemTooltip.AddGemTooltip(tooltip, build, gemInstance, options)
 		tooltip:AddLine(fontSizeTitle, colorCodes.GEM .. iconNameIndent .. UILocale.gemName(gemInstance.gemData), "FONTIN SC")
 	end
 	tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. iconTagIndent .. (grantedEffect.support and UILocale.gemText("GemStashFilterGreen", gemInstance.gemData.gemType) or UILocale.gemTags(gemInstance.gemData.gemType)), "FONTIN SC")
+	if gemInstance.gemData and gemInstance.gemData.legacyCompatibility then
+		tooltip:AddLine(fontSizeBig,colorCodes.NEGATIVE..(UILocale.language=="ru" and "Данные сохранены для старых билдов; актуальность для 1.0 не подтверждена." or "Data retained for older builds; current 1.0 status is unconfirmed."))
+	end
 	if grantedEffect.partialCalculationWarning then
 		tooltip:AddLine(fontSizeBig,colorCodes.NEGATIVE..(grantedEffect.partialCalculationWarning[UILocale.language] or grantedEffect.partialCalculationWarning.en))
 	end

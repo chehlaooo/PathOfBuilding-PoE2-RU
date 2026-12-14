@@ -1,7 +1,15 @@
-# Sources and scope
+# Source provenance — Russian PoB 0.26.0
 
-PoB source MIT: https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/tree/b9e4a10212dead152ee8e8227425c417513f821c
+Application and English game-data baseline: PathOfBuildingCommunity/PathOfBuilding-PoE2, release v0.26.0, immutable commit `3d6df1a6600976d50131baa5698e606f31e51db5`.
 
-Game data copyright Grinding Gear Games; extracted installed client27312575. Updated data inputs: gems cc18990, uniques21f0db4. Display dictionaries include official Russian strings and reviewed editorial translations where marked in release source proofs. Not all combat mechanics are modeled.
+Source: https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/tree/3d6df1a6600976d50131baa5698e606f31e51db5
 
-Lua source is distributed directly in this package. Updater source: Source/Updater/PoB2RUUpdater.cs. Renderer SimpleGraphic.dll SHA256 21c15363eb66c733130b42450c5ec8b21396aa60d10f18017a03fa6d2618fdf9; Liberation Sans OFL license in SimpleGraphic/Fonts. Native overlay provenance is supplied with the release handoff.
+All 2048 upstream src files were verified against the immutable Git-tree blob hashes before integration. This release uses the complete upstream baseline with documented Russian localization and compatibility modifications. It is not the earlier b9e4 selective-backport candidate.
+
+Russian localization and presentation are inherited from the independently reviewed Russian PoB builds. Official strings originate from extracted Russian game client data using stable IDs and exact English matching. Some missing text has explicitly documented editorial translations in the project evidence. Unmatched new strings may remain English. Translation is a display layer; calculation data remains based on upstream 0.26.0 except explicitly documented compatibility or incomplete-model handling.
+
+The accepted Liberation/DirectWrite renderer is retained. Its established font component SHA256 is `21c15363eb66c733130b42450c5ec8b21396aa60d10f18017a03fa6d2618fdf9`. Renderer source and build provenance are included under Source; upstream renderer DLLs were not silently substituted.
+
+The portable updater targets `chehlaooo/PathOfBuilding-PoE2-RU` and verifies release asset SHA256. Its source is included under Source/Updater. Local/private user builds, account state, API responses and QA drivers are excluded from the distribution.
+
+The package metadata identifies the upstream baseline. It does not certify every game mechanic, every build, or every translated term as tested in game. See the release notes and warnings in the application.

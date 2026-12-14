@@ -1,3 +1,4 @@
+local legacyBaseNames026=LoadModule("Data/LegacyBaseNames026")
 -- Path of Building
 --
 -- Class: Item
@@ -123,6 +124,22 @@ local function baseHasImplicitLine(item, line)
 		end
 	end
 	return false
+end
+
+-- Copied items list granted skills in their own section, without an "(implicit)" tag
+local function isGrantedSkillSection(rawLines, l)
+	local foundSkill = false
+	while rawLines[l] and rawLines[l] ~= "--------" do
+		local line = rawLines[l]:gsub("%b{}", "")
+		if line ~= "" then
+			if not line:match("^Grants Skill:") then
+				return false
+			end
+			foundSkill = true
+		end
+		l = l + 1
+	end
+	return foundSkill
 end
 
 -- Special function to store unique instances of modifier on specific item slots
@@ -543,7 +560,7 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 			if unidentifiedBase and not identifiedBase then
 				unidentified = true
 				self.name = "Unidentified item"
-				self.baseName = self.rawLines[l]
+				self.baseName = unidentifiedBase.name
 				self.base = unidentifiedBase
 			else
 				self.name = self.rawLines[l]
@@ -561,6 +578,42 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 		-- Found the name for a rare or unique, but let's parse it if it's a magic or normal or Unidentified item to get the base
 		if not (self.rarity == "NORMAL" or self.rarity == "MAGIC" or unidentified) then
 			l = l + 1
+		end
+	end
+	-- 1.0 weapons may share an English name with a different legacy ID.
+	-- Only an exact saved ID + matching header may override legacy lookup.
+	local weaponId = forcedBaseId or raw:match("\nBase Type Id: ([^\r\n]+)")
+	local weapon = weaponId and data.itemBases[weaponId]
+	if weapon and legacyBaseNames026[weaponId] and self.rawLines[l] then
+		local line=self.rawLines[l]
+		for oldName in pairs(legacyBaseNames026[weaponId])do
+			local a,b=line:find(oldName,1,true)
+			if a and (line==oldName or (self.rarity=="MAGIC" and
+				(a==1 or line:sub(a-1,a-1)==" ") and (b==#line or line:sub(b+1,b+1)==" "))) then
+				self.rawLines[l]=line:sub(1,a-1)..weapon.name..line:sub(b+1)
+				if self.name==line and (self.rarity=="NORMAL" or self.rarity=="MAGIC")then self.name=self.rawLines[l]end
+				break
+			end
+		end
+	end
+
+	-- Resolve a current external header with no ID only when it has no legacy owner.
+	local header = self.rawLines[l]
+	if not weaponId and header and not data.itemBasesByName[header] and header:match("^[A-Z]") then
+		for _, candidate in pairs(data.itemBases) do
+			if candidate.clientWeaponName == header then
+				weapon = candidate
+				break
+			end
+		end
+	end
+	if weapon and weapon.clientWeaponName and self.rawLines[l] then
+		local line = self.rawLines[l]
+		local a, b = line:find(weapon.clientWeaponName, 1, true)
+		if a and (line == weapon.clientWeaponName or (self.rarity == "MAGIC" and
+			(a == 1 or line:sub(a-1,a-1) == " ") and (b == #line or line:sub(b+1,b+1) == " "))) then
+			self.rawLines[l] = line:sub(1,a-1) .. weapon.name .. line:sub(b+1)
+			if self.name == line and (self.rarity == "NORMAL" or self.rarity == "MAGIC") then self.name = self.rawLines[l] end
 		end
 	end
 	self.checkSection = false
@@ -692,6 +745,7 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 	local hasSerializedCraftedAffixes
 	local gameModeStage = "FINDIMPLICIT"
 	local foundExplicit, foundImplicit
+	local inGrantedSkillSection = false
 	local linePrefix = ""
 	local linePostfix = ""
 	while self.rawLines[l] do
@@ -704,6 +758,7 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 			linePrefix = ""
 			linePostfix = ""
 			self.checkSection = true
+			inGrantedSkillSection = false
 		elseif line == "Sanctified" then
 			self.sanctified = true
 			self.corruptible = false
@@ -794,7 +849,12 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 			line = linePrefix .. line .. linePostfix
 			local lineIsBaseImplicit = mode == "GAME" and not self.crafted and baseHasImplicitLine(self, line)
 			if self.checkSection then
-				if gameModeStage == "IMPLICIT" then
+				if mode == "GAME" and gameModeStage ~= "EXPLICIT" and gameModeStage ~= "DONE" and isGrantedSkillSection(self.rawLines, l) then
+					-- Granted skills are implicits, so the explicits are still to come
+					gameModeStage = "IMPLICIT"
+					foundImplicit = true
+					inGrantedSkillSection = true
+				elseif gameModeStage == "IMPLICIT" then
 					if foundImplicit and not lineIsBaseImplicit then
 						-- There were definitely implicits, so any following non-base-implicit modifiers must be explicits
 						gameModeStage = "EXPLICIT"
@@ -1002,7 +1062,7 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 						reportedWeaponStats.PhysicalMin, reportedWeaponStats.PhysicalMax = tonumber(min), tonumber(max)
 					end
 				-- Anything else is an explicit with a colon in it (Fortress Covenant, Pure Talent, etc) unless it's part of the custom name
-				elseif not lineIsBaseImplicit and not (self.name:match(specName) and self.name:match(specVal)) then
+				elseif not lineIsBaseImplicit and not inGrantedSkillSection and not (self.name:match(specName) and self.name:match(specVal)) then
 					foundExplicit = true
 					gameModeStage = "EXPLICIT"
 				end
@@ -1102,6 +1162,8 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 				end
 				local baseCandidates = data.itemBasesByName[baseName]
 				if baseCandidates then
+					-- Old base names resolve to the renamed base
+					baseName = baseCandidates[1].name
 					-- Items with variants can have multiple bases
 					self.baseLines[baseName] = {
 						line = baseName,
@@ -1298,6 +1360,10 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 				end
 				modLine.socketedAugmentTypeOverride = lineLower:match("^this item gains bonuses from socketed items as though it was a? ?(.+)$")
 				modLine.socketedSoulCoreType = lineLower:match("^this item gains bonuses from socketed soul cores as though it was also a? ?(.+)$")
+				-- Shield Soul Core effects are exported under equivalent shield subtype keys.  This needs a refactor...
+				if modLine.socketedSoulCoreType == "shield" then
+					modLine.socketedSoulCoreType = "targe"
+				end
 
 				-- some tags might not match up exactly to tag strings. this has a list of exceptions
 				local modMagnitudeTagMap = {
@@ -1985,14 +2051,15 @@ function ItemClass:BuildRaw()
 		self:ApplySocketedRuneDisplayScalars()
 	end
 	t_insert(rawLines, "Rarity: " .. self.rarity)
+	local exportName = self.base and not self.baseList and self.base.clientWeaponName or self.baseName
 	if self.title then
 		t_insert(rawLines, self.title)
-		t_insert(rawLines, self.baseName)
+		t_insert(rawLines, exportName)
 	else
-		t_insert(rawLines, (self.namePrefix or "") .. self.baseName .. (self.nameSuffix or ""))
+		t_insert(rawLines, (self.namePrefix or "") .. exportName .. (self.nameSuffix or ""))
 	end
 	-- Items with base variants re-resolve from their tagged implicits instead
-	if self.base and self.base.id and not self.baseList and #(data.itemBasesByName[self.baseName] or {}) > 1 then
+	if self.base and self.base.id and not self.baseList and (self.base.clientWeaponName or self.ambiguousWeapon or #(data.itemBasesByName[self.baseName] or {}) > 1) then
 		t_insert(rawLines, "Base Type Id: " .. self.base.id)
 	end
 	if self.charmLimit then
@@ -2326,7 +2393,7 @@ function ItemClass:UpdateRunes()
 				end
 				for soulCoreType in pairs(soulCoreTypes) do
 					local soulCoreMod = rune[soulCoreType]
-					if soulCoreMod and soulCoreMod.type == "SoulCore" then
+					if soulCoreType ~= baseType and soulCoreType ~= specificType and soulCoreMod and soulCoreMod.type == "SoulCore" then
 						t_insert(gatheredMods, soulCoreMod)
 					end
 				end
@@ -2520,7 +2587,10 @@ function ItemClass:GetSocketedAugmentTypes()
 	local baseType = self.base.weapon and "weapon" or self.base.armour and "armour" or (self.base.tags.wand or self.base.tags.staff or self.base.tags.sceptre) and "caster"
 	local specificType =
 		(subType == "warstaff" and "quarterstaff") or
+		(itemType == "shield" and subType == "armour" and "tower shield") or
 		(itemType == "shield" and subType == "evasion" and "buckler") or
+		(itemType == "shield" and subType == "armour/evasion" and "targe") or
+		(itemType == "shield" and subType == "armour/energy shield" and "crest shield") or
 		itemType
 
 	if self.socketedAugmentTypeOverride then
@@ -2554,7 +2624,12 @@ function ItemClass:GetArmourDataValue(name, level)
 	if not armourData then
 		return 0
 	end
-	return (armourData[name] or 0) + round((armourData[name.."PerLevel"] or 0) * (level or 0))
+	local perLevel = armourData[name.."PerLevel"] or 0
+	if perLevel == 0 then
+		return armourData[name] or 0
+	end
+	-- The game rounds the per-level part down and adds it to the flat value before increases and quality apply
+	return round((armourData[name.."Flat"] + m_floor(perLevel * (level or 0))) * armourData[name.."Scale"])
 end
 
 -- Calculate local modifiers, and removes them from the modifier list
@@ -2725,14 +2800,20 @@ function ItemClass:BuildModListForSlotNum(baseList, slotNum)
 		armourData.ArmourBase = self.base.armour.Armour or 0
 		armourData.Armour = round((armourBase + armourEvasionBase + armourEnergyShieldBase) * (1 + (armourInc + armourEvasionInc + armourEnergyShieldInc + defencesInc) / 100) * (1 + (qualityScalar / 100)))
 		armourData.EvasionBase = self.base.armour.Evasion or 0
-		armourData.Evasion = round((evasionBase + armourEvasionBase + evasionEnergyShieldBase) * (1 + (evasionInc + armourEvasionInc + evasionEnergyShieldInc + defencesInc) / 100) * (1 + (qualityScalar / 100)))
+		armourData.EvasionFlat = evasionBase + armourEvasionBase + evasionEnergyShieldBase
+		armourData.EvasionScale = (1 + (evasionInc + armourEvasionInc + evasionEnergyShieldInc + defencesInc) / 100) * (1 + (qualityScalar / 100))
+		armourData.Evasion = round(armourData.EvasionFlat * armourData.EvasionScale)
 		armourData.EnergyShieldBase = self.base.armour.EnergyShield or 0
-		armourData.EnergyShield = round((energyShieldBase + evasionEnergyShieldBase + armourEnergyShieldBase) * (1 + (energyShieldInc + armourEnergyShieldInc + evasionEnergyShieldInc + defencesInc) / 100) * (1 + (qualityScalar / 100)))
+		armourData.EnergyShieldFlat = energyShieldBase + evasionEnergyShieldBase + armourEnergyShieldBase
+		armourData.EnergyShieldScale = (1 + (energyShieldInc + armourEnergyShieldInc + evasionEnergyShieldInc + defencesInc) / 100) * (1 + (qualityScalar / 100))
+		armourData.EnergyShield = round(armourData.EnergyShieldFlat * armourData.EnergyShieldScale)
 		armourData.WardBase = self.base.armour.Ward or 0
-		armourData.Ward = round((wardBase) * (1 + (wardInc + defencesInc) / 100) * (1 + (qualityScalar / 100)))
-		armourData.EvasionPerLevel = evasionPerLevel * (1 + (evasionInc + armourEvasionInc + evasionEnergyShieldInc + defencesInc) / 100) * (1 + (qualityScalar / 100))
-		armourData.EnergyShieldPerLevel = energyShieldPerLevel * (1 + (energyShieldInc + armourEnergyShieldInc + evasionEnergyShieldInc + defencesInc) / 100) * (1 + (qualityScalar / 100))
-		armourData.WardPerLevel = wardPerLevel * (1 + (wardInc + defencesInc) / 100) * (1 + (qualityScalar / 100))
+		armourData.WardFlat = wardBase
+		armourData.WardScale = (1 + (wardInc + defencesInc) / 100) * (1 + (qualityScalar / 100))
+		armourData.Ward = round(armourData.WardFlat * armourData.WardScale)
+		armourData.EvasionPerLevel = evasionPerLevel
+		armourData.EnergyShieldPerLevel = energyShieldPerLevel
+		armourData.WardPerLevel = wardPerLevel
 
 		if self.base.armour.BlockChance then
 			armourData.BlockChance = m_floor((self.base.armour.BlockChance + calcLocal(modList, "BlockChance", "BASE", 0)) * (1 + calcLocal(modList, "BlockChance", "INC", 0) / 100))
@@ -2742,6 +2823,8 @@ function ItemClass:BuildModListForSlotNum(baseList, slotNum)
 		end
 		for _, value in ipairs(modList:List(nil, "ArmourData")) do
 			armourData[value.key] = value.value
+			-- An override such as "Has no Energy Shield" replaces the per-level part too
+			armourData[value.key.."PerLevel"] = nil
 		end
 	elseif self.base.flask then
 		local flaskData = self.flaskData
@@ -2954,8 +3037,12 @@ function ItemClass:BuildModList()
 	for _, modLine in ipairs(self.classRequirementModLines) do
 		processModLine(modLine)
 	end
+	local displaySkills = data.characterSkillDisplayMods[self.base.type]
+	local implicitSkill = displaySkills and itemLib.getImplicitDisplaySkill(self, displaySkills)
 	for _, modLine in ipairs(self.implicitModLines) do
-		processModLine(modLine)
+		if not implicitSkill or displaySkills[modLine.line:lower()] ~= implicitSkill then
+			processModLine(modLine)
+		end
 	end
 	for _, modLine in ipairs(self.explicitModLines) do
 		processModLine(modLine)
@@ -2988,8 +3075,13 @@ function ItemClass:BuildModList()
 	end
 	for _, skill in ipairs(baseList:List(nil, "ExtraSkill")) do
 		if skill.name ~= "Unknown" then
+			-- Preserve explicit levels while resolving ambiguous names such as Parry by item type.
+			local effect = displaySkills and data.skills[skill.skillId]
+			local display = effect and displaySkills["grants skill: " .. effect.name:lower()]
+			local skillId = skillVariants[skill.skillId] or display and display.gem and display.gem.grantedEffectId or skill.skillId
 			t_insert(self.grantedSkills, {
-				skillId = skillVariants[skill.skillId] or skill.skillId,
+				skillId = skillId,
+				legacySkillId = display and skillId ~= skill.skillId and skill.skillId or nil,
 				level = skill.level,
 				noSupports = skill.noSupports,
 				noReservation = self.base and self.base.grantedSkillsHaveNoReservation or nil,

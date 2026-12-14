@@ -233,6 +233,9 @@ local function applySpecial(val, spec)
 			-- Never modify the caller's range table through the shared reference.
 			val[spec.v] = { min = round(360 / maximum, 2), max = round(360 / minimum, 2), fmt = "g" }
 		end
+	elseif spec.k == "subtract_one" then
+		val[spec.v].min = val[spec.v].min - 1
+		val[spec.v].max = val[spec.v].max - 1
 	elseif spec.k == "reminderstring" or spec.k == "canonical_line" or spec.k == "canonical_stat" then
 	elseif spec.k then
 		ConPrintf("Unknown description function: %s", spec.k)

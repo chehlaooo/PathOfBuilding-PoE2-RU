@@ -49,18 +49,18 @@ Implicits: 1
 ]],[[
 Blackflame
 Amethyst Ring
-Version: Pre 0.5.0
-Version: Current
+Variant: Pre 0.5.0
+Variant: Current
 Implicits: 1
 {tags:chaos}+(7-13)% to Chaos Resistance
 {tags:mana}(15-30)% increased Mana Regeneration Rate
 {tags:fire}Ignite you inflict deals Chaos Damage instead of Fire Damage
-{version:1}{tags:fire}50% increased Ignite Magnitude
-{version:2}{tags:fire}(80-100)% increased Ignite Magnitude
-{version:1}{tags:fire}50% increased Ignite Duration on Enemies
-{version:2}{tags:fire}(60-75)% reduced Ignite Duration on Enemies
-{version:2}{tags:fire}Withered does not expire on Enemies Ignited by you
-{version:2}Withered you inflict also increases Fire Hit Damage Taken
+{variant:1}{tags:fire}50% increased Ignite Magnitude
+{variant:2}{tags:fire}(80-100)% increased Ignite Magnitude
+{variant:1}{tags:fire}50% increased Ignite Duration on Enemies
+{variant:2}{tags:fire}(60-75)% reduced Ignite Duration on Enemies
+{variant:2}{tags:fire,chaos}Withered you inflict also increases Fire Hit Damage Taken
+{variant:2}{tags:fire}Withered does not expire on Enemies Ignited by you
 ]],[[
 Blackheart
 Iron Ring
@@ -116,10 +116,10 @@ Topaz Ring
 Requires Level 32
 Implicits: 1
 {tags:lightning}+(20-30)% to Lightning Resistance
+100% of Lightning Damage Converted to Cold Damage
 {tags:attribute}+(10-20) to Intelligence
 {tags:mana}(25-35)% increased Mana Regeneration Rate
 {tags:cold}(20-30)% increased Freeze Buildup
-100% of Lightning Damage Converted to Cold Damage
 ]],[[
 Cracklecreep
 Ruby Ring
@@ -128,7 +128,8 @@ Implicits: 1
 {tags:fire}(20-30)% increased Fire Damage
 {tags:life}(3.1-6) Life Regeneration per second
 {tags:mana}(20-30)% increased Mana Regeneration Rate
-Ignites you inflict spread to other Enemies that stay within 1.5 metres for 1 second
+Ignites you inflict spread to other Enemies that
+stay within 1.5 metres for 0.5 seconds
 ]],[[
 Death Rush
 Emerald Ring
@@ -194,16 +195,14 @@ You have Consecrated Ground around you while stationary
 ]],[[
 Glowswarm
 Lazuli Ring
-Version: Pre 0.5.0
-Version: Pre 1.0.0
-Version: Current
+Variant: Pre 0.5.0
+Variant: Current
 Implicits: 1
 {tags:mana}+(20-30) to maximum Mana
 {tags:mana}+(40-60) to maximum Mana
 {tags:mana}(20-30)% increased Flask Mana Recovery rate
-{version:1,2}Mana Flasks gain (0.17-0.25) charges per Second
-{version:3}Mana Flasks gain (0.3-0.5) charges per Second
-{version:2,3}Using a Mana Flask grants Guard equal to 100% of Flask's recovery amount for 4 seconds
+Mana Flasks gain (0.3-0.5) charges per Second
+{variant:2}Using a Mana Flask grants Guard equal to 100% of Flask's recovery amount for 4 seconds
 ]],[[
 Heartbound Loop
 Pearl Ring
@@ -217,18 +216,16 @@ Implicits: 1
 ]],[[
 Icefang Orbit
 Iron Ring
-Version: Pre 1.0.0
-Version: Current
 League: Dawn of the Hunt
 Requires Level 36
 Implicits: 1
 {tags:physical,attack}Adds 1 to 4 Physical Damage to Attacks
 {tags:physical,attack}Adds (5-7) to (9-13) Physical Damage to Attacks
 {tags:attribute}+(20-30) to Dexterity
+(10-20)% chance to Poison on Hit
 {tags:cold}All Damage taken from Hits while Poisoned Contributes to Magnitude of Chill on you
 {tags:cold}All Damage from Hits against Poisoned targets Contributes to Chill Magnitude
-{version:1}(15-25)% increased Magnitude of Poison you inflict
-{version:2}(25-35)% increased Magnitude of Poison you inflict
+(25-35)% increased Magnitude of Poison you inflict
 ]],[[
 Kalandra's Touch
 Ring
@@ -251,21 +248,19 @@ Ming's Heart
 Amethyst Ring
 Implicits: 1
 {tags:chaos}+(7-13)% to Chaos Resistance
-{tags:life}20% reduced maximum Life
 {tags:chaos}Gain (30-40)% of Damage as Extra Chaos Damage
+{tags:life}20% reduced maximum Life
 {tags:defences}30% reduced Global Armour, Evasion and Energy Shield
 ]],[[
 Original Sin
 Amethyst Ring
-Version: Pre 0.1.1
-Version: Pre 1.0.0
-Version: Current
+Variant: Pre 0.1.1
+Variant: Current
 Implicits: 1
 {tags:chaos}+(7-13)% to Chaos Resistance
 {tags:chaos}100% of Elemental Damage Converted to Chaos Damage
-{version:2,3}{tags:chaos}+(17-23)% to Chaos Resistance
-{version:1}{tags:chaos}Chaos Resistance is zero
-{version:3}Chaos Resistance of Enemies in your Presence is 0
+{variant:2}{tags:chaos}+(17-23)% to Chaos Resistance
+{variant:1}{tags:chaos}Chaos Resistance is zero
 ]],[[
 Perandus Seal
 Gold Ring
@@ -313,18 +308,16 @@ You can only Socket Ruby Jewels in this item
 ]],[[
 Seed of Cataclysm
 Lazuli Ring
-Version: Pre 0.5.0
-Version: Pre 1.0.0
-Version: Current
+Variant: Pre 0.5.0
+Variant: Current
 Implicits: 1
 {tags:mana}+(20-30) to maximum Mana
-{version:1,2}{tags:caster}(30-50)% increased Critical Hit Chance for Spells
-{version:3}{tags:caster}(25-40)% increased Critical Hit Chance for Spells
-{version:1}{tags:caster}(30-50)% increased Critical Spell Damage Bonus
-{version:2,3}{tags:caster}5% reduced Critical Spell Damage Bonus per Critical Hit you've dealt with Spells Recently
+{tags:caster}(25-40)% increased Critical Hit Chance for Spells
+{variant:1}{tags:caster}(30-50)% increased Critical Spell Damage Bonus
+{variant:2}{tags:caster}5% reduced Critical Spell Damage Bonus per Critical Hit you've dealt with Spells Recently
 {tags:chaos}+(13-17)% to Chaos Resistance
 {tags:mana}10% increased Mana Cost of Skills
-{version:2,3}{tags:caster}(15-30)% chance for Spell Damage with Critical Hits to be Lucky
+{variant:2}{tags:caster}(15-30)% chance for Spell Damage with Critical Hits to be Lucky
 ]],[[
 Snakepit
 Pearl Ring
@@ -340,15 +333,16 @@ Projectiles from Spells cannot Pierce
 ]],[[
 The Taming
 Prismatic Ring
-LevelReq: 42
 League: Runes of Aldur
+Requires Level 42
 Implicits: 1
 {tags:fire,cold,lightning}+(7-10)% to all Elemental Resistances
 {tags:fire,cold,lightning}+(10-20)% to all Elemental Resistances
 {tags:fire,cold,lightning}(10-20)% increased Damage for each type of Elemental Ailment on Enemy
-Wind Skills which can be boosted by Elemental Ground Surfaces have a (25-50)% chance to count as being boosted by Ignited Ground
-Wind Skills which can be boosted by Elemental Ground Surfaces have a (25-50)% chance to count as being boosted by Shocked Ground
-Wind Skills which can be boosted by Elemental Ground Surfaces have a (25-50)% chance to count as being boosted by Chilled Ground
+Wind Skills which can be boosted by Elemental Ground Surfaces have:
+(25-50)% chance to count as being boosted by Ignited Ground,
+(25-50)% chance to count as being boosted by Shocked Ground,
+(25-50)% chance to count as being boosted by Chilled Ground
 ]],[[
 Thief's Torment
 Emerald Ring
@@ -375,20 +369,16 @@ Gain 1 Dark Whisper every second there is a Cursed Enemy in your Presence
 ]],[[
 Venopuncture
 Iron Ring
-LevelReq: 36
-Version: Pre 1.0.0
-Version: Current
 League: Dawn of the Hunt
 Requires Level 36
 Implicits: 1
 {tags:physical,attack}Adds 1 to 4 Physical Damage to Attacks
 {tags:physical,attack}Adds (5-7) to (9-13) Physical Damage to Attacks
 {tags:attribute}+(20-30) to Strength
-{version:1}(10-20)% chance to inflict Bleeding
+(10-20)% chance to inflict Bleeding
 {tags:physical,attack}(15-25)% increased Magnitude of Bleeding you inflict
 {tags:cold}All Damage taken from Hits while Bleeding Contributes to Magnitude of Chill on you
 {tags:cold}All Damage from Hits against Bleeding targets Contributes to Chill Magnitude
-{version:2}Bleeding Enemies you Kill with Hits Shatter
 ]],[[
 Ventor's Gamble
 Gold Ring
@@ -423,9 +413,9 @@ Requires Level 32
 Implicits: 1
 {tags:cold}+(20-30)% to Cold Resistance
 {tags:speed}(5-10)% increased Skill Speed
+100% of Cold Damage Converted to Lightning Damage
 {tags:attribute}+(10-20) to Dexterity
 {tags:mana}(25-35)% increased Mana Regeneration Rate
-100% of Cold Damage Converted to Lightning Damage
 ]],[[
 Zaida's Longevity
 Ring

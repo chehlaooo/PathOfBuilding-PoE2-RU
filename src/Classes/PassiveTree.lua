@@ -590,10 +590,10 @@ function PassiveTreeClass:ProcessNode(node)
 	self:ProcessStats(node)
 
 	-- if this node isSwitchable then parse also subnodes
-	if node.isSwitchable or node.isAttribute then
+	if node.isSwitchable or node.isAttribute or node.isMultipleChoiceVariant then
 		for class, switchNode in pairs(node.options) do
 			setmetatable(switchNode, { __index = node })
-			if node.isAttribute then
+			if node.isAttribute or node.isMultipleChoiceVariant then
 				switchNode.id = node.id
 			end
 			switchNode.dn = switchNode.name
@@ -610,6 +610,21 @@ function PassiveTreeClass:ProcessNode(node)
 			end
 
 			self:ProcessStats(switchNode)
+		end
+	end
+
+	-- Cache all choices for display and search without adding their effects to modList.
+	if node.isMultipleChoiceVariant then
+		node.sd = copyTable(node.stats)
+		for _, option in ipairs(node.options) do
+			t_insert(node.sd, option.dn)
+			t_insert(node.mods, { isVariantName = true })
+			for i, line in ipairs(option.sd) do
+				if not isValueInArray(node.stats, line) then
+					t_insert(node.sd, line)
+					t_insert(node.mods, option.mods[i])
+				end
+			end
 		end
 	end
 end

@@ -605,6 +605,16 @@ function isValueInArrayPred(table, predicate)
 	end
 end
 
+local weaponSetSlotSuffix = { "", " Swap", " Set 3" }
+-- "Weapon 1 Swap Jewel Socket 1" -> "Weapon 1 Jewel Socket 1"
+function baseWeaponSlotName(slotName)
+	return (slotName:gsub(" Swap", ""):gsub(" Set 3", ""))
+end
+-- ("Weapon 1 Jewel Socket 1", 3) -> "Weapon 1 Set 3 Jewel Socket 1"
+function weaponSetSlotName(slotName, weaponSet)
+	return (baseWeaponSlotName(slotName):gsub("^Weapon %d", "%0" .. weaponSetSlotSuffix[weaponSet]))
+end
+
 -- Pretty-prints a table
 function prettyPrintTable(tbl, pre, outFile)
 	pre = pre or ""
@@ -1109,16 +1119,6 @@ function getHashFromString(string)
 	return common.sha1(string)
 end
 
--- Returns virtual screen size
-function GetVirtualScreenSize()
-	local width, height = GetScreenSize()
-	local scale = GetScreenScale and GetScreenScale() or 1.0
-	if scale ~= 1.0 then
-		width = math.floor(width / scale)
-		height = math.floor(height / scale)
-	end
-	return width, height
-end
 -- used for calculating the hash field of a stat
 local GGG_STAT_HASH32_SEED = 0xC58F1A7B
 -- used for calculating the trade hash from stat hash fields

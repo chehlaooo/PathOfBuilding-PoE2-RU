@@ -73,6 +73,10 @@ colorCodes = {
 	MEMORY = "^xBFE2FA",
 	SPIRIT = "^xF5D076",
 }
+colorCodes.WEAPONSET1 = colorCodes.NEGATIVE
+colorCodes.WEAPONSET2 = colorCodes.POSITIVE
+-- Light blue
+colorCodes.WEAPONSET3 = "^x40A0FF"
 colorCodes.STRENGTH = colorCodes.MARAUDER
 colorCodes.DEXTERITY = colorCodes.RANGER
 colorCodes.INTELLIGENCE = colorCodes.WITCH
@@ -260,6 +264,7 @@ ModFlag.Flail =		 0x0000000008000000
 ModFlag.Spear =		 0x0000000010000000
 ModFlag.Warstaff =	 0x0000000020000000
 ModFlag.Talisman =	 0x0000000040000000
+ModFlag.Trap =		 0x0000000080000000
 -- Weapon classes
 ModFlag.WeaponMelee =0x0000000100000000
 ModFlag.WeaponRanged=0x0000000200000000
@@ -623,54 +628,56 @@ SkillType = {
 	SupportedByAbidingHex = 288,
 	SupportedByFrenziedRiposte = 289,
 	SupportedByCreepingChill = 290,
-	-- PoE2 1.0 ActiveSkillType names
-	AppliesDecay = 291,
-	AppliesParried = 292,
-	Bone = 293,
-	CanGainGlory = 294,
-	CannotHaveCooldown = 295,
-	CannotHaveUsageCondition = 296,
-	ChannelSkillCanRequeue = 297,
-	ConsumesInfusion = 298,
-	CreatesGasCloud = 299,
-	CreatesPackCompanion = 300,
-	CreatesShades = 301,
-	DoesNotBreakStealth = 302,
-	Fragment = 303,
-	IceFragment = 304,
-	IsTempestBell = 305,
-	Merging = 306,
-	NotUsedByDuplicants = 307,
-	ReadiedSkill = 308,
-	ShieldSkill = 309,
-	SupportedByBrutusBrain = 310,
-	TriggeredByTrap = 311,
-	-- Further 1.0 types used by the newly exported skills
-	AffectedByMinionDuration = 312,
-	AppliesCoating = 313,
-	AppliesWindBlades = 314,
-	BuriedBlade = 315,
-	ConsumesCoating = 316,
-	CreatesBuriedBlades = 317,
-	CreatesSandDisk = 318,
-	EntersReadiedStance = 319,
-	GrantsStealth = 320,
-	Hit = 321,
-	KillingBlowsSliceEnemies = 322,
-	OnlyGrantedFromOffhand = 323,
-	OverchannelSkill = 324,
-	ReadiedStance = 325,
-	RequiresBothHands = 326,
-	Strike = 327,
-	SupportedByArmourImplosion = 328,
-	SupportedByDeadRinger = 329,
-	SupportedByDemonMagus = 330,
-	SupportedByMeginordLineage = 331,
-	SupportedBySoleraisSpite = 332,
-	ThrowsTrap = 333,
-	TicksCooldownInStealth = 334,
-	TriggersOtherSkill = 335,
-	UsedByDemonShade = 336,
+	-- Renamed in 1.0, sharing the value of the old name
+	Hit = 7,
+	ShieldSkill = 10,
+	Strike = 21,
+	TriggersOtherSkill = 32,
+	TriggeredByTrap = 33,
+	-- Added in 1.0
+	ThrowsTrap = 291,
+	RequiresBothHands = 292,
+	AppliesCoating = 293,
+	ConsumesCoating = 294,
+	ReadiedSkill = 295,
+	RequiresReadiedStance = 296,
+	EntersReadiedStance = 297,
+	ReadiedStance = 298,
+	AffectedByMinionDuration = 299,
+	SupportedByDarkInvocation = 300,
+	SupportedByDemonMagus = 301,
+	CannotHaveCooldown = 302,
+	CannotHaveUsageCondition = 303,
+	OnlyGrantedFromOffhand = 304,
+	CreatesSandDisk = 305,
+	KillingBlowsSliceEnemies = 306,
+	AppliesWindBlades = 307,
+	AppliesParried = 308,
+	AppliesDecay = 309,
+	CanGainGlory = 310,
+	CreatesBuriedBlades = 311,
+	BuriedBlade = 312,
+	Fragment = 313,
+	IceFragment = 314,
+	OverchannelSkill = 315,
+	GrantsStealth = 316,
+	DoesNotBreakStealth = 317,
+	TicksCooldownInStealth = 318,
+	Bone = 319,
+	ChannelSkillCanRequeue = 320,
+	CreatesShades = 321,
+	CreatesPackCompanion = 322,
+	UsedByDemonShade = 323,
+	SupportedByMeginordLineage = 324,
+	SupportedByArmourImplosion = 325,
+	NotUsedByDuplicants = 326,
+	SupportedByDeadRinger = 327,
+	SupportedBySoleraisSpite = 328,
+	SupportedByBrutusBrain = 329,
+	ConsumesInfusion = 330,
+	CreatesGasCloud = 331,
+	IsTempestBell = 332,
+	Merging = 333,
 }
 
 -- build reverse lookup
@@ -678,10 +685,6 @@ SkillTypeName = {}
 for k, v in pairs(SkillType) do
   SkillTypeName[v] = k
 end
--- PoE2 1.0 renamed these skill types; aliases are added after the reverse lookup so SkillTypeName stays unambiguous
-SkillType.TriggersOtherSkill = SkillType.Triggers
-SkillType.Hit = SkillType.Damage
-SkillType.Strike = SkillType.MeleeSingleTarget
 
 GlobalCache = {
 	cachedData = { MAIN = {}, CALCS = {}, CALCULATOR = {}, CACHE = {}, },
