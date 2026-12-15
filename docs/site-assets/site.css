@@ -186,3 +186,13 @@ h1 em { color: var(--gold); font-style: normal; }
   :root { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+
+.changelog { padding-block: 34px 46px; }
+.release-history { margin-top: 20px; border-top: 1px solid var(--soft-line); }
+.release-entry { padding-block: 20px; border-bottom: 1px solid var(--soft-line); }
+.release-entry-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+.release-entry-heading h3 { color: var(--gold); }
+.release-entry-heading time { color: var(--muted); font-size: 14px; }
+.release-entry ul { padding-inline-start: 1.3em; margin-block: 12px; color: var(--muted); }
+.release-entry li + li { margin-top: 6px; }
