@@ -254,7 +254,10 @@ function main:Init()
 	self.controls.ruUpdate = new("ButtonControl"):ButtonControl( {"BOTTOMLEFT",self.anchorMain,"BOTTOMLEFT"}, {164,-24,130,20}, "", function()
 		local release = launch.ruRelease
 		if release then
-			self:OpenConfirmPopup("Обновление русской PoB", "Доступна версия "..release.tag:sub(2)..".\nСкачать и проверить архив с GitHub?\nПосле загрузки сохраните билд и закройте PoB.\nНовая версия откроется из соседней папки.", "Скачать", function()
+			local method = release.manifestSha
+				and "Будут загружены изменённые файлы для подходящей версии.\nПрограмма обновится в этой папке; билды и настройки сохранятся.\nПри пропуске версий может потребоваться полный архив и соседняя папка."
+				or "Будет загружен полный архив с GitHub.\nНовая версия откроется из соседней папки."
+			self:OpenConfirmPopup("Обновление русской PoB", "Доступна версия "..release.tag:sub(2)..".\n"..method.."\nПосле загрузки сохраните билд и закройте PoB.", "Скачать", function()
 				LoadModule("Modules/RuUpdate").install(release)
 			end)
 		else
@@ -271,7 +274,7 @@ function main:Init()
 	end
 	self.controls.versionLabel = new("LabelControl"):LabelControl( {"BOTTOMLEFT",self.anchorMain,"BOTTOMLEFT"}, {176, -2, 0, 16}, "")
 	self.controls.versionLabel.label = function()
-		return "^80.26.0-ru.1-beta.1"
+		return "^80.26.0-ru.1-beta.2"
 	end
 	self.controls.devMode = new("LabelControl"):LabelControl({ "BOTTOMLEFT", self.anchorMain, "BOTTOMLEFT" }, { 0, -26, 0, 20 }, colorCodes.NEGATIVE .. "Dev Mode")
 	self.controls.devMode.shown = function()

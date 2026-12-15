@@ -28,11 +28,18 @@ function update.selectRelease(current, releases)
 		local candidate = parts(tag)
 		if candidate and not release.draft and newer(candidate, best) then
 			local name = "PoB2-RU-" .. tag:sub(2) .. "-Windows.zip"
+			local manifestName = "Update-" .. tag .. ".json"
+			local fullSha, manifestSha
 			for _, asset in ipairs(release.assets or {}) do
 				local sha = (asset.digest or ""):match("^sha256:([0-9a-f]+)$")
 				if asset.name == name and asset.browser_download_url == base .. tag .. "/" .. name and sha and #sha == 64 then
-					selected, best = {tag = tag, sha = sha}, candidate
+					fullSha = sha
+				elseif asset.name == manifestName and asset.browser_download_url == base .. tag .. "/" .. manifestName and sha and #sha == 64 then
+					manifestSha = sha
 				end
+			end
+			if fullSha then
+				selected, best = {tag = tag, sha = fullSha, manifestSha = manifestSha}, candidate
 			end
 		end
 	end
@@ -75,7 +82,33 @@ end
 function update.install(release)
 	local ffi = require("ffi")
 	ffi.cdef "unsigned long __stdcall GetCurrentProcessId(void);"
-	SpawnProcess(GetRuntimePath() .. "/PoB2RUUpdater", release.tag .. " " .. release.sha .. " " .. tostring(tonumber(ffi.C.GetCurrentProcessId())))
+	local pid = tostring(tonumber(ffi.C.GetCurrentProcessId()))
+	local args = release.manifestSha and ("--delta " .. release.tag .. " " .. release.manifestSha .. " " .. pid)
+		or (release.tag .. " " .. release.sha .. " " .. pid)
+	SpawnProcess(GetRuntimePath() .. "/PoB2RUUpdater", args)
+end
+
+-- The updater keeps its rollback copy until a successful Main frame confirms
+-- this exact target version and transaction nonce. No paths come from JSON.
+function update.acknowledgeStartup()
+	local function readSmall(path)
+		local f = io.open(path, "rb")
+		if not f then return end
+		local body = f:read(65537)
+		f:close()
+		if not body or #body > 65536 then return end
+		return json.decode(body)
+	end
+	local pending = readSmall("RU-UPDATE-PENDING.json")
+	if type(pending) ~= "table" or pending.schema ~= 1 or type(pending.nonce) ~= "string"
+		or #pending.nonce ~= 32 or not pending.nonce:match("^[0-9a-f]+$") then return false end
+	local version = readSmall("RU-VERSION.json")
+	if type(version) ~= "table" or not parts(pending.toTag) or pending.toTag ~= version.tag then return false end
+	local f = io.open("RU-UPDATE-READY.txt", "wb")
+	if not f then return false end
+	local ok = f:write(pending.nonce)
+	local closed = f:close()
+	return ok ~= nil and closed ~= nil
 end
 
 return update

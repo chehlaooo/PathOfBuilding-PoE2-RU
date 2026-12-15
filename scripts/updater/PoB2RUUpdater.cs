@@ -75,6 +75,7 @@ internal static class PoB2RUUpdater
     internal static long Download(Stream input, string destination, long total, DownloadProgress progress)
     {
         long received = 0;
+        var boundedTimer=Stopwatch.StartNew();
         progress.Report(0, total, false);
         using (var file = new FileStream(destination, FileMode.Create, FileAccess.Write, FileShare.None))
         {
@@ -84,6 +85,7 @@ internal static class PoB2RUUpdater
             {
                 file.Write(buffer, 0, count);
                 received += count;
+                if (received > 1073741824L || boundedTimer.Elapsed.TotalMinutes > 20) throw new IOException("Загрузка превысила безопасный предел размера или 20 минут.");
                 if (total > 0 && received > total)
                     throw new InvalidDataException("Получено больше данных, чем объявлено сервером. Архив не будет установлен.");
                 progress.Report(received, total, false);
@@ -96,10 +98,19 @@ internal static class PoB2RUUpdater
         return received;
     }
 
+    sealed class BoundedWebClient : WebClient
+    {
+        protected override WebRequest GetWebRequest(Uri address)
+        {
+            var request=base.GetWebRequest(address);request.Timeout=30000;
+            var http=request as HttpWebRequest;if(http!=null)http.ReadWriteTimeout=30000;
+            return request;
+        }
+    }
     internal static void DownloadFile(string url, string destination)
     {
         ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
-        using (var client = new WebClient())
+        using (var client = new BoundedWebClient())
         using (var progress = new DownloadProgress(Console.Out, !Console.IsOutputRedirected))
         {
             progress.Report(0, -1, false);
@@ -227,10 +238,19 @@ internal static class PoB2RUUpdater
             if (Directory.Exists(source) || File.Exists(source))
                 CopyData(source, Path.Combine(unpacked, name));
         }
+        // Preserve the current portable renderer/window preferences in full fallback too.
+        string graphicConfig=Path.Combine(current,"SimpleGraphic","SimpleGraphic.cfg");
+        if(File.Exists(graphicConfig))
+        {
+            if((File.GetAttributes(graphicConfig)&FileAttributes.ReparsePoint)!=0 || (File.GetAttributes(Path.GetDirectoryName(graphicConfig))&FileAttributes.ReparsePoint)!=0)
+                throw new IOException("Нужен ручной перенос ссылки конфигурации SimpleGraphic.");
+            string output=Path.Combine(unpacked,"SimpleGraphic","SimpleGraphic.cfg");
+            Directory.CreateDirectory(Path.GetDirectoryName(output));File.Copy(graphicConfig,output,true);
+        }
         Directory.Move(unpacked, LongPath(destination));
     }
 
-    static void Run(string[] args)
+    internal static void Run(string[] args)
     {
         if (args.Length != 3 || !Regex.IsMatch(args[0], @"\Av\d+\.\d+\.\d+-ru\.\d+(?:-beta\.\d+)?\z") ||
             !Regex.IsMatch(args[1], @"\A[0-9a-f]{64}\z"))
@@ -276,6 +296,8 @@ internal static class PoB2RUUpdater
         Console.OutputEncoding = Encoding.UTF8;
         try
         {
+            if (args.Length > 0 && args[0] == "--delta") { DeltaUpdate.Run(args); return 0; }
+            if (args.Length > 0 && args[0] == "--apply-delta") { DeltaUpdate.RunHelper(args); return 0; }
             bool first;
             int pid;
             if (args.Length != 3 || !Int32.TryParse(args[2], out pid))
@@ -288,7 +310,7 @@ internal static class PoB2RUUpdater
         }
         catch (Exception e)
         {
-            Console.Error.WriteLine(FailureMessage(e));
+            Console.Error.WriteLine(args.Length > 0 && (args[0] == "--delta" || args[0] == "--apply-delta") ? DeltaUpdate.FailureMessage(e) : FailureMessage(e));
             if (!Console.IsInputRedirected) { Console.WriteLine("Нажмите Enter для выхода."); Console.ReadLine(); }
             return 1;
         }

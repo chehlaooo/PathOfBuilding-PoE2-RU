@@ -84,6 +84,7 @@ function launch:OnInit()
 	RenderInit("DPI_AWARE")
 	UILocale = LoadModule("Modules/UILocale")
 	ConPrintf("Loading main script...")
+	self.ruMainInitialized = false
 	local errMsg
 	errMsg, self.main = PLoadModule("Modules/Main")
 	if errMsg then
@@ -95,6 +96,9 @@ function launch:OnInit()
 		if errMsg then
 			self:ShowErrMsg("In 'Init': %s", errMsg)
 		end
+	end
+	if self.main and not errMsg and not self.promptMsg then
+		self.ruMainInitialized = true
 	end
 
 	if not self.devMode and not firstRunFile then
@@ -130,6 +134,10 @@ function launch:OnFrame()
 				self:ShowErrMsg("In 'OnFrame': %s", errMsg)
 			end
 		end
+	end
+	if self.ruPortable and self.ruMainInitialized and self.main and self.main.OnFrame and not self.promptMsg and not self.doRestart and not self.ruUpdateStartupChecked then
+		self.ruUpdateStartupChecked = true
+		LoadModule("Modules/RuUpdate").acknowledgeStartup()
 	end
 	self.devModeAlt = self.devMode and IsKeyDown("ALT")
 	SetDrawLayer(1000)

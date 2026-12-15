@@ -441,8 +441,8 @@ skills["TriggeredArmourExplosionPlayer"] = {
 			label = "Fiery Explosion",
 			statDescriptionScope = "armour_explosion",
 			baseFlags = {
-				attack = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 16 },
@@ -889,6 +889,7 @@ skills["TriggeredBattershoutExplosionPlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "triggered_battershout_explosion",
 			baseFlags = {
+				area = true, -- is_area_damage stat
 			},
 			constantStats = {
 				{ "support_battershout_physical_damage_equal_to_%_of_broken_armour", 40 },
@@ -1265,9 +1266,9 @@ skills["TriggeredBrambleslamPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_briar_patch",
 			baseFlags = {
-				attack = true,
-				area = true,
-				duration = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				duration = true, -- duration stat with Duration type
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 10 },
@@ -2350,10 +2351,10 @@ skills["TriggeredCraterPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_fissure_on_landing",
 			baseFlags = {
-				attack = true,
-				area = true,
-				melee = true,
-				duration = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				duration = true, -- duration stat with Duration type
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "support_fissure_on_landing_create_X_fissures_on_impact", 3 },
@@ -2585,8 +2586,8 @@ skills["TriggeredDeadlyResolvePlayer"] = {
 				},
 			},
 			baseFlags = {
-				nonWeaponAttack = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				nonWeaponAttack = true, -- Attack + NonWeaponAttack types
 			},
 			baseMods = {
 				mod("Damage", "MORE", 1, 0, 0, { type = "PerStat", stat = "Armour", divVar = "DamagePerArmour", limit = 200, limitTotal = true }),
@@ -3705,8 +3706,8 @@ skills["TriggeredFanTheFlamesPlayer"] = {
 			incrementalEffectiveness = 0.27349999547005,
 			statDescriptionScope = "triggered_fan_the_flames",
 			baseFlags = {
-				nonWeaponAttack = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				nonWeaponAttack = true, -- Attack + NonWeaponAttack types
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 35 },
@@ -3854,8 +3855,8 @@ skills["TriggeredFanTheFlamesPlayerTwo"] = {
 			incrementalEffectiveness = 0.27349999547005,
 			statDescriptionScope = "triggered_fan_the_flames",
 			baseFlags = {
-				nonWeaponAttack = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				nonWeaponAttack = true, -- Attack + NonWeaponAttack types
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 35 },
@@ -4195,6 +4196,8 @@ skills["TriggeredFlamePillarPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_pillar_of_flame",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				hit = true, -- area damage with a spell/secondary hit context but no hit type
 			},
 			constantStats = {
 				{ "triggered_by_flame_pillar_support_%", 100 },
@@ -4408,15 +4411,26 @@ skills["TriggeredHaemocrystalsPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_haemocrystals",
 			baseFlags = {
-				hit = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
 			constantStats = {
-				{ "haemocrystals_X_additional_crystals_on_consuming_aggravated_bleed", 2 },
+				{ "support_haemocrystals_physical_damage_equal_to_%_of_remaining_bleed_damage", 8 },
+				{ "active_skill_base_area_of_effect_radius", 20 },
+				{ "base_skill_detonation_time", 1500 },
+				{ "skill_fragment_min_firing_distance", 2 },
+				{ "skill_fragment_max_firing_distance", 25 },
+				{ "base_number_of_projectiles", 4 },
+				{ "active_skill_global_maximum_fragments_limit", 20 },
 			},
 			stats = {
 				"cannot_cause_bleeding",
-				"trigger_haemocrystals_on_hit_vs_bleeding_enemy",
+				"base_is_projectile",
+				"ballistic_projectiles_always_bounce",
+				"triggerable_in_any_set",
+				"is_area_damage",
+				"projectiles_can_shotgun",
+				"skill_triggered_by_support_which_grants_it",
 			},
 			levels = {
 				[1] = { actorLevel = 1, },
@@ -6040,8 +6054,8 @@ skills["TriggeredQuillburstPlayer"] = {
 				},
 			},
 			baseFlags = {
-				thorns = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				thorns = true, -- display_skill_deals_thorns_damage stat
 			},
 			constantStats = {
 				{ "triggered_by_spiked_gauntlets_support_%", 100 },
@@ -7135,6 +7149,7 @@ skills["TriggeredSkitteringStonePlayer"] = {
 				},
 			},
 			baseFlags = {
+				duration = true, -- duration stat with Duration type
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 20000 },
@@ -7284,6 +7299,7 @@ skills["TriggeredSkitteringStonePlayerTwo"] = {
 				},
 			},
 			baseFlags = {
+				duration = true, -- duration stat with Duration type
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 20000 },
@@ -7660,8 +7676,8 @@ skills["StompingGroundShockwavePlayer"] = {
 				},
 			},
 			baseFlags = {
-				attack = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			baseMods = {
 				skill("showAverage", true),
@@ -7916,7 +7932,7 @@ skills["TriggeredSplinterExplosionHardyTotems"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_splinter_explosion",
 			baseFlags = {
-				area = true,
+				area = true, -- is_area_damage stat
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 30 },
@@ -8785,9 +8801,9 @@ skills["TriggeredVolcanicEruptionPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_volcanic_eruption",
 			baseFlags = {
-				attack = true,
-				area = true,
-				projectile = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 10 },
@@ -9137,6 +9153,8 @@ skills["TriggeredArmourImplosionPlayer"] = {
 			label = "Implosion",
 			statDescriptionScope = "armour_implosion",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 12 },
@@ -9594,8 +9612,8 @@ skills["TriggeredFanTheFlamesSpellPlayer"] = {
 			incrementalEffectiveness = 0.27349999547005,
 			statDescriptionScope = "triggered_fan_the_flames",
 			baseFlags = {
-				spell = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type, support-granted non-attack with SpellHit context
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 35 },
@@ -9717,8 +9735,8 @@ skills["TriggeredFanTheFlamesSpellPlayerTwo"] = {
 			incrementalEffectiveness = 0.27349999547005,
 			statDescriptionScope = "triggered_fan_the_flames",
 			baseFlags = {
-				spell = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type, support-granted non-attack with SpellHit context
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 35 },
@@ -9963,6 +9981,9 @@ skills["TriggeredSupportGougePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "ballistic_flesh_chunks",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 15 },
@@ -10114,6 +10135,8 @@ skills["TriggeredSevirasWrathBeamPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_seviras_wrath_beam",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "wolf_lunar_blessing_beam_attack_delay_ms", 950 },
@@ -10263,6 +10286,8 @@ skills["TriggeredInfernalEmpowermentExplosionPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_empowered_fire_explosion",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 16 },
@@ -10669,6 +10694,11 @@ skills["TriggeredBloodNovaPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_blood_nova_statset_0",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				nonWeaponAttack = true, -- Attack + NonWeaponAttack types
+			},
+			baseMods = {
+				skill("currentLifePercentage", true),
 			},
 			constantStats = {
 				{ "support_blood_nova_%_of_current_life_consumed", 25 },
@@ -10733,6 +10763,10 @@ skills["TriggeredBloodNovaPlayer"] = {
 			damageIncrementalEffectiveness = 0.012600000016391,
 			statDescriptionScope = "triggered_blood_nova_statset_1",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				duration = true, -- duration stat with Duration type, duration stat on a damage over time skill
+				hit = false, -- stat set adds damage over time without hit damage
+				nonWeaponAttack = true, -- Attack + NonWeaponAttack types
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 4000 },

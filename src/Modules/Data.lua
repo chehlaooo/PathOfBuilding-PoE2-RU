@@ -975,6 +975,32 @@ data.skillStatMapMeta = {
 for _, type in pairs(skillTypes) do
 	LoadModule("Data/Skills/" .. type)(data.skills, makeSkillMod, makeFlagMod, makeSkillDataMod)
 end
+-- PR2822 skill-local maps otherwise shadow PR2825 ascendancy mappings.
+-- Use the global maps only for these confirmed skill/stat pairs.
+local ascendancyStatMaps = {
+ PyromanticPactPlayer = {
+  "pyromantic_pact_max_mana_permyriad_to_add_to_non_channelled_spell_mana_cost",
+  "pyromantic_pact_all_damage_%_to_gain_as_fire_to_grant_to_non_channelling_spells_per_100_current_mana",
+ },
+ CovenantOfBeidatPlayer = {
+  "skill_buff_grants_spell_damage_+%_final",
+  "skill_buff_grants_recover_%_maximum_mana_on_kill",
+ },
+ CovenantOfGhorrPlayer = {
+  "skill_buff_grants_damage_over_time_+%_final",
+  "skill_buff_grants_recover_%_maximum_life_on_kill",
+ },
+}
+for id, keys in pairs(ascendancyStatMaps) do
+ for _, statSet in pairs(data.skills[id].statSets) do
+  for _, key in ipairs(keys) do
+   assert(data.skillStatMap[key], "Missing ascendancy stat map: " .. key)
+   statSet.statMap[key] = nil
+  end
+ end
+end
+local procession = LoadModule("Data/QueensProcession")
+data.skills.QueensProcessionReservationPlayer = procession.skill
 for skillId, grantedEffect in pairs(data.skills) do
 	-- Supports granting both an Attack and a Spell version of a skill, e.g. "Mana Flare (<<support_context_spell>>)"
 	local name, context = grantedEffect.name:match("^(.-)%s*%(<<support_context_(%a+)>>%)$")
@@ -1022,6 +1048,7 @@ end
 
 -- Load gems
 data.gems = LoadModule("Data/Gems")
+data.gems["Metadata/Items/Gems/SkillGemAscendancyQueensProcession"] = procession.gem
 data.characterMeleeSkills = LoadModule("Data/CharacterMeleeSkills")
 data.assets = LoadModule("Data/Assets")
 data.skillAssets = LoadModule("Data/Skills/SkillAssets")
