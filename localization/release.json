@@ -1,21 +1,21 @@
 {
-  "tag": "v0.26.0-ru.1-beta.2",
-  "ruVersion": "0.26.0-ru.1-beta.2",
+  "tag": "v0.26.0-ru.1-beta.3",
+  "ruVersion": "0.26.0-ru.1-beta.3",
   "pobVersion": "0.26.0",
   "gameVersion": "1.0",
-  "steamBuildId": 27337254,
+  "steamBuildId": 27464856,
   "upstream": "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2",
   "upstreamCommit": "3d6df1a6600976d50131baa5698e606f31e51db5",
   "gameDataSources": {
     "upstream026": "3d6df1a6600976d50131baa5698e606f31e51db5",
-    "russianGameSnapshot": "27337254 and inherited documented RU snapshots"
+    "russianGameSnapshot": "27464856 selected DAT/CSD + inherited beta 2"
   },
   "repository": "chehlaooo/PathOfBuilding-PoE2-RU",
   "prerelease": true,
-  "buildDate": "2026-12-14",
+  "buildDate": "2026-12-17",
   "fontSha256": "21c15363eb66c733130b42450c5ec8b21396aa60d10f18017a03fa6d2618fdf9",
-  "archiveRoot": "PoB2-RU-0.26.0-ru.1-beta.2",
-  "archiveName": "PoB2-RU-0.26.0-ru.1-beta.2-Windows.zip",
+  "archiveRoot": "PoB2-RU-0.26.0-ru.1-beta.3",
+  "archiveName": "PoB2-RU-0.26.0-ru.1-beta.3-Windows.zip",
   "limitations": [
     "Open PR pins; not official release",
     "No campaign config/import migration",
@@ -40,5 +40,10 @@
     "startupConfirmation": "successful Main Init and frame nonce",
     "legacyBootstrap": "full ZIP required once from old updater",
     "nonmatchingBaseVersion": "automatic full archive in sibling folder; same-tag modified files fail safely"
-  }
+  },
+  "gamePatch": "1.0.0c",
+  "selectedFixes": [
+    2851,
+    2853
+  ]
 }

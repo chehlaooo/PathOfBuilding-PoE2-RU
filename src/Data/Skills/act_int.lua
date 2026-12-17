@@ -6964,10 +6964,7 @@ skills["EnfeeblePlayer"] = {
 			statDescriptionScope = "enfeeble",
 			statMap = {
 				["base_skill_buff_damage_+%_final_to_apply"] = {
-					mod("Damage", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }, { type = "Condition", var = "Unique", neg = true }),
-				},
-				["base_skill_buff_damage_+%_final_vs_unique_to_apply"] = {
-					mod("Damage", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }, { type = "Condition", var = "Unique" }),
+					mod("Damage", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Curse" }),
 				},
 			},
 			baseFlags = {
@@ -32670,7 +32667,7 @@ skills["SpiritsOfSoleraiPlayer"] = {
 	baseTypeName = "Spirits of Solerai",
 	icon = "Art/2DArt/SkillIcons/SpiritsofSolerai.dds",
 	color = 3,
-	description = "While active, Fire Spells you use yourself will also manifest a Spirit of Solerai for a short time. These invulnerable Spirits seek out enemies and cast your Spiritfire Spell.",
+	description = "While active, Fire Spells you or your Meta Minions use will also manifest a Spirit of Solerai for a short time. These invulnerable Spirits seek out enemies and cast your Spiritfire Spell.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Duration] = true, [SkillType.Fire] = true, [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Persistent] = true, [SkillType.Buff] = true, [SkillType.Limit] = true, [SkillType.Triggerable] = true, },
 	castTime = 1,
 	qualityStats = {

@@ -32674,4 +32674,6 @@ local reverse={["завершающие удары можно выполнять
 for title,shapes in pairs(patch)do old.reviewedItems[title]=old.reviewedItems[title] or {} for shape,entries in pairs(shapes)do old.reviewedItems[title][shape]=entries end end
 for shape,entries in pairs(reverse)do old.reverse[shape]=entries end
 
+old.forward["ambushing hits inflict poison"]={{pattern="^ambushing hits inflict poison$",text="Удары из засады отравляют врага",positions={}}}
+old.reverse["удары из засады отравляют врага"]={{pattern="^удары из засады отравляют врага$",text="Ambushing Hits inflict Poison",positions={}}}
 return old

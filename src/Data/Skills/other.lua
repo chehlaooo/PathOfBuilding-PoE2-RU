@@ -29881,7 +29881,7 @@ skills["KineticOverloadPlayer"] = {
 	icon = "Art/2DArt/SkillIcons/Hammerhead.dds",
 	fromItem = true, -- granted by UniqueKineticOverloadSkill1
 	color = 4,
-	description = "Raise your Crossbow to Block all incoming Blockable hits. Releasing creates a kinetic blast, dealing Physical damage to enemies in front of you. Deals more damage based on your Heavy Stun Buildup. While your Crossbow is raised Blocking too much damage may Heavy Stun you. ",
+	description = "Raise your Crossbow to Block all incoming Blockable hits. While your Crossbow is raised Blocked Hits build up Heavy Stun on you. Releasing shortly after you Block a Hit creates a kinetic blast, dealing Physical damage to enemies in front of you. Deals more damage based on your Heavy Stun Buildup.",
 	skillTypes = { [SkillType.Channel] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.Melee] = true, [SkillType.NotUsedByDuplicants] = true, },
 	weaponTypes = {
 		["Crossbow"] = true,
@@ -32278,6 +32278,7 @@ skills["PerfectDrawPlayer"] = {
 	},
 	castTime = 1,
 	qualityStats = {
+		{ "base_cooldown_speed_+%", 1, {  } },
 	},
 	altQualityStats = {
 	},
@@ -39639,7 +39640,7 @@ skills["WarmthPlayer"] = {
 	skillTypes = { [SkillType.Buff] = true, [SkillType.HasReservation] = true, [SkillType.Aura] = true, [SkillType.OngoingSkill] = true, [SkillType.Persistent] = true, [SkillType.AffectsPresence] = true, [SkillType.AttackInPlace] = true, },
 	castTime = 0,
 	qualityStats = {
-		{ "base_skill_buff_life_regeneration_rate_per_minute_to_apply", 1, {  } },
+		{ "base_skill_buff_recoup_speed_%_to_apply", 0.5, {  } },
 	},
 	altQualityStats = {
 	},
@@ -42852,7 +42853,7 @@ skills["MutewindTempestPlayer"] = {
 	icon = "Art/2DArt/SkillIcons/TempestoftheMutewind.dds",
 	fromTree = true, -- granted by AscendancyDuelist1StyleSelection2Choice2
 	color = 4,
-	description = "Coat your weapon in frost and hurl it at the target location, enveloping it in an icy Tempest. Projectiles that touch the Tempest are copied and Trigger a burst of ice at the end of their flight. Slamming the Tempest Triggers bursts of ice under nearby enemies. Reusing this Skill recalls your weapon.",
+	description = "Coat your weapon in frost and hurl it at the target location, enveloping it in an icy Tempest. Non-Returning Projectiles that touch the Tempest are copied and Trigger a burst of ice at the end of their flight. Slamming the Tempest Triggers bursts of ice under nearby enemies. Reusing this Skill recalls your weapon.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.ToggleSpawnedObjectTargetable_DefaultOn] = true, [SkillType.Cooldown] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Cold] = true, [SkillType.ObjectDurability] = true, },
 	weaponTypes = {
 		["Claw"] = true,

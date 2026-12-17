@@ -1,5 +1,6 @@
 -- Russian interface catalog
 return {
+	["Soul Eater grants 1% increased Attack, Cast and Warcry Speed per stack. Base maximum: 45 stacks."] = "Пожиратель душ даёт 1% повышение скорости атак, сотворения чар и боевых кличей за каждый заряд. Базовый максимум — 45 зарядов.",
 	["# Carrion Golem = # Chaos Golem:"] = "Число големов трупов равно числу големов хаоса:",
 	["# Chaos Golem = # Stone Golem:"] = "Число големов хаоса равно числу каменных големов:",
 	["# Stone Golem = # Carrion Golem:"] = "Число каменных големов равно числу големов трупов:",

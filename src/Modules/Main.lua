@@ -274,7 +274,7 @@ function main:Init()
 	end
 	self.controls.versionLabel = new("LabelControl"):LabelControl( {"BOTTOMLEFT",self.anchorMain,"BOTTOMLEFT"}, {176, -2, 0, 16}, "")
 	self.controls.versionLabel.label = function()
-		return "^80.26.0-ru.1-beta.2"
+		return "^80.26.0-ru.1-beta.3"
 	end
 	self.controls.devMode = new("LabelControl"):LabelControl({ "BOTTOMLEFT", self.anchorMain, "BOTTOMLEFT" }, { 0, -26, 0, 20 }, colorCodes.NEGATIVE .. "Dev Mode")
 	self.controls.devMode.shown = function()

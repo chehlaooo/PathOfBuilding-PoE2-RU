@@ -35,3 +35,6 @@ Schema1 SHA-pinned external Update manifest, exact base/target inventory, change
 
 
 Recipe tooltip fix: tree1_0 node.infoRecipe explicitly prefers numeric-UV spriteMap rather than raw filename-bearing assets; full960recipes/2880icons checked and native51509 tooltip rendered. No raw stats or numerical changes.
+
+
+RU beta 3 | 2026-12-17 | Steam 27464856 selected DAT/CSD | editorial RU descriptions and poison | upstream d08a7d88 Soul Eater, e342f247 Enfeeble only.
