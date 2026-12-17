@@ -1,0 +1,50 @@
+name: PoB RU forum mirror
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Published RU tag"
+        required: true
+        type: string
+      commit:
+        description: "Verified release commit (40 hex)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+concurrency:
+  group: pob-ru-forum-024
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    if: github.repository == 'chehlaooo/PathOfBuilding-PoE2-RU' && ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'release' && contains(github.event.release.tag_name, '-ru.')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+      - name: Verify public release and update only the old forum links
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: ${{ inputs.tag || github.event.release.tag_name }}
+          COMMIT: ${{ inputs.commit || github.sha }}
+        run: |
+          set -eu
+          python3 -B scripts/test_forum_mirror.py
+          python3 -B -u scripts/forum_mirror.py --tag "$TARGET" --commit "$COMMIT" --apply
+      - name: Save rollback journal
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mirror-journal-${{ github.run_id }}-${{ github.run_attempt }}
+          path: mirror-journal.json
+          if-no-files-found: ignore
+          retention-days: 30
