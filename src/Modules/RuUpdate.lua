@@ -39,7 +39,7 @@ function update.selectRelease(current, releases)
 				end
 			end
 			if fullSha then
-				selected, best = {tag = tag, sha = fullSha, manifestSha = manifestSha}, candidate
+				selected, best = {current = current, notes = release.body, tag = tag, sha = fullSha, manifestSha = manifestSha}, candidate
 			end
 		end
 	end

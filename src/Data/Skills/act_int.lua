@@ -4,7 +4,7 @@
 -- Active Intelligence skill gems
 -- Skill data (c) Grinding Gear Games
 --
-			return function(skills, mod, flag, skill)
+return function(skills, mod, flag, skill)
 ---@cast mod SkillModFunction
 skills["ArcPlayer"] = {
 	name = "Arc",
@@ -1869,11 +1869,11 @@ skills["BonestormPlayer"] = {
 		[39] = { critChance = 15, levelRequirement = 90, cost = { ManaPerMinute = 20158, }, },
 		[40] = { critChance = 15, levelRequirement = 90, cost = { ManaPerMinute = 21924, }, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.hitTimeMultiplier = math.ceil(activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:BonestormStage") / output.ProjectileCount or 1)
-				activeSkill.skillData.channelTimeMultiplier = math.ceil(activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:BonestormStage") / output.ProjectileCount or 1)
-				activeSkill.skillData.dpsMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:BonestormStage")
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.hitTimeMultiplier = math.ceil(activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:BonestormStage") / output.ProjectileCount or 1)
+		activeSkill.skillData.channelTimeMultiplier = math.ceil(activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:BonestormStage") / output.ProjectileCount or 1)
+		activeSkill.skillData.dpsMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:BonestormStage")
+	end,
 	statSets = {
 		[1] = {
 			label = "Projectile",
@@ -3951,7 +3951,7 @@ skills["ContagionPlayer"] = {
 	baseTypeName = "Contagion",
 	icon = "Art/2DArt/SkillIcons/WitchContagion.dds",
 	color = 3,
-	description = "Afflict a single enemy with a Debuff that deals Chaos damage over time. If the enemy dies while affected by Contagion, it spreads itself, Curses, and other Chaos damage over time Debuffs on the target to nearby enemies. Each PoisonSpread this way is spread to one target in range, other spread Debuffs are spread to all targets. Reanimating or detonating a corpse affected by Contagion will cause the Minion or explosion to spread Contagion on hit.",
+	description = "Afflict a single enemy with a Debuff that deals Chaos damage over time. If the enemy dies while affected by Contagion, it spreads itself, Curses, and other Chaos damage over time Debuffs on the target to nearby enemies. Each Poison Spread this way is spread to one target in range, other spread Debuffs are spread to all targets. Reanimating or detonating a corpse affected by Contagion will cause the Minion or explosion to spread Contagion on hit.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Totemable] = true, [SkillType.DamageOverTime] = true, [SkillType.Chaos] = true, [SkillType.Multicastable] = true, [SkillType.Triggerable] = true, [SkillType.DegenOnlySpellDamage] = true, [SkillType.Unleashable] = true, [SkillType.AreaSpell] = true, [SkillType.UsableWhileMoving] = true, [SkillType.AppliesDecay] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -7262,7 +7262,7 @@ skills["ExsanguinatePlayer"] = {
 	baseTypeName = "Exsanguinate",
 	icon = "Art/2DArt/SkillIcons/BloodTendrilsSkill.dds",
 	fromItem = true,
-	color = 3,
+	color = 4,
 	description = "Expel your own blood as Chaining blood tendrils in a cone in front of you. Enemies Hit by the tendrils take Physical damage and are inflicted with Corrupted Blood.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Totemable] = true, [SkillType.Chains] = true, [SkillType.Multicastable] = true, [SkillType.Triggerable] = true, [SkillType.Physical] = true, [SkillType.Unleashable] = true, [SkillType.UsableWhileMoving] = true, },
 	castTime = 1,
@@ -9060,9 +9060,10 @@ skills["FlameblastPlayer"] = {
 		[39] = { critChance = 8, levelRequirement = 90, cost = { ManaPerMinute = 19137, }, },
 		[40] = { critChance = 8, levelRequirement = 90, cost = { ManaPerMinute = 20814, }, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:FlameblastStage")
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:FlameblastStage")
+		activeSkill.skillData.hitTimeMultiplier = activeSkill.skillData.channelTimeMultiplier
+	end,
 	statSets = {
 		[1] = {
 			label = "Flameblast",
@@ -9215,15 +9216,16 @@ skills["FlickerStrikePlayer"] = {
 		[39] = { PvPDamageMultiplier = -30, attackSpeedMultiplier = -50, baseMultiplier = 13.44, levelRequirement = 90, cost = { Mana = 312, }, },
 		[40] = { PvPDamageMultiplier = -30, attackSpeedMultiplier = -50, baseMultiplier = 14.48, levelRequirement = 90, cost = { Mana = 332, }, },
 	},
-			preDamageFunc = function(activeSkill, output, breakdown)
-				local additionalStrikes = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "AdditionalFlickersPerPowerCharge")
-				activeSkill.skillData.averageBurstHits = 1 + additionalStrikes
-				-- Only the additional strikes have 285% more Attack Speed, so average it over the whole sequence
-				if additionalStrikes > 0 then
-					local averageMore = (1 + additionalStrikes) / (1 + additionalStrikes / 3.85)
-					activeSkill.skillModList:NewMod("Speed", "MORE", (averageMore - 1) * 100, "Flicker Strike additional strikes", ModFlag.Attack)
-				end
-			end,
+	preDamageFunc = function(activeSkill, output, breakdown)
+		local additionalStrikes = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "AdditionalFlickersPerPowerCharge")
+		activeSkill.skillData.averageBurstHits = 1 + additionalStrikes
+		-- Only the additional strikes have more Attack Speed, so average it over the whole sequence
+		if additionalStrikes > 0 then
+			local speedMult = 1 + activeSkill.skillData.flickerMoreSpeed / 100
+			local averageMore = (1 + additionalStrikes) / (1 + additionalStrikes / speedMult)
+			activeSkill.skillModList:NewMod("Speed", "MORE", (averageMore - 1) * 100, "Flicker Strike additional strikes", ModFlag.Attack)
+		end
+	end,
 	statSets = {
 		[1] = {
 			label = "Flicker Strike",
@@ -9236,6 +9238,9 @@ skills["FlickerStrikePlayer"] = {
 				},
 				["cannot_gain_power_charges_during_skill"] = {
 					-- Display Only
+				},
+				["flicker_strike_repeat_attack_speed_+%_final"] = {
+					skill("flickerMoreSpeed", nil)
 				},
 				["base_skill_show_average_damage_instead_of_dps"] = {
 					-- Override
@@ -10839,6 +10844,7 @@ skills["GalvanicFieldBuffPlayer"] = {
 				},
 			},
 			baseFlags = {
+				hit = false,
 				spell = true, -- Spell type
 			},
 			constantStats = {
@@ -11040,10 +11046,10 @@ skills["GatheringStormPlayer"] = {
 		[39] = { additionalAttackTime = 0.8, baseMultiplier = 14.8, levelRequirement = 90, cost = { ManaPerMinute = 11734, }, },
 		[40] = { additionalAttackTime = 0.8, baseMultiplier = 15.79, levelRequirement = 90, cost = { ManaPerMinute = 12487, }, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.hitTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
-				activeSkill.skillData.channelTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.hitTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
+		activeSkill.skillData.channelTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
+	end,
 	statSets = {
 		[1] = {
 			label = "Normal Dash",
@@ -11599,6 +11605,9 @@ skills["GlacialCascadePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "glacial_cascade_attack",
 			statMap = {
+				["active_skill_consume_enemy_freeze_to_gain_damage_+%_final"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" })
+				},
 				["active_skill_consume_enemy_freeze_to_gain_damage_against_non_unique_+%_final"] = {
 					mod("Damage", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" }, { type = "ActorCondition", actor = "enemy", var = "Unique", neg = true })
 				},
@@ -12360,7 +12369,7 @@ skills["HeraldOfIcePlayer"] = {
 				},
 			},
 			baseFlags = {
-				nonWeaponAttack = true,
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			stats = {
 				"base_deal_no_damage",
@@ -12416,7 +12425,7 @@ skills["HeraldOfIcePlayer"] = {
 			statDescriptionScope = "herald_of_ice",
 			baseFlags = {
 				area = true, -- is_area_damage stat
-				nonWeaponAttack = true,
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 16 },
@@ -13491,7 +13500,7 @@ skills["IceNovaPlayer"] = {
 			baseEffectiveness = 4.8200001716614,
 			incrementalEffectiveness = 0.12999999523163,
 			damageIncrementalEffectiveness = 0.0082000000402331,
-			statDescriptionScope = "ice_nova_statset_1",
+			statDescriptionScope = "ice_nova_statset_2",
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				spell = true, -- Spell type
@@ -14173,9 +14182,9 @@ skills["IncineratePlayer"] = {
 		[39] = { critChance = 6, levelRequirement = 90, },
 		[40] = { critChance = 6, levelRequirement = 90, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:IncinerateStage")
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:IncinerateStage")
+	end,
 	statSets = {
 		[1] = {
 			label = "Incinerate",
@@ -15262,7 +15271,7 @@ skills["LivingBombPlayer"] = {
 	icon = "Art/2DArt/SkillIcons/LivingBombWeaponSkill.dds",
 	color = 3,
 	description = "Plant a seed of Fire inside an enemy. Dealing enough damage to the enemy, or killing it outright, causes the seed to explode, dealing damage in an area and leaving behind a Fire Infusion Remnant.",
-	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Totemable] = true, [SkillType.AreaSpell] = true, [SkillType.Limit] = true, [SkillType.Fire] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Duration] = true, [SkillType.GeneratesInfusion] = true, [SkillType.GeneratesRemnants] = true, [SkillType.Triggerable] = true, },
+	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Totemable] = true, [SkillType.AreaSpell] = true, [SkillType.Limit] = true, [SkillType.Fire] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Duration] = true, [SkillType.GeneratesInfusion] = true, [SkillType.GeneratesRemnants] = true, [SkillType.Triggerable] = true, [SkillType.Cascadable] = true, },
 	castTime = 0.6,
 	qualityStats = {
 		{ "active_skill_ignite_chance_+%_final", 1, {  } },
@@ -15328,6 +15337,7 @@ skills["LivingBombPlayer"] = {
 			constantStats = {
 				{ "base_skill_effect_duration", 15000 },
 				{ "active_skill_base_area_of_effect_radius", 25 },
+				{ "active_skill_base_secondary_area_of_effect_radius", 20 },
 				{ "living_bomb_base_number_of_bombs_allowed", 1 },
 				{ "movement_speed_+%_final_while_performing_action", -70 },
 				{ "movement_speed_acceleration_+%_per_second_while_performing_action", 160 },
@@ -17049,7 +17059,7 @@ skills["RagingSpiritsPlayer"] = {
 		"SummonedRagingSpirit",
 	},
 	color = 3,
-	description = "While active, Fire Spells you use yourself will also summon Raging Spirits, which are short-lived flaming skulls that rush at nearby enemies and rapidly Attack them, ignoring commands. Enemies will not directly engage these Minions, and can pass through them.",
+	description = "While active, Fire Spells you or your Meta Minions use will also summon Raging Spirits, which are short-lived flaming skulls that rush at nearby enemies and rapidly Attack them, ignoring commands. Enemies will not directly engage these Minions, and can pass through them.",
 	skillTypes = { [SkillType.Buff] = true, [SkillType.Minion] = true, [SkillType.Fire] = true, [SkillType.CreatesMinion] = true, [SkillType.CreatesUndeadMinion] = true, [SkillType.HasReservation] = true, [SkillType.OngoingSkill] = true, [SkillType.Duration] = true, [SkillType.Persistent] = true, [SkillType.Limit] = true, [SkillType.AttackInPlace] = true, },
 	minionSkillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Strike] = true, [SkillType.Area] = true, [SkillType.Fire] = true, },
 	castTime = 1,
@@ -28844,6 +28854,17 @@ skills["JaggedEdgePlayer"] = {
 			label = "Jagged Edge",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "jagged_edge",
+			statMap = {
+				["skill_buff_grants_jagged_edge_melee_attack_minimum_added_physical_damage"] = {
+					mod("PhysicalMin", "BASE", nil, ModFlag.Melee, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Jagged Edge" }, { type = "Multiplier", var = "JaggedEdgeShards", limitVar = "JaggedEdgeShardsLimit" }),
+				},
+				["skill_buff_grants_jagged_edge_melee_attack_maximum_added_physical_damage"] = {
+					mod("PhysicalMax", "BASE", nil, ModFlag.Melee, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Jagged Edge" }, { type = "Multiplier", var = "JaggedEdgeShards", limitVar = "JaggedEdgeShardsLimit" }),
+				},
+				["skill_buff_grants_maximum_jagged_edges_+"] = {
+					mod("Multiplier:JaggedEdgeShardsLimit", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Jagged Edge" }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -29562,6 +29583,11 @@ skills["PestilentVolleyPlayer"] = {
 			label = "Projectiles",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "pestilent_volley_statset_0",
+			statMap = {
+				["pestilent_volley_explosion_radius_+_if_target_poisoned"] = {
+					mod("AreaOfEffect", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Poisoned" }),
+				},
+			},
 			baseFlags = {
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				projectile = true, -- base_is_projectile stat on a hit/projectile skill
@@ -29632,7 +29658,12 @@ skills["PestilentVolleyPlayer"] = {
 		[2] = {
 			label = "Gas Cloud",
 			incrementalEffectiveness = 0.054999999701977,
-			statDescriptionScope = "pestilent_volley_statset_1",
+			statDescriptionScope = "pestilent_volley_statset_2",
+			statMap = {
+				["pestilent_volley_explosion_radius_+_if_target_poisoned"] = {
+					mod("AreaOfEffect", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Poisoned" }),
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -29709,7 +29740,12 @@ skills["PestilentVolleyPlayer"] = {
 		[3] = {
 			label = "Gas Explosion",
 			incrementalEffectiveness = 0.054999999701977,
-			statDescriptionScope = "pestilent_volley_statset_2",
+			statDescriptionScope = "pestilent_volley_statset_3",
+			statMap = {
+				["pestilent_volley_explosion_radius_+_if_target_poisoned"] = {
+					mod("AreaOfEffect", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Poisoned" }),
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -30281,16 +30317,16 @@ skills["ScrapCollectorPlayer"] = {
 				"base_deal_no_damage",
 			},
 			levels = {
-				[1] = { 47, statInterpolation = { 1, }, actorLevel = 1, },
-				[2] = { 49, statInterpolation = { 1, }, actorLevel = 3.4519999027252, },
-				[3] = { 51, statInterpolation = { 1, }, actorLevel = 6.7670001983643, },
-				[4] = { 53, statInterpolation = { 1, }, actorLevel = 10.307999610901, },
-				[5] = { 55, statInterpolation = { 1, }, actorLevel = 14.074999809265, },
-				[6] = { 57, statInterpolation = { 1, }, actorLevel = 18.068000793457, },
-				[7] = { 59, statInterpolation = { 1, }, actorLevel = 22.287000656128, },
-				[8] = { 61, statInterpolation = { 1, }, actorLevel = 26.732000350952, },
-				[9] = { 63, statInterpolation = { 1, }, actorLevel = 31.40299987793, },
-				[10] = { 65, statInterpolation = { 1, }, actorLevel = 36.299999237061, },
+				[1] = { 47, 0, statInterpolation = { 1, 1, }, actorLevel = 1, },
+				[2] = { 49, 0, statInterpolation = { 1, 1, }, actorLevel = 3.4519999027252, },
+				[3] = { 51, 0, statInterpolation = { 1, 1, }, actorLevel = 6.7670001983643, },
+				[4] = { 53, 0, statInterpolation = { 1, 1, }, actorLevel = 10.307999610901, },
+				[5] = { 55, 0, statInterpolation = { 1, 1, }, actorLevel = 14.074999809265, },
+				[6] = { 57, 0, statInterpolation = { 1, 1, }, actorLevel = 18.068000793457, },
+				[7] = { 59, 0, statInterpolation = { 1, 1, }, actorLevel = 22.287000656128, },
+				[8] = { 61, 0, statInterpolation = { 1, 1, }, actorLevel = 26.732000350952, },
+				[9] = { 63, 0, statInterpolation = { 1, 1, }, actorLevel = 31.40299987793, },
+				[10] = { 65, 0, statInterpolation = { 1, 1, }, actorLevel = 36.299999237061, },
 				[11] = { 67, 1, statInterpolation = { 1, 1, }, actorLevel = 41.423000335693, },
 				[12] = { 69, 1, statInterpolation = { 1, 1, }, actorLevel = 46.771999359131, },
 				[13] = { 71, 1, statInterpolation = { 1, 1, }, actorLevel = 52.34700012207, },
@@ -31670,6 +31706,12 @@ skills["ViperStrikePlayer"] = {
 			label = "Viper Strike",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
+			statMap = {
+				["number_of_additional_poison_stacks_while_dual_wielding"] = {
+					mod("PoisonStacks", "BASE", nil, 0, 0, { type = "Condition", var = "DualWielding" }),
+					flag("PoisonCanStack", { type = "Condition", var = "DualWielding" }),
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -31872,46 +31914,46 @@ skills["VipersBitePlayer"] = {
 		{ "viper_bite_%_chance_to_summon_additional_snake", 1.5, { 1 } },
 	},
 	levels = {
-		[1] = { attackSpeedMultiplier = -30, levelRequirement = 0, },
-		[2] = { attackSpeedMultiplier = -30, baseMultiplier = 1.1, levelRequirement = 3, },
-		[3] = { attackSpeedMultiplier = -30, baseMultiplier = 1.21, levelRequirement = 6, },
-		[4] = { attackSpeedMultiplier = -30, baseMultiplier = 1.32, levelRequirement = 10, },
-		[5] = { attackSpeedMultiplier = -30, baseMultiplier = 1.42, levelRequirement = 14, },
-		[6] = { attackSpeedMultiplier = -30, baseMultiplier = 1.53, levelRequirement = 18, },
-		[7] = { attackSpeedMultiplier = -30, baseMultiplier = 1.64, levelRequirement = 22, },
-		[8] = { attackSpeedMultiplier = -30, baseMultiplier = 1.74, levelRequirement = 26, },
-		[9] = { attackSpeedMultiplier = -30, baseMultiplier = 1.82, levelRequirement = 31, },
-		[10] = { attackSpeedMultiplier = -30, baseMultiplier = 1.91, levelRequirement = 36, },
-		[11] = { attackSpeedMultiplier = -30, baseMultiplier = 2.01, levelRequirement = 41, },
-		[12] = { attackSpeedMultiplier = -30, baseMultiplier = 2.11, levelRequirement = 46, },
-		[13] = { attackSpeedMultiplier = -30, baseMultiplier = 2.22, levelRequirement = 52, },
-		[14] = { attackSpeedMultiplier = -30, baseMultiplier = 2.33, levelRequirement = 58, },
-		[15] = { attackSpeedMultiplier = -30, baseMultiplier = 2.44, levelRequirement = 64, },
-		[16] = { attackSpeedMultiplier = -30, baseMultiplier = 2.57, levelRequirement = 66, },
-		[17] = { attackSpeedMultiplier = -30, baseMultiplier = 2.69, levelRequirement = 72, },
-		[18] = { attackSpeedMultiplier = -30, baseMultiplier = 2.83, levelRequirement = 78, },
-		[19] = { attackSpeedMultiplier = -30, baseMultiplier = 2.97, levelRequirement = 84, },
-		[20] = { attackSpeedMultiplier = -30, baseMultiplier = 3.12, levelRequirement = 90, },
-		[21] = { attackSpeedMultiplier = -30, baseMultiplier = 3.27, levelRequirement = 90, },
-		[22] = { attackSpeedMultiplier = -30, baseMultiplier = 3.44, levelRequirement = 90, },
-		[23] = { attackSpeedMultiplier = -30, baseMultiplier = 3.61, levelRequirement = 90, },
-		[24] = { attackSpeedMultiplier = -30, baseMultiplier = 3.79, levelRequirement = 90, },
-		[25] = { attackSpeedMultiplier = -30, baseMultiplier = 3.98, levelRequirement = 90, },
-		[26] = { attackSpeedMultiplier = -30, baseMultiplier = 4.18, levelRequirement = 90, },
-		[27] = { attackSpeedMultiplier = -30, baseMultiplier = 4.39, levelRequirement = 90, },
-		[28] = { attackSpeedMultiplier = -30, baseMultiplier = 4.61, levelRequirement = 90, },
-		[29] = { attackSpeedMultiplier = -30, baseMultiplier = 4.84, levelRequirement = 90, },
-		[30] = { attackSpeedMultiplier = -30, baseMultiplier = 5.08, levelRequirement = 90, },
-		[31] = { attackSpeedMultiplier = -30, baseMultiplier = 5.33, levelRequirement = 90, },
-		[32] = { attackSpeedMultiplier = -30, baseMultiplier = 5.6, levelRequirement = 90, },
-		[33] = { attackSpeedMultiplier = -30, baseMultiplier = 5.88, levelRequirement = 90, },
-		[34] = { attackSpeedMultiplier = -30, baseMultiplier = 6.18, levelRequirement = 90, },
-		[35] = { attackSpeedMultiplier = -30, baseMultiplier = 6.48, levelRequirement = 90, },
-		[36] = { attackSpeedMultiplier = -30, baseMultiplier = 6.81, levelRequirement = 90, },
-		[37] = { attackSpeedMultiplier = -30, baseMultiplier = 7.15, levelRequirement = 90, },
-		[38] = { attackSpeedMultiplier = -30, baseMultiplier = 7.51, levelRequirement = 90, },
-		[39] = { attackSpeedMultiplier = -30, baseMultiplier = 7.88, levelRequirement = 90, },
-		[40] = { attackSpeedMultiplier = -30, baseMultiplier = 8.28, levelRequirement = 90, },
+		[1] = { attackSpeedMultiplier = -30, levelRequirement = 0, cost = { Mana = 9, }, },
+		[2] = { attackSpeedMultiplier = -30, baseMultiplier = 1.1, levelRequirement = 3, cost = { Mana = 10, }, },
+		[3] = { attackSpeedMultiplier = -30, baseMultiplier = 1.21, levelRequirement = 6, cost = { Mana = 12, }, },
+		[4] = { attackSpeedMultiplier = -30, baseMultiplier = 1.32, levelRequirement = 10, cost = { Mana = 14, }, },
+		[5] = { attackSpeedMultiplier = -30, baseMultiplier = 1.42, levelRequirement = 14, cost = { Mana = 15, }, },
+		[6] = { attackSpeedMultiplier = -30, baseMultiplier = 1.53, levelRequirement = 18, cost = { Mana = 17, }, },
+		[7] = { attackSpeedMultiplier = -30, baseMultiplier = 1.64, levelRequirement = 22, cost = { Mana = 19, }, },
+		[8] = { attackSpeedMultiplier = -30, baseMultiplier = 1.74, levelRequirement = 26, cost = { Mana = 22, }, },
+		[9] = { attackSpeedMultiplier = -30, baseMultiplier = 1.82, levelRequirement = 31, cost = { Mana = 24, }, },
+		[10] = { attackSpeedMultiplier = -30, baseMultiplier = 1.91, levelRequirement = 36, cost = { Mana = 27, }, },
+		[11] = { attackSpeedMultiplier = -30, baseMultiplier = 2.01, levelRequirement = 41, cost = { Mana = 29, }, },
+		[12] = { attackSpeedMultiplier = -30, baseMultiplier = 2.11, levelRequirement = 46, cost = { Mana = 32, }, },
+		[13] = { attackSpeedMultiplier = -30, baseMultiplier = 2.22, levelRequirement = 52, cost = { Mana = 35, }, },
+		[14] = { attackSpeedMultiplier = -30, baseMultiplier = 2.33, levelRequirement = 58, cost = { Mana = 38, }, },
+		[15] = { attackSpeedMultiplier = -30, baseMultiplier = 2.44, levelRequirement = 64, cost = { Mana = 42, }, },
+		[16] = { attackSpeedMultiplier = -30, baseMultiplier = 2.57, levelRequirement = 66, cost = { Mana = 46, }, },
+		[17] = { attackSpeedMultiplier = -30, baseMultiplier = 2.69, levelRequirement = 72, cost = { Mana = 50, }, },
+		[18] = { attackSpeedMultiplier = -30, baseMultiplier = 2.83, levelRequirement = 78, cost = { Mana = 54, }, },
+		[19] = { attackSpeedMultiplier = -30, baseMultiplier = 2.97, levelRequirement = 84, cost = { Mana = 58, }, },
+		[20] = { attackSpeedMultiplier = -30, baseMultiplier = 3.12, levelRequirement = 90, cost = { Mana = 63, }, },
+		[21] = { attackSpeedMultiplier = -30, baseMultiplier = 3.27, levelRequirement = 90, cost = { Mana = 68, }, },
+		[22] = { attackSpeedMultiplier = -30, baseMultiplier = 3.44, levelRequirement = 90, cost = { Mana = 73, }, },
+		[23] = { attackSpeedMultiplier = -30, baseMultiplier = 3.61, levelRequirement = 90, cost = { Mana = 79, }, },
+		[24] = { attackSpeedMultiplier = -30, baseMultiplier = 3.79, levelRequirement = 90, cost = { Mana = 85, }, },
+		[25] = { attackSpeedMultiplier = -30, baseMultiplier = 3.98, levelRequirement = 90, cost = { Mana = 91, }, },
+		[26] = { attackSpeedMultiplier = -30, baseMultiplier = 4.18, levelRequirement = 90, cost = { Mana = 98, }, },
+		[27] = { attackSpeedMultiplier = -30, baseMultiplier = 4.39, levelRequirement = 90, cost = { Mana = 105, }, },
+		[28] = { attackSpeedMultiplier = -30, baseMultiplier = 4.61, levelRequirement = 90, cost = { Mana = 113, }, },
+		[29] = { attackSpeedMultiplier = -30, baseMultiplier = 4.84, levelRequirement = 90, cost = { Mana = 121, }, },
+		[30] = { attackSpeedMultiplier = -30, baseMultiplier = 5.08, levelRequirement = 90, cost = { Mana = 129, }, },
+		[31] = { attackSpeedMultiplier = -30, baseMultiplier = 5.33, levelRequirement = 90, cost = { Mana = 138, }, },
+		[32] = { attackSpeedMultiplier = -30, baseMultiplier = 5.6, levelRequirement = 90, cost = { Mana = 148, }, },
+		[33] = { attackSpeedMultiplier = -30, baseMultiplier = 5.88, levelRequirement = 90, cost = { Mana = 158, }, },
+		[34] = { attackSpeedMultiplier = -30, baseMultiplier = 6.18, levelRequirement = 90, cost = { Mana = 169, }, },
+		[35] = { attackSpeedMultiplier = -30, baseMultiplier = 6.48, levelRequirement = 90, cost = { Mana = 180, }, },
+		[36] = { attackSpeedMultiplier = -30, baseMultiplier = 6.81, levelRequirement = 90, cost = { Mana = 192, }, },
+		[37] = { attackSpeedMultiplier = -30, baseMultiplier = 7.15, levelRequirement = 90, cost = { Mana = 205, }, },
+		[38] = { attackSpeedMultiplier = -30, baseMultiplier = 7.51, levelRequirement = 90, cost = { Mana = 218, }, },
+		[39] = { attackSpeedMultiplier = -30, baseMultiplier = 7.88, levelRequirement = 90, cost = { Mana = 232, }, },
+		[40] = { attackSpeedMultiplier = -30, baseMultiplier = 8.28, levelRequirement = 90, cost = { Mana = 247, }, },
 	},
 	statSets = {
 		[1] = {
@@ -32414,7 +32456,7 @@ skills["WhispersOfTheDamnedPlayer"] = {
 	baseTypeName = "Whispers of the Damned",
 	icon = "Art/2DArt/SkillIcons/ShadowDarkWhispers.dds",
 	color = 3,
-	description = "Whisper a malediction that condemns all who hear it to a shared fate. Chaos damage dealt to one linked target causes every other linked targets to Lose Life equal to a portion the Chaos damage dealt. Also Empowers your subsequent Attacks to deal extra Chaos damage. Does not break Stealth.",
+	description = "Whisper a malediction that condemns all who hear it to a shared fate. Chaos damage dealt to one linked target causes every other linked targets to Lose Life equal to a portion the Chaos damage dealt. Also Empowers subsequent Attacks you use or Trigger to deal extra Chaos damage. Does not break Stealth.",
 	skillTypes = { [SkillType.Warcry] = true, [SkillType.Area] = true, [SkillType.Cooldown] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Nova] = true, [SkillType.EmpowersOtherSkill] = true, [SkillType.DoesNotBreakStealth] = true, [SkillType.Duration] = true, [SkillType.Chaos] = true, },
 	castTime = 0.8,
 	qualityStats = {
@@ -32857,6 +32899,7 @@ skills["SpiritsOfSoleraiSpell"] = {
 				"spell_minimum_base_fire_damage",
 				"spell_maximum_base_fire_damage",
 				"is_area_damage",
+				"usable_while_shapeshifted",
 			},
 			notMinionStat = {
 				"spell_minimum_base_fire_damage",
@@ -32906,4 +32949,134 @@ skills["SpiritsOfSoleraiSpell"] = {
 			},
 		},
 	}
-}			end
+}
+skills["AbyssalPactPlayer"] = {
+	name = "Abyssal Pact",
+	baseTypeName = "Abyssal Pact",
+	icon = "Art/2DArt/SkillIcons/AbyssDeathPactSkill.dds",
+	fromItem = true, -- granted by Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaffUnique5
+	color = 3,
+	description = "Sacrifice some of a damageable Minion's life to deal Physical damage in an area around it.",
+	skillTypes = { [SkillType.Spell] = true, [SkillType.Hit] = true, [SkillType.Totemable] = true, [SkillType.Area] = true, [SkillType.Triggerable] = true, [SkillType.Multicastable] = true, [SkillType.Physical] = true, [SkillType.Minion] = true, [SkillType.Unleashable] = true, [SkillType.AreaSpell] = true, [SkillType.UsableWhileMoving] = true, },
+	castTime = 0.7,
+	qualityStats = {
+		{ "active_skill_cast_speed_+%_final", 1, {  } },
+	},
+	altQualityStats = {
+	},
+	levels = {
+		[1] = { critChance = 14, levelRequirement = 0, cost = { Mana = 0, }, },
+		[2] = { critChance = 14, levelRequirement = 3, cost = { Mana = 0, }, },
+		[3] = { critChance = 14, levelRequirement = 6, cost = { Mana = 0, }, },
+		[4] = { critChance = 14, levelRequirement = 10, cost = { Mana = 0, }, },
+		[5] = { critChance = 14, levelRequirement = 14, cost = { Mana = 0, }, },
+		[6] = { critChance = 14, levelRequirement = 18, cost = { Mana = 0, }, },
+		[7] = { critChance = 14, levelRequirement = 22, cost = { Mana = 0, }, },
+		[8] = { critChance = 14, levelRequirement = 26, cost = { Mana = 0, }, },
+		[9] = { critChance = 14, levelRequirement = 31, cost = { Mana = 0, }, },
+		[10] = { critChance = 14, levelRequirement = 36, cost = { Mana = 0, }, },
+		[11] = { critChance = 14, levelRequirement = 41, cost = { Mana = 0, }, },
+		[12] = { critChance = 14, levelRequirement = 46, cost = { Mana = 0, }, },
+		[13] = { critChance = 14, levelRequirement = 52, cost = { Mana = 0, }, },
+		[14] = { critChance = 14, levelRequirement = 58, cost = { Mana = 0, }, },
+		[15] = { critChance = 14, levelRequirement = 64, cost = { Mana = 0, }, },
+		[16] = { critChance = 14, levelRequirement = 66, cost = { Mana = 0, }, },
+		[17] = { critChance = 14, levelRequirement = 72, cost = { Mana = 0, }, },
+		[18] = { critChance = 14, levelRequirement = 78, cost = { Mana = 0, }, },
+		[19] = { critChance = 14, levelRequirement = 84, cost = { Mana = 0, }, },
+		[20] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[21] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[22] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[23] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[24] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[25] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[26] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[27] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[28] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[29] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[30] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[31] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[32] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[33] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[34] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[35] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[36] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[37] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[38] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[39] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+		[40] = { critChance = 14, levelRequirement = 90, cost = { Mana = 0, }, },
+	},
+	statSets = {
+		[1] = {
+			label = "Abyssal Pact",
+			baseEffectiveness = 0.63999998569489,
+			incrementalEffectiveness = 0.12999999523163,
+			damageIncrementalEffectiveness = 0.0082000000402331,
+			statDescriptionScope = "abyssal_pact",
+			baseFlags = {
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type
+			},
+			constantStats = {
+				{ "movement_speed_+%_final_while_performing_action", -70 },
+				{ "movement_speed_acceleration_+%_per_second_while_performing_action", 160 },
+				{ "movement_speed_while_performing_action_locked_duration_%", 50 },
+				{ "active_skill_base_area_of_effect_radius", 25 },
+				{ "active_skill_base_secondary_area_of_effect_radius", 25 },
+			},
+			stats = {
+				"spell_minimum_base_physical_damage",
+				"spell_maximum_base_physical_damage",
+				"skeletal_chains_aoe_%_health_dealt_as_physical_damage",
+				"is_area_damage",
+				"can_perform_skill_while_moving",
+			},
+			notMinionStat = {
+				"spell_minimum_base_physical_damage",
+				"spell_maximum_base_physical_damage",
+			},
+			levels = {
+				[1] = { 1, 3, 1, statInterpolation = { 1, 1, 1, }, actorLevel = 1, },
+				[2] = { 2, 3, 2, statInterpolation = { 1, 1, 1, }, actorLevel = 3.4519999027252, },
+				[3] = { 3, 5, 3, statInterpolation = { 1, 1, 1, }, actorLevel = 6.7670001983643, },
+				[4] = { 3, 6, 4, statInterpolation = { 1, 1, 1, }, actorLevel = 10.307999610901, },
+				[5] = { 4, 8, 5, statInterpolation = { 1, 1, 1, }, actorLevel = 14.074999809265, },
+				[6] = { 5, 10, 6, statInterpolation = { 1, 1, 1, }, actorLevel = 18.068000793457, },
+				[7] = { 6, 12, 7, statInterpolation = { 1, 1, 1, }, actorLevel = 22.287000656128, },
+				[8] = { 7, 14, 8, statInterpolation = { 1, 1, 1, }, actorLevel = 26.732000350952, },
+				[9] = { 9, 16, 9, statInterpolation = { 1, 1, 1, }, actorLevel = 31.40299987793, },
+				[10] = { 10, 19, 10, statInterpolation = { 1, 1, 1, }, actorLevel = 36.299999237061, },
+				[11] = { 12, 23, 11, statInterpolation = { 1, 1, 1, }, actorLevel = 41.423000335693, },
+				[12] = { 14, 26, 12, statInterpolation = { 1, 1, 1, }, actorLevel = 46.771999359131, },
+				[13] = { 16, 30, 13, statInterpolation = { 1, 1, 1, }, actorLevel = 52.34700012207, },
+				[14] = { 19, 35, 14, statInterpolation = { 1, 1, 1, }, actorLevel = 58.147998809814, },
+				[15] = { 21, 40, 15, statInterpolation = { 1, 1, 1, }, actorLevel = 64.175003051758, },
+				[16] = { 25, 46, 16, statInterpolation = { 1, 1, 1, }, actorLevel = 70.428001403809, },
+				[17] = { 28, 52, 17, statInterpolation = { 1, 1, 1, }, actorLevel = 76.906997680664, },
+				[18] = { 32, 60, 18, statInterpolation = { 1, 1, 1, }, actorLevel = 83.611999511719, },
+				[19] = { 37, 68, 19, statInterpolation = { 1, 1, 1, }, actorLevel = 90.542999267578, },
+				[20] = { 42, 77, 20, statInterpolation = { 1, 1, 1, }, actorLevel = 97.699996948242, },
+				[21] = { 47, 88, 21, statInterpolation = { 1, 1, 1, }, actorLevel = 105.08300018311, },
+				[22] = { 54, 100, 22, statInterpolation = { 1, 1, 1, }, actorLevel = 112.69200134277, },
+				[23] = { 61, 114, 23, statInterpolation = { 1, 1, 1, }, actorLevel = 120.52700042725, },
+				[24] = { 69, 129, 24, statInterpolation = { 1, 1, 1, }, actorLevel = 128.58799743652, },
+				[25] = { 79, 146, 25, statInterpolation = { 1, 1, 1, }, actorLevel = 136.875, },
+				[26] = { 90, 166, 26, statInterpolation = { 1, 1, 1, }, actorLevel = 145.38800048828, },
+				[27] = { 102, 189, 27, statInterpolation = { 1, 1, 1, }, actorLevel = 154.12699890137, },
+				[28] = { 115, 214, 28, statInterpolation = { 1, 1, 1, }, actorLevel = 163.09199523926, },
+				[29] = { 131, 244, 29, statInterpolation = { 1, 1, 1, }, actorLevel = 172.28300476074, },
+				[30] = { 149, 277, 30, statInterpolation = { 1, 1, 1, }, actorLevel = 181.69999694824, },
+				[31] = { 170, 315, 31, statInterpolation = { 1, 1, 1, }, actorLevel = 191.34300231934, },
+				[32] = { 193, 359, 32, statInterpolation = { 1, 1, 1, }, actorLevel = 201.21200561523, },
+				[33] = { 220, 408, 33, statInterpolation = { 1, 1, 1, }, actorLevel = 211.30700683594, },
+				[34] = { 250, 465, 34, statInterpolation = { 1, 1, 1, }, actorLevel = 221.62800598145, },
+				[35] = { 286, 530, 35, statInterpolation = { 1, 1, 1, }, actorLevel = 232.17500305176, },
+				[36] = { 326, 605, 36, statInterpolation = { 1, 1, 1, }, actorLevel = 242.94799804688, },
+				[37] = { 372, 691, 37, statInterpolation = { 1, 1, 1, }, actorLevel = 253.94700622559, },
+				[38] = { 426, 790, 38, statInterpolation = { 1, 1, 1, }, actorLevel = 265.17199707031, },
+				[39] = { 487, 904, 39, statInterpolation = { 1, 1, 1, }, actorLevel = 276.62298583984, },
+				[40] = { 558, 1036, 40, statInterpolation = { 1, 1, 1, }, actorLevel = 288.29998779297, },
+			},
+		},
+	}
+}end

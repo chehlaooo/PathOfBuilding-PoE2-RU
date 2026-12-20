@@ -102,6 +102,7 @@ function ItemSlotClass:ItemSlotControl(anchor, x, y, itemsTab, slotName, slotLab
 		end
 	end
 	self.label = slotLabel or slotName
+	self.hideSelDetail = true
 	self.nodeId = nodeId
 	return self
 end
@@ -152,6 +153,20 @@ function ItemSlotClass:Populate()
 	end
 	if not self.nodeId then
 		self.itemsTab.activeItemSet[self.slotName].note = self.note
+	end
+end
+
+function ItemSlotClass:UpdateEquippedDetails()
+	local equipped = { }
+	for _, slot in ipairs(self.itemsTab.orderedSlots) do
+		if not slot.inactive then
+			equipped[slot.selItemId] = true
+		end
+	end
+	for index, entry in ipairs(self.list) do
+		if type(entry) == "table" then
+			entry.detail = equipped[self.items[index]] and "^8(equipped)" or nil
+		end
 	end
 end
 
@@ -207,7 +222,11 @@ function ItemSlotClass:OnKeyDown(key)
 	if mOverControl and mOverControl == self.controls.activate then
 		return mOverControl:OnKeyDown(key)
 	end
-	return self.DropDownControl:OnKeyDown(key)
+	local ret = self.DropDownControl:OnKeyDown(key)
+	if self.dropped then
+		self:UpdateEquippedDetails()
+	end
+	return ret
 end
 
 function ItemSlotClass:OnHoverKeyUp(key)

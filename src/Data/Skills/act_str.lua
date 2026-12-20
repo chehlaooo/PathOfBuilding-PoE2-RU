@@ -4,7 +4,7 @@
 -- Active Strength skill gems
 -- Skill data (c) Grinding Gear Games
 --
-			return function(skills, mod, flag, skill)
+return function(skills, mod, flag, skill)
 ---@cast mod SkillModFunction
 skills["AncestralCryPlayer"] = {
 	name = "Ancestral Cry",
@@ -578,9 +578,9 @@ skills["SupportAncestralWarriorTotemPlayer"] = {
 		[39] = { levelRequirement = 0, },
 		[40] = { levelRequirement = 0, },
 	},
-			addFlags = {
-				totem = true,
-			},
+	addFlags = {
+		totem = true,
+	},
 	statSets = {
 		[1] = {
 			label = "SupportAncestralWarriorTotemPlayer",
@@ -3622,11 +3622,11 @@ skills["DefianceBannerPlayer"] = {
 			statDescriptionScope = "defiance_banner",
 			statMap = {
 				["base_skill_buff_armour_evasion_+%_final_to_apply"] = {
-					mod("Armour", "MORE", nil, 0, 0, { type = "Condition", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "Aura"}),
-					mod("Evasion", "MORE", nil, 0, 0, { type = "Condition", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "Aura"}),
+					mod("Armour", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerPlanted" }),
+					mod("Evasion", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerPlanted" }),
 				},
 				["base_skill_buff_movement_speed_+%_to_apply"] = {
-					mod("MovementSpeed", "INC", nil, 0, 0, { type = "Condition", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "Aura"}),
+					mod("MovementSpeed", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerPlanted" }),
 				},
 			},
 			baseFlags = {
@@ -3998,12 +3998,14 @@ skills["DreadBannerPlayer"] = {
 			statDescriptionScope = "dread_banner",
 			statMap = {
 				["base_skill_buff_flask_charge_per_min_to_apply"] = {
-					mod("FlaskChargesGenerated", "BASE", nil, 0, 0, { type = "Condition", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "Aura"}),
+					mod("FlaskChargesGenerated", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerPlanted" }),
 					div = 60,
 				},
-				["base_skill_buff_stun_and_ailment_threshold_+%_final_to_apply"] = {
-					mod("AilmentThreshold", "MORE", nil, 0, 0, { type = "Condition", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "Aura"}),
-					mod("StunThreshold", "MORE", nil, 0, 0, { type = "Condition", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "Aura"}),
+				["base_skill_buff_ailment_threshold_+%_final_to_apply"] = {
+					mod("AilmentThreshold", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerPlanted" }),
+				},
+				["base_skill_buff_additional_maximum_all_elemental_resistances_%_to_apply"] = {
+					mod("ElementalResistMax", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerPlanted" }),
 				},
 			},
 			baseFlags = {
@@ -4156,6 +4158,9 @@ skills["EarthquakePlayer"] = {
 				duration = true,
 				melee = true, -- melee attack type or stat, and not a projectile
 			},
+			baseMods = {
+				skill("cannotCauseAftershock", true),
+			},
 			constantStats = {
 				{ "base_skill_detonation_time", 4000 },
 				{ "active_skill_base_area_of_effect_radius", 18 },
@@ -4234,6 +4239,7 @@ skills["EarthquakePlayer"] = {
 			},
 			baseMods = {
 				skill("showAverage", true),
+				skill("hitRateLimitedByDetonation", true),
 			},
 			constantStats = {
 				{ "base_skill_detonation_time", 4000 },
@@ -5646,6 +5652,9 @@ skills["WyvernFlameBreathPlayer"] = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				duration = true,
+			},
+			baseMods = {
+				flag("CooldownDoesNotLimitSkillSpeed"),
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 70 },
@@ -11697,9 +11706,9 @@ skills["PlasmaBlastPlayer"] = {
 		[39] = { additionalAttackTime = 2, baseMultiplier = 139.44, levelRequirement = 0, cost = { Mana = 449, }, },
 		[40] = { additionalAttackTime = 2, baseMultiplier = 150.22, levelRequirement = 0, cost = { Mana = 477, }, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.channelTimeMultiplier = 1
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.channelTimeMultiplier = 1
+	end,
 	statSets = {
 		[1] = {
 			label = "Projectile",
@@ -14368,9 +14377,9 @@ skills["SupportMortarCannonPlayer"] = {
 		[39] = { levelRequirement = 0, },
 		[40] = { levelRequirement = 0, },
 	},
-			addFlags = {
-				totem = true,
-			},
+	addFlags = {
+		totem = true,
+	},
 	statSets = {
 		[1] = {
 			label = "SupportMortarCannonPlayer",
@@ -15150,10 +15159,10 @@ skills["PerfectStrikePlayer"] = {
 		[39] = { attackSpeedMultiplier = -70, baseMultiplier = 8.67, levelRequirement = 90, cost = { ManaPerMinute = 9215, }, },
 		[40] = { attackSpeedMultiplier = -70, baseMultiplier = 9.1, levelRequirement = 90, cost = { ManaPerMinute = 9806, }, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.hitTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
-				activeSkill.skillData.channelTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.hitTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
+		activeSkill.skillData.channelTimeMultiplier = activeSkill.skillData.channelPercentOfAttackTime
+	end,
 	statSets = {
 		[1] = {
 			label = "Normal Strikes",
@@ -16767,7 +16776,7 @@ skills["ScavengedPlatingPlayer"] = {
 		[39] = { levelRequirement = 90, spiritReservationFlat = 30, },
 		[40] = { levelRequirement = 90, spiritReservationFlat = 30, },
 	},
-			grantsThornsDamage = true,
+	grantsThornsDamage = true,
 	statSets = {
 		[1] = {
 			label = "Scavenged Plating",
@@ -17160,10 +17169,10 @@ skills["ShieldChargePlayer"] = {
 		[39] = { attackTime = 600, baseMultiplier = 2.36, critChance = 5, levelRequirement = 90, cost = { ManaPerMinute = 10702, }, },
 		[40] = { attackTime = 600, baseMultiplier = 2.48, critChance = 5, levelRequirement = 90, cost = { ManaPerMinute = 11389, }, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.hitTimeMultiplier = 1
-				activeSkill.skillData.channelTimeMultiplier = 1
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.hitTimeMultiplier = 1
+		activeSkill.skillData.channelTimeMultiplier = 1
+	end,
 	statSets = {
 		[1] = {
 			label = "Area of Effect",
@@ -18366,9 +18375,9 @@ skills["SupportMetaTotemSpellTotemPlayer"] = {
 		[39] = { levelRequirement = 0, },
 		[40] = { levelRequirement = 0, },
 	},
-			addFlags = {
-				totem = true,
-			},
+	addFlags = {
+		totem = true,
+	},
 	statSets = {
 		[1] = {
 			label = "SupportMetaTotemSpellTotemPlayer",
@@ -18983,10 +18992,10 @@ skills["SuperchargedSlamPlayer"] = {
 		[39] = { attackTime = 850, baseMultiplier = 8.63, levelRequirement = 90, cost = { ManaPerMinute = 11734, }, },
 		[40] = { attackTime = 850, baseMultiplier = 9.21, levelRequirement = 90, cost = { ManaPerMinute = 12487, }, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.hitTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:SuperchargedSlamStage")
-				activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:SuperchargedSlamStage")
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.hitTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:SuperchargedSlamStage")
+		activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:SuperchargedSlamStage")
+	end,
 	statSets = {
 		[1] = {
 			label = "Impact",
@@ -20016,6 +20025,7 @@ skills["ValakosChargePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "valakos_charge",
 			baseFlags = {
+				hit = false,
 				spell = true, -- Spell type
 			},
 			constantStats = {
@@ -21161,10 +21171,13 @@ skills["WarBannerPlayer"] = {
 			statDescriptionScope = "war_banner",
 			statMap = {
 				["base_skill_buff_attack_damage_+%_final_to_apply"] = {
-					mod("Damage", "MORE", nil,  ModFlag.Attack, 0, { type = "Condition", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "Aura"}),
+					mod("Damage", "MORE", nil,  ModFlag.Attack, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerPlanted" }),
 				},
 				["base_skill_buff_banner_accuracy_+%_to_apply"] = {
-					mod("Accuracy", "INC", nil, 0, 0, { type = "Condition", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "Aura"}),
+					mod("Accuracy", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerPlanted" }),
+				},
+				["base_skill_buff_banner_attack_speed_+%_to_apply"] = {
+					mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerPlanted" }),
 				},
 			},
 			baseFlags = {
@@ -21804,11 +21817,11 @@ skills["ArcaneParryExplosionPlayer"] = {
 	}
 }
 local function cycloneSandDiskHitTime(activeSkill, output)
-				local skillData = activeSkill.skillData
-				if skillData.sandDiskSpawnInterval and skillData.sandDiskHitInterval and output.Duration and output.Duration > 0 then
-					skillData.hitTimeOverride = skillData.sandDiskSpawnInterval * skillData.sandDiskHitInterval / output.Duration
-				end
-			end
+	local skillData = activeSkill.skillData
+	if skillData.sandDiskSpawnInterval and skillData.sandDiskHitInterval and output.Duration and output.Duration > 0 then
+		skillData.hitTimeOverride = skillData.sandDiskSpawnInterval * skillData.sandDiskHitInterval / output.Duration
+	end
+end
 skills["ArcticCyclonePlayer"] = {
 	name = "Arctic Cyclone",
 	baseTypeName = "Arctic Cyclone",
@@ -21868,7 +21881,7 @@ skills["ArcticCyclonePlayer"] = {
 		[39] = { attackSpeedMultiplier = 230, baseMultiplier = 1.42, levelRequirement = 90, cost = { ManaPerMinute = 0, }, },
 		[40] = { attackSpeedMultiplier = 230, baseMultiplier = 1.49, levelRequirement = 90, cost = { ManaPerMinute = 0, }, },
 	},
-			preDamageFunc = cycloneSandDiskHitTime,
+	preDamageFunc = cycloneSandDiskHitTime,
 	statSets = {
 		[1] = {
 			label = "Arctic Cyclone",
@@ -23888,7 +23901,7 @@ skills["CyclonePlayer"] = {
 		[39] = { attackSpeedMultiplier = 230, baseMultiplier = 1.42, levelRequirement = 90, cost = { ManaPerMinute = 10833, }, },
 		[40] = { attackSpeedMultiplier = 230, baseMultiplier = 1.49, levelRequirement = 90, cost = { ManaPerMinute = 11528, }, },
 	},
-			preDamageFunc = cycloneSandDiskHitTime,
+	preDamageFunc = cycloneSandDiskHitTime,
 	statSets = {
 		[1] = {
 			label = "Cyclone",
@@ -24723,11 +24736,39 @@ skills["EvisceratePlayer"] = {
 		[39] = { attackSpeedMultiplier = 40, baseMultiplier = 10.92, levelRequirement = 90, cost = { Mana = 312, }, },
 		[40] = { attackSpeedMultiplier = 40, baseMultiplier = 11.76, levelRequirement = 90, cost = { Mana = 332, }, },
 	},
+	preDamageFunc = function(activeSkill, output, breakdown)
+		local strikes = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "EviscerateStrikes")
+		if strikes > 0 then
+			activeSkill.skillData.averageBurstHits = strikes
+			-- The opening animation seems to be a normal speed attack that doesn't hit, followed by the faster Strikes
+			local averageMoreSpeed = strikes / (1 + strikes / (1 + activeSkill.skillData.flickersMoreSpeed / 100))
+			activeSkill.skillModList:NewMod("Speed", "MORE", (averageMoreSpeed - 1) * 100, "Eviscerate Strikes", ModFlag.Attack)
+			-- Each Strike deals more damage per previous Strike, so average it over the whole sequence
+			activeSkill.skillModList:NewMod("Damage", "MORE", (strikes - 1) * activeSkill.skillData.damagePerFlicker / 2, "Eviscerate damage per strike", ModFlag.Attack)
+		end
+	end,
 	statSets = {
 		[1] = {
 			label = "Eviscerate",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "eviscerate",
+			statMap = {
+				["eviscerate_number_of_flickers_per_frenzy_charges_consumed"] = {
+					mod("EviscerateStrikes", "BASE", nil, 0, 0, { type = "Multiplier", var = "RemovableFrenzyCharge", scalar = "ConsumedFrenzyChargeEffect" }),
+				},
+				["cannot_gain_frenzy_charges_during_skill"] = {
+					-- Display Only
+				},
+				["eviscerate_attack_speed_+%_final_while_flickering"] = {
+					skill("flickersMoreSpeed", nil),
+				},
+				["eviscerate_base_zone_radius"] = {
+					skill("radius", nil)
+				},
+				["skill_kill_zone_damage_+%_final_per_flicker"] = {
+					skill("damagePerFlicker", nil)
+				}
+			},
 			baseFlags = {
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				melee = true, -- melee attack type or stat, and not a projectile
@@ -24748,6 +24789,7 @@ skills["EvisceratePlayer"] = {
 			stats = {
 				"cannot_gain_frenzy_charges_during_skill",
 				"killing_blows_will_slice_enemies",
+				"display_skill_hits_with_both_weapons_when_dual_wielding",
 			},
 			levels = {
 				[1] = { actorLevel = 1, },
@@ -26360,6 +26402,13 @@ skills["PerforatePlayer"] = {
 		[39] = { attackSpeedMultiplier = 30, baseMultiplier = 3.55, levelRequirement = 90, cost = { Mana = 107, }, },
 		[40] = { attackSpeedMultiplier = 30, baseMultiplier = 3.72, levelRequirement = 90, cost = { Mana = 114, }, },
 	},
+	preDamageFunc = function(activeSkill, output, breakdown)
+		local interval = activeSkill.skillData.hitTimeOverride
+		if activeSkill.skillData.perforateDrill and interval and interval > 0 then
+			-- The drill seems to last 0.8 sec
+			activeSkill.skillData.averageBurstHits = math.floor(0.8 / interval) + 1
+		end
+	end,
 	statSets = {
 		[1] = {
 			label = "Strikes",
@@ -26430,7 +26479,18 @@ skills["PerforatePlayer"] = {
 		[2] = {
 			label = "Drill",
 			incrementalEffectiveness = 0.054999999701977,
-			statDescriptionScope = "perforate_statset_1",
+			statDescriptionScope = "perforate_statset_3",
+			infoMessage = "DPS while the drill is hitting an enemy",
+			statMap = {
+				["perforate_drill_hit_frequency_ms"] = {
+					skill("hitTimeOverride", nil),
+					skill("perforateDrill", true),
+					div = 1000,
+				},
+				["perforate_area_of_effect_+%_final_with_two_handed_weapon"] = {
+					mod("AreaOfEffect", "MORE", nil, 0, 0, { type = "Condition", var = "UsingTwoHandedWeapon" }),
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -26502,7 +26562,8 @@ skills["PerforatePlayer"] = {
 		[3] = {
 			label = "Blood Waves",
 			incrementalEffectiveness = 0.054999999701977,
-			statDescriptionScope = "perforate_statset_2",
+			statDescriptionScope = "perforate_statset_4",
+			infoMessage = "Damage of every wave hitting",
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -26573,7 +26634,14 @@ skills["PerforatePlayer"] = {
 		[4] = {
 			label = "Sand Disks",
 			incrementalEffectiveness = 0.054999999701977,
-			statDescriptionScope = "perforate_statset_3",
+			statDescriptionScope = "perforate_statset_5",
+			infoMessage = "DPS of a single disk",
+			statMap = {
+				["sand_disk_hit_frequency_ms"] = {
+					skill("hitTimeOverride", nil),
+					div = 1000,
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -27995,46 +28063,46 @@ skills["ShockAndAwePlayer"] = {
 				"active_skill_maintains_readied_stance_state",
 			},
 			levels = {
-				[1] = { 1, 7, statInterpolation = { 1, 1, }, actorLevel = 1, },
-				[2] = { 1, 8, statInterpolation = { 1, 1, }, actorLevel = 3.4519999027252, },
-				[3] = { 1, 10, statInterpolation = { 1, 1, }, actorLevel = 6.7670001983643, },
-				[4] = { 0, 1, 11, statInterpolation = { 3, 1, 1, }, actorLevel = 10.307999610901, },
-				[5] = { 0, 1, 13, statInterpolation = { 3, 1, 1, }, actorLevel = 14.074999809265, },
-				[6] = { 0, 1, 14, statInterpolation = { 3, 1, 1, }, actorLevel = 18.068000793457, },
-				[7] = { 0, 1, 16, statInterpolation = { 3, 1, 1, }, actorLevel = 22.287000656128, },
-				[8] = { 0, 1, 18, statInterpolation = { 3, 1, 1, }, actorLevel = 26.732000350952, },
-				[9] = { 0, 1, 20, statInterpolation = { 3, 1, 1, }, actorLevel = 31.40299987793, },
-				[10] = { 0, 1, 22, statInterpolation = { 3, 1, 1, }, actorLevel = 36.299999237061, },
-				[11] = { 0, 1, 24, statInterpolation = { 3, 1, 1, }, actorLevel = 41.423000335693, },
-				[12] = { 0, 1, 26, statInterpolation = { 3, 1, 1, }, actorLevel = 46.771999359131, },
-				[13] = { 0, 1, 28, statInterpolation = { 3, 1, 1, }, actorLevel = 52.34700012207, },
-				[14] = { 0, 2, 31, statInterpolation = { 3, 1, 1, }, actorLevel = 58.147998809814, },
-				[15] = { 0, 2, 33, statInterpolation = { 3, 1, 1, }, actorLevel = 64.175003051758, },
-				[16] = { 0, 2, 36, statInterpolation = { 3, 1, 1, }, actorLevel = 70.428001403809, },
-				[17] = { 0, 2, 38, statInterpolation = { 3, 1, 1, }, actorLevel = 76.906997680664, },
-				[18] = { 0, 2, 41, statInterpolation = { 3, 1, 1, }, actorLevel = 83.611999511719, },
-				[19] = { 0, 2, 44, statInterpolation = { 3, 1, 1, }, actorLevel = 90.542999267578, },
-				[20] = { 0, 2, 47, statInterpolation = { 3, 1, 1, }, actorLevel = 97.699996948242, },
-				[21] = { 0, 3, 50, statInterpolation = { 3, 1, 1, }, actorLevel = 105.08300018311, },
-				[22] = { 0, 3, 53, statInterpolation = { 3, 1, 1, }, actorLevel = 112.69200134277, },
-				[23] = { 0, 3, 56, statInterpolation = { 3, 1, 1, }, actorLevel = 120.52700042725, },
-				[24] = { 0, 3, 59, statInterpolation = { 3, 1, 1, }, actorLevel = 128.58799743652, },
-				[25] = { 0, 3, 63, statInterpolation = { 3, 1, 1, }, actorLevel = 136.875, },
-				[26] = { 0, 3, 66, statInterpolation = { 3, 1, 1, }, actorLevel = 145.38800048828, },
-				[27] = { 0, 4, 70, statInterpolation = { 3, 1, 1, }, actorLevel = 154.12699890137, },
-				[28] = { 0, 4, 73, statInterpolation = { 3, 1, 1, }, actorLevel = 163.09199523926, },
-				[29] = { 0, 4, 77, statInterpolation = { 3, 1, 1, }, actorLevel = 172.28300476074, },
-				[30] = { 0, 4, 81, statInterpolation = { 3, 1, 1, }, actorLevel = 181.69999694824, },
-				[31] = { 0, 4, 85, statInterpolation = { 3, 1, 1, }, actorLevel = 191.34300231934, },
-				[32] = { 0, 5, 89, statInterpolation = { 3, 1, 1, }, actorLevel = 201.21200561523, },
-				[33] = { 0, 5, 93, statInterpolation = { 3, 1, 1, }, actorLevel = 211.30700683594, },
-				[34] = { 0, 5, 97, statInterpolation = { 3, 1, 1, }, actorLevel = 221.62800598145, },
-				[35] = { 0, 5, 101, statInterpolation = { 3, 1, 1, }, actorLevel = 232.17500305176, },
-				[36] = { 0, 6, 106, statInterpolation = { 3, 1, 1, }, actorLevel = 242.94799804688, },
-				[37] = { 0, 6, 110, statInterpolation = { 3, 1, 1, }, actorLevel = 253.94700622559, },
-				[38] = { 0, 6, 115, statInterpolation = { 3, 1, 1, }, actorLevel = 265.17199707031, },
-				[39] = { 0, 6, 119, statInterpolation = { 3, 1, 1, }, actorLevel = 276.62298583984, },
-				[40] = { 0, 7, 124, statInterpolation = { 3, 1, 1, }, actorLevel = 288.29998779297, },
+				[1] = { 1, 7, 0, 0, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 1, },
+				[2] = { 1, 8, 0, 0, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 3.4519999027252, },
+				[3] = { 0, 0, 1, 10, statInterpolation = { 1, 1, 1, 1, }, actorLevel = 6.7670001983643, },
+				[4] = { 0, 0, 1, 11, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 10.307999610901, },
+				[5] = { 0, 0, 1, 13, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 14.074999809265, },
+				[6] = { 0, 0, 1, 14, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 18.068000793457, },
+				[7] = { 0, 0, 1, 16, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 22.287000656128, },
+				[8] = { 0, 0, 1, 18, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 26.732000350952, },
+				[9] = { 0, 0, 1, 20, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 31.40299987793, },
+				[10] = { 0, 0, 1, 22, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 36.299999237061, },
+				[11] = { 0, 0, 1, 24, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 41.423000335693, },
+				[12] = { 0, 0, 1, 26, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 46.771999359131, },
+				[13] = { 0, 0, 1, 28, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 52.34700012207, },
+				[14] = { 0, 0, 2, 31, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 58.147998809814, },
+				[15] = { 0, 0, 2, 33, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 64.175003051758, },
+				[16] = { 0, 0, 2, 36, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 70.428001403809, },
+				[17] = { 0, 0, 2, 38, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 76.906997680664, },
+				[18] = { 0, 0, 2, 41, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 83.611999511719, },
+				[19] = { 0, 0, 2, 44, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 90.542999267578, },
+				[20] = { 0, 0, 2, 47, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 97.699996948242, },
+				[21] = { 0, 0, 3, 50, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 105.08300018311, },
+				[22] = { 0, 0, 3, 53, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 112.69200134277, },
+				[23] = { 0, 0, 3, 56, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 120.52700042725, },
+				[24] = { 0, 0, 3, 59, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 128.58799743652, },
+				[25] = { 0, 0, 3, 63, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 136.875, },
+				[26] = { 0, 0, 3, 66, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 145.38800048828, },
+				[27] = { 0, 0, 4, 70, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 154.12699890137, },
+				[28] = { 0, 0, 4, 73, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 163.09199523926, },
+				[29] = { 0, 0, 4, 77, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 172.28300476074, },
+				[30] = { 0, 0, 4, 81, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 181.69999694824, },
+				[31] = { 0, 0, 4, 85, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 191.34300231934, },
+				[32] = { 0, 0, 5, 89, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 201.21200561523, },
+				[33] = { 0, 0, 5, 93, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 211.30700683594, },
+				[34] = { 0, 0, 5, 97, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 221.62800598145, },
+				[35] = { 0, 0, 5, 101, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 232.17500305176, },
+				[36] = { 0, 0, 6, 106, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 242.94799804688, },
+				[37] = { 0, 0, 6, 110, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 253.94700622559, },
+				[38] = { 0, 0, 6, 115, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 265.17199707031, },
+				[39] = { 0, 0, 6, 119, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 276.62298583984, },
+				[40] = { 0, 0, 7, 124, statInterpolation = { 0, 0, 1, 1, }, actorLevel = 288.29998779297, },
 			},
 		},
 	}
@@ -28224,7 +28292,7 @@ skills["SkewerPlayer"] = {
 		[1] = {
 			label = "Skewer",
 			incrementalEffectiveness = 0.054999999701977,
-			statDescriptionScope = "Skewer",
+			statDescriptionScope = "skewer",
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -29106,4 +29174,4 @@ skills["SulphiteGrenadePlayer"] = {
 			},
 		},
 	}
-}			end
+}end

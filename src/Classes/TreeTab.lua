@@ -279,9 +279,7 @@ function TreeTabClass:TreeTab(build)
 		-- this code is called by the list control when the user "selects" one of the passives in the list.
 		-- we use this to set a flag which causes the next Draw() to recenter the passive tree on the desired node.
 		if selectedNode.x then
-			self.jumpToNode = true
-			self.jumpToX = selectedNode.x
-			self.jumpToY = selectedNode.y
+			self.jumpToNode = selectedNode
 		end
 	end)
 	self.controls.powerReportList.shown = false
@@ -346,9 +344,6 @@ function TreeTabClass:TreeTab(build)
 	self.controls.specConvertAll = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.specConvert, "RIGHT" }, { 8, 0, function() return DrawStringWidth(16, "VAR", buildConvertAllButtonLabel()) + 20 end, 20 }, buildConvertAllButtonLabel, function()
 		self:OpenVersionConvertAllPopup(getLatestTreeVersion())
 	end)
-	self.jumpToNode = false
-	self.jumpToX = 0
-	self.jumpToY = 0
 	return self
 end
 
@@ -442,8 +437,8 @@ function TreeTabClass:Draw(viewPort, inputEvents)
 
 	local treeViewPort = { x = viewPort.x, y = viewPort.y, width = viewPort.width, height = viewPort.height - (self.showConvert and 64 + bottomDrawerHeight + linesHeight or 32 + bottomDrawerHeight + linesHeight)}
 	if self.jumpToNode then
-		self.viewer:Focus(self.jumpToX, self.jumpToY, treeViewPort, self.build)
-		self.jumpToNode = false
+		self.viewer:Focus(self.jumpToNode, treeViewPort, self.build)
+		self.jumpToNode = nil
 	end
 	self.viewer.compareSpec = self.isComparing and self.specList[self.activeCompareSpec] or nil
 	self.build.calcsTab.pathPowerWanted = self.controls.powerReportList.shown
@@ -858,6 +853,7 @@ function TreeTabClass:ModifyVariantPopup(node)
 	local spec = self.build.spec
 	local tracePath = self.viewer.tracePath and node == self.viewer.tracePath[#self.viewer.tracePath] and copyTable(self.viewer.tracePath, true)
 	local options = { }
+	local quest = node.isQuestReward and UILocale.passive(spec.treeVersion,node.id,node.name)
 	local nameCounts = { }
 	for _, option in ipairs(node.options) do
 		nameCounts[option.name] = (nameCounts[option.name] or 0) + 1
@@ -867,14 +863,14 @@ function TreeTabClass:ModifyVariantPopup(node)
 		if nameCounts[label] > 1 then
 			label = label .. ": " .. table.concat(option.stats, "; ")
 		end
-		t_insert(options, label)
+		t_insert(options, quest and quest.questLabels and quest.questLabels[option.stats[1]] or label)
 	end
 	controls.variantSelect = new("DropDownControl"):DropDownControl({ "TOPLEFT", nil, "TOPLEFT" }, { 130, 30, 290, 18 }, options, nil)
 	controls.variantSelect.tooltipFunc = function(tooltip, mode, index)
 		tooltip:Clear()
 		if mode ~= "OUT" and node.options[index] then
 			for _, line in ipairs(node.options[index].sd) do
-				tooltip:AddLine(16, "^7" .. line)
+				tooltip:AddLine(16, "^7" .. (quest and UILocale.passiveLine(quest,line) or line))
 			end
 		end
 	end
@@ -902,7 +898,7 @@ function TreeTabClass:ModifyVariantPopup(node)
 	controls.close = new("ButtonControl"):ButtonControl(nil, { 50, 65, 80, 20 }, "Cancel", function()
 		main:ClosePopup()
 	end)
-	main:OpenPopup(550, 100, "Choose " .. node.name, controls, "save")
+	main:OpenPopup(550, 100, quest and quest.name or "Choose " .. node.name, controls, "save")
 end
 
 function TreeTabClass:ModifyAttributePopup(hoverNode, allocMode)

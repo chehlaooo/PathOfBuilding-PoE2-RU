@@ -1519,14 +1519,14 @@ return {
 				[2]=0,
 				[3]=3999,
 				[4]=3999,
-				[5]=1
+				[5]=2
 			},
 			BGTreeActive={
 				[1]=0,
 				[2]=0,
 				[3]=3999,
 				[4]=3999,
-				[5]=2
+				[5]=1
 			}
 		},
 		["group-background_100_100_BC7.dds.zst"]={
@@ -1536,6 +1536,29 @@ return {
 				[3]=90,
 				[4]=90,
 				[5]=1
+			}
+		},
+		["group-background_108_108_BC7.dds.zst"]={
+			GoldenNumber1={
+				[1]=0,
+				[2]=0,
+				[3]=99,
+				[4]=99,
+				[5]=1
+			},
+			GoldenNumber2={
+				[1]=0,
+				[2]=0,
+				[3]=99,
+				[4]=99,
+				[5]=2
+			},
+			GoldenNumber3={
+				[1]=0,
+				[2]=0,
+				[3]=99,
+				[4]=99,
+				[5]=3
 			}
 		},
 		["group-background_112_112_BC7.dds.zst"]={
@@ -2309,6 +2332,29 @@ return {
 				[3]=159,
 				[4]=160,
 				[5]=6
+			}
+		},
+		["group-background_188_188_BC7.dds.zst"]={
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbg.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=179,
+				[4]=179,
+				[5]=1
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonhover.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=179,
+				[4]=179,
+				[5]=2
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonnormal.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=179,
+				[4]=179,
+				[5]=3
 			}
 		},
 		["group-background_216_216_BC7.dds.zst"]={
@@ -3989,213 +4035,392 @@ return {
 			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistHandWraps.dds"]=241,
 			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistMantraofIllusions.dds"]=242,
 			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistSpectralBell.dds"]=243,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBow.dds"]=244,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBrinerot1.dds"]=245,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBrinerot2.dds"]=246,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBrinerot3.dds"]=247,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBrinerot4.dds"]=248,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsCrossbow.dds"]=249,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsCultureChoice.dds"]=250,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsDagger.dds"]=251,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsDefence.dds"]=252,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsKarui.dds"]=253,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMace.dds"]=254,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMaraketh.dds"]=255,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMutewind1.dds"]=256,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMutewind2.dds"]=257,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMutewind3.dds"]=258,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMutewind4.dds"]=259,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsQuarterstaff.dds"]=260,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsRedblade1.dds"]=261,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsRedblade2.dds"]=262,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsRedblade3.dds"]=263,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsRedblade4.dds"]=264,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsSpear.dds"]=265,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsSword.dds"]=266,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingMainChoice.dds"]=267,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsVaal.dds"]=268,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoice.dds"]=269,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/WeaponMasterMandatory.dds"]=270,
-			["Art/2DArt/SkillIcons/passives/Meleerange.dds"]=271,
-			["Art/2DArt/SkillIcons/passives/MineManaReservationNotable.dds"]=272,
-			["Art/2DArt/SkillIcons/passives/MiracleMaker.dds"]=273,
-			["Art/2DArt/SkillIcons/passives/MonkAccuracyChakra.dds"]=274,
-			["Art/2DArt/SkillIcons/passives/MonkElementalChakra.dds"]=275,
-			["Art/2DArt/SkillIcons/passives/MonkEnergyShieldChakra.dds"]=276,
-			["Art/2DArt/SkillIcons/passives/MonkHealthChakra.dds"]=277,
-			["Art/2DArt/SkillIcons/passives/MonkManaChakra.dds"]=278,
-			["Art/2DArt/SkillIcons/passives/MonkStrengthChakra.dds"]=279,
-			["Art/2DArt/SkillIcons/passives/MonkStunChakra.dds"]=280,
-			["Art/2DArt/SkillIcons/passives/MovementSpeedandEvasion.dds"]=281,
-			["Art/2DArt/SkillIcons/passives/MultipleBeastCompanionsKeystone.dds"]=282,
-			["Art/2DArt/SkillIcons/passives/NecromanticTalismanKeystone.dds"]=283,
-			["Art/2DArt/SkillIcons/passives/OasisKeystone2.dds"]=284,
-			["Art/2DArt/SkillIcons/passives/Oracle/OracleDiffChoices.dds"]=285,
-			["Art/2DArt/SkillIcons/passives/Oracle/OracleEnemiesActionsUnlucky.dds"]=286,
-			["Art/2DArt/SkillIcons/passives/Oracle/OracleLifeManaHits.dds"]=287,
-			["Art/2DArt/SkillIcons/passives/Oracle/OraclePassiveTreeAllocation.dds"]=288,
-			["Art/2DArt/SkillIcons/passives/Oracle/OracleRerollingCrit.dds"]=289,
-			["Art/2DArt/SkillIcons/passives/Oracle/OracleRipFromTime.dds"]=290,
-			["Art/2DArt/SkillIcons/passives/Oracle/OracleSpellFlux.dds"]=291,
-			["Art/2DArt/SkillIcons/passives/Oracle/OracleTotemLimit.dds"]=292,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds"]=293,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoction.dds"]=294,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionBleed.dds"]=295,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionCold.dds"]=296,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionFire.dds"]=297,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionLightning.dds"]=298,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionPoison.dds"]=299,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderCannotBeSlowed.dds"]=300,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderEnemiesMultiplePoisons.dds"]=301,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderEvasionDmgReducVsElementalDmg.dds"]=302,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderLifeFlasks.dds"]=303,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderMoreMovemenSpeedUsingSkills.dds"]=304,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderMultichoicePath.dds"]=305,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheSorceress.dds"]=306,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheWarrior.dds"]=307,
-			["Art/2DArt/SkillIcons/passives/PhysicalDamageOverTimeNotable.dds"]=308,
-			["Art/2DArt/SkillIcons/passives/PlantPassiveNotable1.dds"]=309,
-			["Art/2DArt/SkillIcons/passives/Poison.dds"]=310,
-			["Art/2DArt/SkillIcons/passives/PressurePoints.dds"]=311,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistBloodBoils.dds"]=312,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistDrainManaActivateCharms.dds"]=313,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistIncreasedEffectOfJewellery.dds"]=314,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistLifeLeechFromElementalOrChaos.dds"]=315,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistPlusOneMaxCharm.dds"]=316,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistPlusOneRingSlot.dds"]=317,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistStabCorpse.dds"]=318,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistStabCorpseHand.dds"]=319,
-			["Art/2DArt/SkillIcons/passives/ProjectileDmgNotable.dds"]=320,
-			["Art/2DArt/SkillIcons/passives/ProjectilesNotable.dds"]=321,
-			["Art/2DArt/SkillIcons/passives/PuppeteerNoteble.dds"]=322,
-			["Art/2DArt/SkillIcons/passives/RageNotable.dds"]=323,
-			["Art/2DArt/SkillIcons/passives/ReadyStanceNotable.dds"]=324,
-			["Art/2DArt/SkillIcons/passives/RemnantNotable.dds"]=325,
-			["Art/2DArt/SkillIcons/passives/ResonanceKeystone.dds"]=326,
-			["Art/2DArt/SkillIcons/passives/SandStanceNotable.dds"]=327,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanAdaptToElements.dds"]=328,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanEvenMoreAdaptation.dds"]=329,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanGainSpiritEmptyCharmSlot.dds"]=330,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanPickEleDmg.dds"]=331,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanRageAffectsSpells.dds"]=332,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanRageonHit.dds"]=333,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanRunesTalismans.dds"]=334,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanUnleashTheElements.dds"]=335,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaCanOnlyWearNormalRarityBodyArmour.dds"]=336,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaCreateMinionMeleeWeapon.dds"]=337,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaFireResistAppliesToColdLightning.dds"]=338,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaImbueMainHandWeapon.dds"]=339,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaImprovedFireResistAppliesToColdLightning.dds"]=340,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus1.dds"]=341,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus10.dds"]=342,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus11.dds"]=343,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus12.dds"]=344,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus2.dds"]=345,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus3.dds"]=346,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus4.dds"]=347,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus5.dds"]=348,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus6.dds"]=349,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus7.dds"]=350,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus8.dds"]=351,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus9.dds"]=352,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithofKitavaTriggerFireSpellsMeleeWeapon.dds"]=353,
-			["Art/2DArt/SkillIcons/passives/SorceressInvocationSpellsKeystone.dds"]=354,
-			["Art/2DArt/SkillIcons/passives/SpearsNotable1.dds"]=355,
-			["Art/2DArt/SkillIcons/passives/SpellMultiplyer2.dds"]=356,
-			["Art/2DArt/SkillIcons/passives/SpellSupressionNotable1.dds"]=357,
-			["Art/2DArt/SkillIcons/passives/Storm Weaver.dds"]=358,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/AllDamageCanChill.dds"]=359,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/AllDamageCanShock.dds"]=360,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/ChillAddditionalTime.dds"]=361,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/GrantsArcaneSurge.dds"]=362,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/GrantsElementalStorm.dds"]=363,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/ImprovedArcaneSurge.dds"]=364,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/ImprovedElementalStorm.dds"]=365,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/ShockAddditionalTime.dds"]=366,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/StormweaverRemnant1.dds"]=367,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/StormweaverRemnant2.dds"]=368,
-			["Art/2DArt/SkillIcons/passives/StunAvoidNotable.dds"]=369,
-			["Art/2DArt/SkillIcons/passives/SwordparryNotable.dds"]=370,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianAlliesGainAttack.dds"]=371,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianDeathFromAboveCommand.dds"]=372,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianEvasionArmourHigher.dds"]=373,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianGainStunThresholdArmour.dds"]=374,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianLessSpiritCostBuff.dds"]=375,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianMultipleBanners.dds"]=376,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianPinnedEnemiesCannotAct.dds"]=377,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianProjectileBuildsPin.dds"]=378,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianTotemAura.dds"]=379,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianTotems.dds"]=380,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistChanceSkillNoCooldownSkill.dds"]=381,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistFasterRecoup.dds"]=382,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGainMoreCastSpeed8Seconds.dds"]=383,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGrantsReloadCooldownsSkill.dds"]=384,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGrantsTemporalRiftSkill.dds"]=385,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGrantsTimeStopSkill.dds"]=386,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistNearbyEnemiesProjectilesSlowed.dds"]=387,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistSynchronisationofPain.dds"]=388,
-			["Art/2DArt/SkillIcons/passives/ThornsNotable1.dds"]=389,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanAdditionalInventory.dds"]=390,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanMoreBodyArmour.dds"]=391,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanMoreMaxLife.dds"]=392,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanMountainSplitter.dds"]=393,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanSlamSkillsAftershock.dds"]=394,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanSlamSkillsFistOfWar.dds"]=395,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanSmallPassiveDoubled.dds"]=396,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanYourHitsCrushEnemies.dds"]=397,
-			["Art/2DArt/SkillIcons/passives/Trap.dds"]=398,
-			["Art/2DArt/SkillIcons/passives/TrarthanRebellionTechnique.dds"]=399,
-			["Art/2DArt/SkillIcons/passives/VampireKnightCompanionFlask.dds"]=400,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerBlockChance.dds"]=401,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerBreakEnemyArmour.dds"]=402,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerCanBlockAllDamageShieldNotRaised.dds"]=403,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerDamageTakenByTotems.dds"]=404,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerEncasedInJade.dds"]=405,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerEnemyArmourBrokenBelowZero.dds"]=406,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerTotemsDefendedByAncestors.dds"]=407,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerWarcryExplodesCorpses.dds"]=408,
-			["Art/2DArt/SkillIcons/passives/Warrior.dds"]=409,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerBonusPerSocketedTalisman.dds"]=410,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerCompanionDmgWeapon.dds"]=411,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerOwlFeatherHigherCritDmg.dds"]=412,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerOwlFeathers.dds"]=413,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerSacredWisp.dds"]=414,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerTameBeastTargetUnique.dds"]=415,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerVividStags.dds"]=416,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerVividWisps.dds"]=417,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerWildBear.dds"]=418,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterArmourEvasionConvertedSpellAegis.dds"]=419,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterCullingStrike.dds"]=420,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterDamageMonsterMissingFocus.dds"]=421,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterDrainMonsterFocus.dds"]=422,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterMonsterHolyExplosion.dds"]=423,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterRemovePercentageFullLifeEnemies.dds"]=424,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterSpecPoints.dds"]=425,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterStrongerSpellAegis.dds"]=426,
-			["Art/2DArt/SkillIcons/passives/WitheringDisintegration.dds"]=427,
-			["Art/2DArt/SkillIcons/passives/ashfrostandstorm.dds"]=428,
-			["Art/2DArt/SkillIcons/passives/bodysoul.dds"]=429,
-			["Art/2DArt/SkillIcons/passives/bravado.dds"]=430,
-			["Art/2DArt/SkillIcons/passives/bulwark.dds"]=431,
-			["Art/2DArt/SkillIcons/passives/deepwisdom.dds"]=432,
-			["Art/2DArt/SkillIcons/passives/eagleeye.dds"]=433,
-			["Art/2DArt/SkillIcons/passives/executioner.dds"]=434,
-			["Art/2DArt/SkillIcons/passives/fending.dds"]=435,
-			["Art/2DArt/SkillIcons/passives/finesse.dds"]=436,
-			["Art/2DArt/SkillIcons/passives/flameborn.dds"]=437,
-			["Art/2DArt/SkillIcons/passives/frostborn.dds"]=438,
-			["Art/2DArt/SkillIcons/passives/heroicspirit.dds"]=439,
-			["Art/2DArt/SkillIcons/passives/legstrength.dds"]=440,
-			["Art/2DArt/SkillIcons/passives/lifeleech.dds"]=441,
-			["Art/2DArt/SkillIcons/passives/liferegentoenergyshield.dds"]=442,
-			["Art/2DArt/SkillIcons/passives/newnewattackspeed.dds"]=443,
-			["Art/2DArt/SkillIcons/passives/prestidigitation.dds"]=444,
-			["Art/2DArt/SkillIcons/passives/recklessabandon.dds"]=445,
-			["Art/2DArt/SkillIcons/passives/steelspan.dds"]=446,
-			["Art/2DArt/SkillIcons/passives/stormborn.dds"]=447,
-			["Art/2DArt/SkillIcons/passives/strongarm.dds"]=448,
-			["Art/2DArt/SkillIcons/passives/totemmax.dds"]=449,
-			["Art/2DArt/SkillIcons/passives/vaalpact.dds"]=450
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsArena1.dds"]=244,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBlackguard2.dds"]=245,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBow.dds"]=246,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBrinerot1.dds"]=247,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBrinerot2.dds"]=248,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBrinerot3.dds"]=249,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBrinerot4.dds"]=250,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsCrossbow.dds"]=251,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsCultureChoice.dds"]=252,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsDagger.dds"]=253,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsDefence.dds"]=254,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsKarui.dds"]=255,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMace.dds"]=256,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMaraketh.dds"]=257,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMutewind1.dds"]=258,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMutewind2.dds"]=259,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMutewind3.dds"]=260,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMutewind4.dds"]=261,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsQuarterstaff.dds"]=262,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsRedblade1.dds"]=263,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsRedblade2.dds"]=264,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsRedblade3.dds"]=265,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsRedblade4.dds"]=266,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsSlums1.dds"]=267,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsSpear.dds"]=268,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsSword.dds"]=269,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingBlackguard.dds"]=270,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingChoiceArena.dds"]=271,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingChoiceSlums.dds"]=272,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingMainChoice.dds"]=273,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsVaal.dds"]=274,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoice.dds"]=275,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoiceBrinerot.dds"]=276,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoiceMutewind.dds"]=277,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoiceRedblade.dds"]=278,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/WeaponMasterMandatory.dds"]=279,
+			["Art/2DArt/SkillIcons/passives/Meleerange.dds"]=280,
+			["Art/2DArt/SkillIcons/passives/MineManaReservationNotable.dds"]=281,
+			["Art/2DArt/SkillIcons/passives/MiracleMaker.dds"]=282,
+			["Art/2DArt/SkillIcons/passives/MonkAccuracyChakra.dds"]=283,
+			["Art/2DArt/SkillIcons/passives/MonkElementalChakra.dds"]=284,
+			["Art/2DArt/SkillIcons/passives/MonkEnergyShieldChakra.dds"]=285,
+			["Art/2DArt/SkillIcons/passives/MonkHealthChakra.dds"]=286,
+			["Art/2DArt/SkillIcons/passives/MonkManaChakra.dds"]=287,
+			["Art/2DArt/SkillIcons/passives/MonkStrengthChakra.dds"]=288,
+			["Art/2DArt/SkillIcons/passives/MonkStunChakra.dds"]=289,
+			["Art/2DArt/SkillIcons/passives/MovementSpeedandEvasion.dds"]=290,
+			["Art/2DArt/SkillIcons/passives/MultipleBeastCompanionsKeystone.dds"]=291,
+			["Art/2DArt/SkillIcons/passives/NecromanticTalismanKeystone.dds"]=292,
+			["Art/2DArt/SkillIcons/passives/OasisKeystone2.dds"]=293,
+			["Art/2DArt/SkillIcons/passives/Oracle/OracleDiffChoices.dds"]=294,
+			["Art/2DArt/SkillIcons/passives/Oracle/OracleEnemiesActionsUnlucky.dds"]=295,
+			["Art/2DArt/SkillIcons/passives/Oracle/OracleLifeManaHits.dds"]=296,
+			["Art/2DArt/SkillIcons/passives/Oracle/OraclePassiveTreeAllocation.dds"]=297,
+			["Art/2DArt/SkillIcons/passives/Oracle/OracleRerollingCrit.dds"]=298,
+			["Art/2DArt/SkillIcons/passives/Oracle/OracleRipFromTime.dds"]=299,
+			["Art/2DArt/SkillIcons/passives/Oracle/OracleSpellFlux.dds"]=300,
+			["Art/2DArt/SkillIcons/passives/Oracle/OracleTotemLimit.dds"]=301,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds"]=302,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoction.dds"]=303,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionBleed.dds"]=304,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionCold.dds"]=305,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionFire.dds"]=306,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionLightning.dds"]=307,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionPoison.dds"]=308,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderCannotBeSlowed.dds"]=309,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderEnemiesMultiplePoisons.dds"]=310,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderEvasionDmgReducVsElementalDmg.dds"]=311,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderLifeFlasks.dds"]=312,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderMoreMovemenSpeedUsingSkills.dds"]=313,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderMultichoicePath.dds"]=314,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheSorceress.dds"]=315,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheWarrior.dds"]=316,
+			["Art/2DArt/SkillIcons/passives/PhysicalDamageOverTimeNotable.dds"]=317,
+			["Art/2DArt/SkillIcons/passives/PlantPassiveNotable1.dds"]=318,
+			["Art/2DArt/SkillIcons/passives/Poison.dds"]=319,
+			["Art/2DArt/SkillIcons/passives/PressurePoints.dds"]=320,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistBloodBoils.dds"]=321,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistDrainManaActivateCharms.dds"]=322,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistIncreasedEffectOfJewellery.dds"]=323,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistLifeLeechFromElementalOrChaos.dds"]=324,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistPlusOneMaxCharm.dds"]=325,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistPlusOneRingSlot.dds"]=326,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistStabCorpse.dds"]=327,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistStabCorpseHand.dds"]=328,
+			["Art/2DArt/SkillIcons/passives/ProjectileDmgNotable.dds"]=329,
+			["Art/2DArt/SkillIcons/passives/ProjectilesNotable.dds"]=330,
+			["Art/2DArt/SkillIcons/passives/PuppeteerNoteble.dds"]=331,
+			["Art/2DArt/SkillIcons/passives/RageNotable.dds"]=332,
+			["Art/2DArt/SkillIcons/passives/ReadyStanceNotable.dds"]=333,
+			["Art/2DArt/SkillIcons/passives/RemnantNotable.dds"]=334,
+			["Art/2DArt/SkillIcons/passives/ResonanceKeystone.dds"]=335,
+			["Art/2DArt/SkillIcons/passives/SandStanceNotable.dds"]=336,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanAdaptToElements.dds"]=337,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanEvenMoreAdaptation.dds"]=338,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanGainSpiritEmptyCharmSlot.dds"]=339,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanPickEleDmg.dds"]=340,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanRageAffectsSpells.dds"]=341,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanRageonHit.dds"]=342,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanRunesTalismans.dds"]=343,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanUnleashTheElements.dds"]=344,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaCanOnlyWearNormalRarityBodyArmour.dds"]=345,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaCreateMinionMeleeWeapon.dds"]=346,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaFireResistAppliesToColdLightning.dds"]=347,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaImbueMainHandWeapon.dds"]=348,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaImprovedFireResistAppliesToColdLightning.dds"]=349,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus1.dds"]=350,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus10.dds"]=351,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus11.dds"]=352,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus12.dds"]=353,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus2.dds"]=354,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus3.dds"]=355,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus4.dds"]=356,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus5.dds"]=357,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus6.dds"]=358,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus7.dds"]=359,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus8.dds"]=360,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus9.dds"]=361,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithofKitavaTriggerFireSpellsMeleeWeapon.dds"]=362,
+			["Art/2DArt/SkillIcons/passives/SorceressInvocationSpellsKeystone.dds"]=363,
+			["Art/2DArt/SkillIcons/passives/SpearsNotable1.dds"]=364,
+			["Art/2DArt/SkillIcons/passives/SpellMultiplyer2.dds"]=365,
+			["Art/2DArt/SkillIcons/passives/SpellSupressionNotable1.dds"]=366,
+			["Art/2DArt/SkillIcons/passives/Storm Weaver.dds"]=367,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/AllDamageCanChill.dds"]=368,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/AllDamageCanShock.dds"]=369,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/ChillAddditionalTime.dds"]=370,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/GrantsArcaneSurge.dds"]=371,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/GrantsElementalStorm.dds"]=372,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/ImprovedArcaneSurge.dds"]=373,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/ImprovedElementalStorm.dds"]=374,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/ShockAddditionalTime.dds"]=375,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/StormweaverRemnant1.dds"]=376,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/StormweaverRemnant2.dds"]=377,
+			["Art/2DArt/SkillIcons/passives/StunAvoidNotable.dds"]=378,
+			["Art/2DArt/SkillIcons/passives/SwordparryNotable.dds"]=379,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianAlliesGainAttack.dds"]=380,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianDeathFromAboveCommand.dds"]=381,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianEvasionArmourHigher.dds"]=382,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianGainStunThresholdArmour.dds"]=383,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianLessSpiritCostBuff.dds"]=384,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianMultipleBanners.dds"]=385,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianPinnedEnemiesCannotAct.dds"]=386,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianProjectileBuildsPin.dds"]=387,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianTotemAura.dds"]=388,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianTotems.dds"]=389,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistChanceSkillNoCooldownSkill.dds"]=390,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistFasterRecoup.dds"]=391,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGainMoreCastSpeed8Seconds.dds"]=392,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGrantsReloadCooldownsSkill.dds"]=393,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGrantsTemporalRiftSkill.dds"]=394,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGrantsTimeStopSkill.dds"]=395,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistNearbyEnemiesProjectilesSlowed.dds"]=396,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistSynchronisationofPain.dds"]=397,
+			["Art/2DArt/SkillIcons/passives/ThornsNotable1.dds"]=398,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanAdditionalInventory.dds"]=399,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanMoreBodyArmour.dds"]=400,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanMoreMaxLife.dds"]=401,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanMountainSplitter.dds"]=402,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanSlamSkillsAftershock.dds"]=403,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanSlamSkillsFistOfWar.dds"]=404,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanSmallPassiveDoubled.dds"]=405,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanYourHitsCrushEnemies.dds"]=406,
+			["Art/2DArt/SkillIcons/passives/Trap.dds"]=407,
+			["Art/2DArt/SkillIcons/passives/TrarthanRebellionTechnique.dds"]=408,
+			["Art/2DArt/SkillIcons/passives/VampireKnightCompanionFlask.dds"]=409,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerBlockChance.dds"]=410,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerBreakEnemyArmour.dds"]=411,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerCanBlockAllDamageShieldNotRaised.dds"]=412,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerDamageTakenByTotems.dds"]=413,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerEncasedInJade.dds"]=414,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerEnemyArmourBrokenBelowZero.dds"]=415,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerTotemsDefendedByAncestors.dds"]=416,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerWarcryExplodesCorpses.dds"]=417,
+			["Art/2DArt/SkillIcons/passives/Warrior.dds"]=418,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerBonusPerSocketedTalisman.dds"]=419,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerCompanionDmgWeapon.dds"]=420,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerOwlFeatherHigherCritDmg.dds"]=421,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerOwlFeathers.dds"]=422,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerSacredWisp.dds"]=423,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerTameBeastTargetUnique.dds"]=424,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerVividStags.dds"]=425,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerVividWisps.dds"]=426,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerWildBear.dds"]=427,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterArmourEvasionConvertedSpellAegis.dds"]=428,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterCullingStrike.dds"]=429,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterDamageMonsterMissingFocus.dds"]=430,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterDrainMonsterFocus.dds"]=431,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterMonsterHolyExplosion.dds"]=432,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterRemovePercentageFullLifeEnemies.dds"]=433,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterSpecPoints.dds"]=434,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterStrongerSpellAegis.dds"]=435,
+			["Art/2DArt/SkillIcons/passives/WitheringDisintegration.dds"]=436,
+			["Art/2DArt/SkillIcons/passives/ashfrostandstorm.dds"]=437,
+			["Art/2DArt/SkillIcons/passives/bodysoul.dds"]=438,
+			["Art/2DArt/SkillIcons/passives/bravado.dds"]=439,
+			["Art/2DArt/SkillIcons/passives/bulwark.dds"]=440,
+			["Art/2DArt/SkillIcons/passives/deepwisdom.dds"]=441,
+			["Art/2DArt/SkillIcons/passives/eagleeye.dds"]=442,
+			["Art/2DArt/SkillIcons/passives/executioner.dds"]=443,
+			["Art/2DArt/SkillIcons/passives/fending.dds"]=444,
+			["Art/2DArt/SkillIcons/passives/finesse.dds"]=445,
+			["Art/2DArt/SkillIcons/passives/flameborn.dds"]=446,
+			["Art/2DArt/SkillIcons/passives/frostborn.dds"]=447,
+			["Art/2DArt/SkillIcons/passives/heroicspirit.dds"]=448,
+			["Art/2DArt/SkillIcons/passives/legstrength.dds"]=449,
+			["Art/2DArt/SkillIcons/passives/lifeleech.dds"]=450,
+			["Art/2DArt/SkillIcons/passives/liferegentoenergyshield.dds"]=451,
+			["Art/2DArt/SkillIcons/passives/newnewattackspeed.dds"]=452,
+			["Art/2DArt/SkillIcons/passives/prestidigitation.dds"]=453,
+			["Art/2DArt/SkillIcons/passives/recklessabandon.dds"]=454,
+			["Art/2DArt/SkillIcons/passives/steelspan.dds"]=455,
+			["Art/2DArt/SkillIcons/passives/stormborn.dds"]=456,
+			["Art/2DArt/SkillIcons/passives/strongarm.dds"]=457,
+			["Art/2DArt/SkillIcons/passives/totemmax.dds"]=458,
+			["Art/2DArt/SkillIcons/passives/vaalpact.dds"]=459
+		},
+		["skills-disabled_168_168_BC7.dds.zst"]={
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a1candlemass.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=1
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a1skull.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=2
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a1wolfhead.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=3
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a2altar.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=4
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a2altarleft.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=5
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a2altarright.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=6
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a2shrine.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=7
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a3flamecore.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=8
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a3potion.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=9
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a3potionblue.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=10
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a3potiongreen.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=11
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a3potionred.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=12
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a3skull.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=13
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a4goddess.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=14
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a4goddessleft.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=15
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a4goddessright.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=16
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a4hinekora.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=17
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a4sharkfin.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=18
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a4tattoodex.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=19
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a4tattooint.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=20
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a4tattoostr.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=21
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a5skull.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=22
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a5vial.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=23
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/unknown.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=24
+			}
 		},
 		["skills-disabled_172_172_BC1.dds.zst"]={
 			["Art/2DArt/SkillIcons/passives/MasteryBlank.dds"]=1
@@ -4648,213 +4873,392 @@ return {
 			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistHandWraps.dds"]=241,
 			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistMantraofIllusions.dds"]=242,
 			["Art/2DArt/SkillIcons/passives/MartialArtist/MartialArtistSpectralBell.dds"]=243,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBow.dds"]=244,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBrinerot1.dds"]=245,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBrinerot2.dds"]=246,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBrinerot3.dds"]=247,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBrinerot4.dds"]=248,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsCrossbow.dds"]=249,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsCultureChoice.dds"]=250,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsDagger.dds"]=251,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsDefence.dds"]=252,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsKarui.dds"]=253,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMace.dds"]=254,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMaraketh.dds"]=255,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMutewind1.dds"]=256,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMutewind2.dds"]=257,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMutewind3.dds"]=258,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMutewind4.dds"]=259,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsQuarterstaff.dds"]=260,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsRedblade1.dds"]=261,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsRedblade2.dds"]=262,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsRedblade3.dds"]=263,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsRedblade4.dds"]=264,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsSpear.dds"]=265,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsSword.dds"]=266,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingMainChoice.dds"]=267,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsVaal.dds"]=268,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoice.dds"]=269,
-			["Art/2DArt/SkillIcons/passives/MasterAtArms/WeaponMasterMandatory.dds"]=270,
-			["Art/2DArt/SkillIcons/passives/Meleerange.dds"]=271,
-			["Art/2DArt/SkillIcons/passives/MineManaReservationNotable.dds"]=272,
-			["Art/2DArt/SkillIcons/passives/MiracleMaker.dds"]=273,
-			["Art/2DArt/SkillIcons/passives/MonkAccuracyChakra.dds"]=274,
-			["Art/2DArt/SkillIcons/passives/MonkElementalChakra.dds"]=275,
-			["Art/2DArt/SkillIcons/passives/MonkEnergyShieldChakra.dds"]=276,
-			["Art/2DArt/SkillIcons/passives/MonkHealthChakra.dds"]=277,
-			["Art/2DArt/SkillIcons/passives/MonkManaChakra.dds"]=278,
-			["Art/2DArt/SkillIcons/passives/MonkStrengthChakra.dds"]=279,
-			["Art/2DArt/SkillIcons/passives/MonkStunChakra.dds"]=280,
-			["Art/2DArt/SkillIcons/passives/MovementSpeedandEvasion.dds"]=281,
-			["Art/2DArt/SkillIcons/passives/MultipleBeastCompanionsKeystone.dds"]=282,
-			["Art/2DArt/SkillIcons/passives/NecromanticTalismanKeystone.dds"]=283,
-			["Art/2DArt/SkillIcons/passives/OasisKeystone2.dds"]=284,
-			["Art/2DArt/SkillIcons/passives/Oracle/OracleDiffChoices.dds"]=285,
-			["Art/2DArt/SkillIcons/passives/Oracle/OracleEnemiesActionsUnlucky.dds"]=286,
-			["Art/2DArt/SkillIcons/passives/Oracle/OracleLifeManaHits.dds"]=287,
-			["Art/2DArt/SkillIcons/passives/Oracle/OraclePassiveTreeAllocation.dds"]=288,
-			["Art/2DArt/SkillIcons/passives/Oracle/OracleRerollingCrit.dds"]=289,
-			["Art/2DArt/SkillIcons/passives/Oracle/OracleRipFromTime.dds"]=290,
-			["Art/2DArt/SkillIcons/passives/Oracle/OracleSpellFlux.dds"]=291,
-			["Art/2DArt/SkillIcons/passives/Oracle/OracleTotemLimit.dds"]=292,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds"]=293,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoction.dds"]=294,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionBleed.dds"]=295,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionCold.dds"]=296,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionFire.dds"]=297,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionLightning.dds"]=298,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionPoison.dds"]=299,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderCannotBeSlowed.dds"]=300,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderEnemiesMultiplePoisons.dds"]=301,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderEvasionDmgReducVsElementalDmg.dds"]=302,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderLifeFlasks.dds"]=303,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderMoreMovemenSpeedUsingSkills.dds"]=304,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderMultichoicePath.dds"]=305,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheSorceress.dds"]=306,
-			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheWarrior.dds"]=307,
-			["Art/2DArt/SkillIcons/passives/PhysicalDamageOverTimeNotable.dds"]=308,
-			["Art/2DArt/SkillIcons/passives/PlantPassiveNotable1.dds"]=309,
-			["Art/2DArt/SkillIcons/passives/Poison.dds"]=310,
-			["Art/2DArt/SkillIcons/passives/PressurePoints.dds"]=311,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistBloodBoils.dds"]=312,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistDrainManaActivateCharms.dds"]=313,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistIncreasedEffectOfJewellery.dds"]=314,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistLifeLeechFromElementalOrChaos.dds"]=315,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistPlusOneMaxCharm.dds"]=316,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistPlusOneRingSlot.dds"]=317,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistStabCorpse.dds"]=318,
-			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistStabCorpseHand.dds"]=319,
-			["Art/2DArt/SkillIcons/passives/ProjectileDmgNotable.dds"]=320,
-			["Art/2DArt/SkillIcons/passives/ProjectilesNotable.dds"]=321,
-			["Art/2DArt/SkillIcons/passives/PuppeteerNoteble.dds"]=322,
-			["Art/2DArt/SkillIcons/passives/RageNotable.dds"]=323,
-			["Art/2DArt/SkillIcons/passives/ReadyStanceNotable.dds"]=324,
-			["Art/2DArt/SkillIcons/passives/RemnantNotable.dds"]=325,
-			["Art/2DArt/SkillIcons/passives/ResonanceKeystone.dds"]=326,
-			["Art/2DArt/SkillIcons/passives/SandStanceNotable.dds"]=327,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanAdaptToElements.dds"]=328,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanEvenMoreAdaptation.dds"]=329,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanGainSpiritEmptyCharmSlot.dds"]=330,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanPickEleDmg.dds"]=331,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanRageAffectsSpells.dds"]=332,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanRageonHit.dds"]=333,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanRunesTalismans.dds"]=334,
-			["Art/2DArt/SkillIcons/passives/Shaman/ShamanUnleashTheElements.dds"]=335,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaCanOnlyWearNormalRarityBodyArmour.dds"]=336,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaCreateMinionMeleeWeapon.dds"]=337,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaFireResistAppliesToColdLightning.dds"]=338,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaImbueMainHandWeapon.dds"]=339,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaImprovedFireResistAppliesToColdLightning.dds"]=340,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus1.dds"]=341,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus10.dds"]=342,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus11.dds"]=343,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus12.dds"]=344,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus2.dds"]=345,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus3.dds"]=346,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus4.dds"]=347,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus5.dds"]=348,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus6.dds"]=349,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus7.dds"]=350,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus8.dds"]=351,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus9.dds"]=352,
-			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithofKitavaTriggerFireSpellsMeleeWeapon.dds"]=353,
-			["Art/2DArt/SkillIcons/passives/SorceressInvocationSpellsKeystone.dds"]=354,
-			["Art/2DArt/SkillIcons/passives/SpearsNotable1.dds"]=355,
-			["Art/2DArt/SkillIcons/passives/SpellMultiplyer2.dds"]=356,
-			["Art/2DArt/SkillIcons/passives/SpellSupressionNotable1.dds"]=357,
-			["Art/2DArt/SkillIcons/passives/Storm Weaver.dds"]=358,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/AllDamageCanChill.dds"]=359,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/AllDamageCanShock.dds"]=360,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/ChillAddditionalTime.dds"]=361,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/GrantsArcaneSurge.dds"]=362,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/GrantsElementalStorm.dds"]=363,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/ImprovedArcaneSurge.dds"]=364,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/ImprovedElementalStorm.dds"]=365,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/ShockAddditionalTime.dds"]=366,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/StormweaverRemnant1.dds"]=367,
-			["Art/2DArt/SkillIcons/passives/Stormweaver/StormweaverRemnant2.dds"]=368,
-			["Art/2DArt/SkillIcons/passives/StunAvoidNotable.dds"]=369,
-			["Art/2DArt/SkillIcons/passives/SwordparryNotable.dds"]=370,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianAlliesGainAttack.dds"]=371,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianDeathFromAboveCommand.dds"]=372,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianEvasionArmourHigher.dds"]=373,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianGainStunThresholdArmour.dds"]=374,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianLessSpiritCostBuff.dds"]=375,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianMultipleBanners.dds"]=376,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianPinnedEnemiesCannotAct.dds"]=377,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianProjectileBuildsPin.dds"]=378,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianTotemAura.dds"]=379,
-			["Art/2DArt/SkillIcons/passives/Tactician/TacticianTotems.dds"]=380,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistChanceSkillNoCooldownSkill.dds"]=381,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistFasterRecoup.dds"]=382,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGainMoreCastSpeed8Seconds.dds"]=383,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGrantsReloadCooldownsSkill.dds"]=384,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGrantsTemporalRiftSkill.dds"]=385,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGrantsTimeStopSkill.dds"]=386,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistNearbyEnemiesProjectilesSlowed.dds"]=387,
-			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistSynchronisationofPain.dds"]=388,
-			["Art/2DArt/SkillIcons/passives/ThornsNotable1.dds"]=389,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanAdditionalInventory.dds"]=390,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanMoreBodyArmour.dds"]=391,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanMoreMaxLife.dds"]=392,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanMountainSplitter.dds"]=393,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanSlamSkillsAftershock.dds"]=394,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanSlamSkillsFistOfWar.dds"]=395,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanSmallPassiveDoubled.dds"]=396,
-			["Art/2DArt/SkillIcons/passives/Titan/TitanYourHitsCrushEnemies.dds"]=397,
-			["Art/2DArt/SkillIcons/passives/Trap.dds"]=398,
-			["Art/2DArt/SkillIcons/passives/TrarthanRebellionTechnique.dds"]=399,
-			["Art/2DArt/SkillIcons/passives/VampireKnightCompanionFlask.dds"]=400,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerBlockChance.dds"]=401,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerBreakEnemyArmour.dds"]=402,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerCanBlockAllDamageShieldNotRaised.dds"]=403,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerDamageTakenByTotems.dds"]=404,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerEncasedInJade.dds"]=405,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerEnemyArmourBrokenBelowZero.dds"]=406,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerTotemsDefendedByAncestors.dds"]=407,
-			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerWarcryExplodesCorpses.dds"]=408,
-			["Art/2DArt/SkillIcons/passives/Warrior.dds"]=409,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerBonusPerSocketedTalisman.dds"]=410,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerCompanionDmgWeapon.dds"]=411,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerOwlFeatherHigherCritDmg.dds"]=412,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerOwlFeathers.dds"]=413,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerSacredWisp.dds"]=414,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerTameBeastTargetUnique.dds"]=415,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerVividStags.dds"]=416,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerVividWisps.dds"]=417,
-			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerWildBear.dds"]=418,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterArmourEvasionConvertedSpellAegis.dds"]=419,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterCullingStrike.dds"]=420,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterDamageMonsterMissingFocus.dds"]=421,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterDrainMonsterFocus.dds"]=422,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterMonsterHolyExplosion.dds"]=423,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterRemovePercentageFullLifeEnemies.dds"]=424,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterSpecPoints.dds"]=425,
-			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterStrongerSpellAegis.dds"]=426,
-			["Art/2DArt/SkillIcons/passives/WitheringDisintegration.dds"]=427,
-			["Art/2DArt/SkillIcons/passives/ashfrostandstorm.dds"]=428,
-			["Art/2DArt/SkillIcons/passives/bodysoul.dds"]=429,
-			["Art/2DArt/SkillIcons/passives/bravado.dds"]=430,
-			["Art/2DArt/SkillIcons/passives/bulwark.dds"]=431,
-			["Art/2DArt/SkillIcons/passives/deepwisdom.dds"]=432,
-			["Art/2DArt/SkillIcons/passives/eagleeye.dds"]=433,
-			["Art/2DArt/SkillIcons/passives/executioner.dds"]=434,
-			["Art/2DArt/SkillIcons/passives/fending.dds"]=435,
-			["Art/2DArt/SkillIcons/passives/finesse.dds"]=436,
-			["Art/2DArt/SkillIcons/passives/flameborn.dds"]=437,
-			["Art/2DArt/SkillIcons/passives/frostborn.dds"]=438,
-			["Art/2DArt/SkillIcons/passives/heroicspirit.dds"]=439,
-			["Art/2DArt/SkillIcons/passives/legstrength.dds"]=440,
-			["Art/2DArt/SkillIcons/passives/lifeleech.dds"]=441,
-			["Art/2DArt/SkillIcons/passives/liferegentoenergyshield.dds"]=442,
-			["Art/2DArt/SkillIcons/passives/newnewattackspeed.dds"]=443,
-			["Art/2DArt/SkillIcons/passives/prestidigitation.dds"]=444,
-			["Art/2DArt/SkillIcons/passives/recklessabandon.dds"]=445,
-			["Art/2DArt/SkillIcons/passives/steelspan.dds"]=446,
-			["Art/2DArt/SkillIcons/passives/stormborn.dds"]=447,
-			["Art/2DArt/SkillIcons/passives/strongarm.dds"]=448,
-			["Art/2DArt/SkillIcons/passives/totemmax.dds"]=449,
-			["Art/2DArt/SkillIcons/passives/vaalpact.dds"]=450
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsArena1.dds"]=244,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBlackguard2.dds"]=245,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBow.dds"]=246,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBrinerot1.dds"]=247,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBrinerot2.dds"]=248,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBrinerot3.dds"]=249,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBrinerot4.dds"]=250,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsCrossbow.dds"]=251,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsCultureChoice.dds"]=252,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsDagger.dds"]=253,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsDefence.dds"]=254,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsKarui.dds"]=255,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMace.dds"]=256,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMaraketh.dds"]=257,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMutewind1.dds"]=258,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMutewind2.dds"]=259,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMutewind3.dds"]=260,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMutewind4.dds"]=261,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsQuarterstaff.dds"]=262,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsRedblade1.dds"]=263,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsRedblade2.dds"]=264,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsRedblade3.dds"]=265,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsRedblade4.dds"]=266,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsSlums1.dds"]=267,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsSpear.dds"]=268,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsSword.dds"]=269,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingBlackguard.dds"]=270,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingChoiceArena.dds"]=271,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingChoiceSlums.dds"]=272,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingMainChoice.dds"]=273,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsVaal.dds"]=274,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoice.dds"]=275,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoiceBrinerot.dds"]=276,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoiceMutewind.dds"]=277,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoiceRedblade.dds"]=278,
+			["Art/2DArt/SkillIcons/passives/MasterAtArms/WeaponMasterMandatory.dds"]=279,
+			["Art/2DArt/SkillIcons/passives/Meleerange.dds"]=280,
+			["Art/2DArt/SkillIcons/passives/MineManaReservationNotable.dds"]=281,
+			["Art/2DArt/SkillIcons/passives/MiracleMaker.dds"]=282,
+			["Art/2DArt/SkillIcons/passives/MonkAccuracyChakra.dds"]=283,
+			["Art/2DArt/SkillIcons/passives/MonkElementalChakra.dds"]=284,
+			["Art/2DArt/SkillIcons/passives/MonkEnergyShieldChakra.dds"]=285,
+			["Art/2DArt/SkillIcons/passives/MonkHealthChakra.dds"]=286,
+			["Art/2DArt/SkillIcons/passives/MonkManaChakra.dds"]=287,
+			["Art/2DArt/SkillIcons/passives/MonkStrengthChakra.dds"]=288,
+			["Art/2DArt/SkillIcons/passives/MonkStunChakra.dds"]=289,
+			["Art/2DArt/SkillIcons/passives/MovementSpeedandEvasion.dds"]=290,
+			["Art/2DArt/SkillIcons/passives/MultipleBeastCompanionsKeystone.dds"]=291,
+			["Art/2DArt/SkillIcons/passives/NecromanticTalismanKeystone.dds"]=292,
+			["Art/2DArt/SkillIcons/passives/OasisKeystone2.dds"]=293,
+			["Art/2DArt/SkillIcons/passives/Oracle/OracleDiffChoices.dds"]=294,
+			["Art/2DArt/SkillIcons/passives/Oracle/OracleEnemiesActionsUnlucky.dds"]=295,
+			["Art/2DArt/SkillIcons/passives/Oracle/OracleLifeManaHits.dds"]=296,
+			["Art/2DArt/SkillIcons/passives/Oracle/OraclePassiveTreeAllocation.dds"]=297,
+			["Art/2DArt/SkillIcons/passives/Oracle/OracleRerollingCrit.dds"]=298,
+			["Art/2DArt/SkillIcons/passives/Oracle/OracleRipFromTime.dds"]=299,
+			["Art/2DArt/SkillIcons/passives/Oracle/OracleSpellFlux.dds"]=300,
+			["Art/2DArt/SkillIcons/passives/Oracle/OracleTotemLimit.dds"]=301,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds"]=302,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoction.dds"]=303,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionBleed.dds"]=304,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionCold.dds"]=305,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionFire.dds"]=306,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionLightning.dds"]=307,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionPoison.dds"]=308,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderCannotBeSlowed.dds"]=309,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderEnemiesMultiplePoisons.dds"]=310,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderEvasionDmgReducVsElementalDmg.dds"]=311,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderLifeFlasks.dds"]=312,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderMoreMovemenSpeedUsingSkills.dds"]=313,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderMultichoicePath.dds"]=314,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheSorceress.dds"]=315,
+			["Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheWarrior.dds"]=316,
+			["Art/2DArt/SkillIcons/passives/PhysicalDamageOverTimeNotable.dds"]=317,
+			["Art/2DArt/SkillIcons/passives/PlantPassiveNotable1.dds"]=318,
+			["Art/2DArt/SkillIcons/passives/Poison.dds"]=319,
+			["Art/2DArt/SkillIcons/passives/PressurePoints.dds"]=320,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistBloodBoils.dds"]=321,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistDrainManaActivateCharms.dds"]=322,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistIncreasedEffectOfJewellery.dds"]=323,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistLifeLeechFromElementalOrChaos.dds"]=324,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistPlusOneMaxCharm.dds"]=325,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistPlusOneRingSlot.dds"]=326,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistStabCorpse.dds"]=327,
+			["Art/2DArt/SkillIcons/passives/Primalist/PrimalistStabCorpseHand.dds"]=328,
+			["Art/2DArt/SkillIcons/passives/ProjectileDmgNotable.dds"]=329,
+			["Art/2DArt/SkillIcons/passives/ProjectilesNotable.dds"]=330,
+			["Art/2DArt/SkillIcons/passives/PuppeteerNoteble.dds"]=331,
+			["Art/2DArt/SkillIcons/passives/RageNotable.dds"]=332,
+			["Art/2DArt/SkillIcons/passives/ReadyStanceNotable.dds"]=333,
+			["Art/2DArt/SkillIcons/passives/RemnantNotable.dds"]=334,
+			["Art/2DArt/SkillIcons/passives/ResonanceKeystone.dds"]=335,
+			["Art/2DArt/SkillIcons/passives/SandStanceNotable.dds"]=336,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanAdaptToElements.dds"]=337,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanEvenMoreAdaptation.dds"]=338,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanGainSpiritEmptyCharmSlot.dds"]=339,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanPickEleDmg.dds"]=340,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanRageAffectsSpells.dds"]=341,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanRageonHit.dds"]=342,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanRunesTalismans.dds"]=343,
+			["Art/2DArt/SkillIcons/passives/Shaman/ShamanUnleashTheElements.dds"]=344,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaCanOnlyWearNormalRarityBodyArmour.dds"]=345,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaCreateMinionMeleeWeapon.dds"]=346,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaFireResistAppliesToColdLightning.dds"]=347,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaImbueMainHandWeapon.dds"]=348,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaImprovedFireResistAppliesToColdLightning.dds"]=349,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus1.dds"]=350,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus10.dds"]=351,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus11.dds"]=352,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus12.dds"]=353,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus2.dds"]=354,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus3.dds"]=355,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus4.dds"]=356,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus5.dds"]=357,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus6.dds"]=358,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus7.dds"]=359,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus8.dds"]=360,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithOfKitavaNormalArmourBonus9.dds"]=361,
+			["Art/2DArt/SkillIcons/passives/SmithofKitava/SmithofKitavaTriggerFireSpellsMeleeWeapon.dds"]=362,
+			["Art/2DArt/SkillIcons/passives/SorceressInvocationSpellsKeystone.dds"]=363,
+			["Art/2DArt/SkillIcons/passives/SpearsNotable1.dds"]=364,
+			["Art/2DArt/SkillIcons/passives/SpellMultiplyer2.dds"]=365,
+			["Art/2DArt/SkillIcons/passives/SpellSupressionNotable1.dds"]=366,
+			["Art/2DArt/SkillIcons/passives/Storm Weaver.dds"]=367,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/AllDamageCanChill.dds"]=368,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/AllDamageCanShock.dds"]=369,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/ChillAddditionalTime.dds"]=370,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/GrantsArcaneSurge.dds"]=371,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/GrantsElementalStorm.dds"]=372,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/ImprovedArcaneSurge.dds"]=373,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/ImprovedElementalStorm.dds"]=374,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/ShockAddditionalTime.dds"]=375,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/StormweaverRemnant1.dds"]=376,
+			["Art/2DArt/SkillIcons/passives/Stormweaver/StormweaverRemnant2.dds"]=377,
+			["Art/2DArt/SkillIcons/passives/StunAvoidNotable.dds"]=378,
+			["Art/2DArt/SkillIcons/passives/SwordparryNotable.dds"]=379,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianAlliesGainAttack.dds"]=380,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianDeathFromAboveCommand.dds"]=381,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianEvasionArmourHigher.dds"]=382,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianGainStunThresholdArmour.dds"]=383,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianLessSpiritCostBuff.dds"]=384,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianMultipleBanners.dds"]=385,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianPinnedEnemiesCannotAct.dds"]=386,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianProjectileBuildsPin.dds"]=387,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianTotemAura.dds"]=388,
+			["Art/2DArt/SkillIcons/passives/Tactician/TacticianTotems.dds"]=389,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistChanceSkillNoCooldownSkill.dds"]=390,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistFasterRecoup.dds"]=391,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGainMoreCastSpeed8Seconds.dds"]=392,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGrantsReloadCooldownsSkill.dds"]=393,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGrantsTemporalRiftSkill.dds"]=394,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistGrantsTimeStopSkill.dds"]=395,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistNearbyEnemiesProjectilesSlowed.dds"]=396,
+			["Art/2DArt/SkillIcons/passives/Temporalist/TemporalistSynchronisationofPain.dds"]=397,
+			["Art/2DArt/SkillIcons/passives/ThornsNotable1.dds"]=398,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanAdditionalInventory.dds"]=399,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanMoreBodyArmour.dds"]=400,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanMoreMaxLife.dds"]=401,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanMountainSplitter.dds"]=402,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanSlamSkillsAftershock.dds"]=403,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanSlamSkillsFistOfWar.dds"]=404,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanSmallPassiveDoubled.dds"]=405,
+			["Art/2DArt/SkillIcons/passives/Titan/TitanYourHitsCrushEnemies.dds"]=406,
+			["Art/2DArt/SkillIcons/passives/Trap.dds"]=407,
+			["Art/2DArt/SkillIcons/passives/TrarthanRebellionTechnique.dds"]=408,
+			["Art/2DArt/SkillIcons/passives/VampireKnightCompanionFlask.dds"]=409,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerBlockChance.dds"]=410,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerBreakEnemyArmour.dds"]=411,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerCanBlockAllDamageShieldNotRaised.dds"]=412,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerDamageTakenByTotems.dds"]=413,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerEncasedInJade.dds"]=414,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerEnemyArmourBrokenBelowZero.dds"]=415,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerTotemsDefendedByAncestors.dds"]=416,
+			["Art/2DArt/SkillIcons/passives/Warbringer/WarbringerWarcryExplodesCorpses.dds"]=417,
+			["Art/2DArt/SkillIcons/passives/Warrior.dds"]=418,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerBonusPerSocketedTalisman.dds"]=419,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerCompanionDmgWeapon.dds"]=420,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerOwlFeatherHigherCritDmg.dds"]=421,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerOwlFeathers.dds"]=422,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerSacredWisp.dds"]=423,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerTameBeastTargetUnique.dds"]=424,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerVividStags.dds"]=425,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerVividWisps.dds"]=426,
+			["Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerWildBear.dds"]=427,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterArmourEvasionConvertedSpellAegis.dds"]=428,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterCullingStrike.dds"]=429,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterDamageMonsterMissingFocus.dds"]=430,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterDrainMonsterFocus.dds"]=431,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterMonsterHolyExplosion.dds"]=432,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterRemovePercentageFullLifeEnemies.dds"]=433,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterSpecPoints.dds"]=434,
+			["Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterStrongerSpellAegis.dds"]=435,
+			["Art/2DArt/SkillIcons/passives/WitheringDisintegration.dds"]=436,
+			["Art/2DArt/SkillIcons/passives/ashfrostandstorm.dds"]=437,
+			["Art/2DArt/SkillIcons/passives/bodysoul.dds"]=438,
+			["Art/2DArt/SkillIcons/passives/bravado.dds"]=439,
+			["Art/2DArt/SkillIcons/passives/bulwark.dds"]=440,
+			["Art/2DArt/SkillIcons/passives/deepwisdom.dds"]=441,
+			["Art/2DArt/SkillIcons/passives/eagleeye.dds"]=442,
+			["Art/2DArt/SkillIcons/passives/executioner.dds"]=443,
+			["Art/2DArt/SkillIcons/passives/fending.dds"]=444,
+			["Art/2DArt/SkillIcons/passives/finesse.dds"]=445,
+			["Art/2DArt/SkillIcons/passives/flameborn.dds"]=446,
+			["Art/2DArt/SkillIcons/passives/frostborn.dds"]=447,
+			["Art/2DArt/SkillIcons/passives/heroicspirit.dds"]=448,
+			["Art/2DArt/SkillIcons/passives/legstrength.dds"]=449,
+			["Art/2DArt/SkillIcons/passives/lifeleech.dds"]=450,
+			["Art/2DArt/SkillIcons/passives/liferegentoenergyshield.dds"]=451,
+			["Art/2DArt/SkillIcons/passives/newnewattackspeed.dds"]=452,
+			["Art/2DArt/SkillIcons/passives/prestidigitation.dds"]=453,
+			["Art/2DArt/SkillIcons/passives/recklessabandon.dds"]=454,
+			["Art/2DArt/SkillIcons/passives/steelspan.dds"]=455,
+			["Art/2DArt/SkillIcons/passives/stormborn.dds"]=456,
+			["Art/2DArt/SkillIcons/passives/strongarm.dds"]=457,
+			["Art/2DArt/SkillIcons/passives/totemmax.dds"]=458,
+			["Art/2DArt/SkillIcons/passives/vaalpact.dds"]=459
+		},
+		["skills_168_168_BC7.dds.zst"]={
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a1candlemass.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=1
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a1skull.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=2
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a1wolfhead.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=3
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a2altar.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=4
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a2altarleft.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=5
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a2altarright.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=6
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a2shrine.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=7
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a3flamecore.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=8
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a3potion.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=9
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a3potionblue.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=10
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a3potiongreen.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=11
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a3potionred.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=12
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a3skull.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=13
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a4goddess.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=14
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a4goddessleft.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=15
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a4goddessright.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=16
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a4hinekora.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=17
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a4sharkfin.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=18
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a4tattoodex.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=19
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a4tattooint.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=20
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a4tattoostr.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=21
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a5skull.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=22
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a5vial.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=23
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/unknown.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=159,
+				[4]=159,
+				[5]=24
+			}
 		},
 		["skills_172_172_BC1.dds.zst"]={
 			["Art/2DArt/SkillIcons/passives/MasteryBlank.dds"]=1
@@ -29513,6 +29917,16 @@ return {
 		},
 		[2001]={
 			nodes={
+				[1]=57253
+			},
+			orbits={
+				[1]=0
+			},
+			x=15990.684291857,
+			y=4824.4971694394
+		},
+		[2002]={
+			nodes={
 				[1]=16433
 			},
 			orbits={
@@ -29521,7 +29935,7 @@ return {
 			x=16058.414291857,
 			y=4946.2271694394
 		},
-		[2002]={
+		[2003]={
 			nodes={
 				[1]=12183
 			},
@@ -29531,7 +29945,7 @@ return {
 			x=16058.414291857,
 			y=5228.4771694394
 		},
-		[2003]={
+		[2004]={
 			nodes={
 				[1]=46454
 			},
@@ -29541,7 +29955,7 @@ return {
 			x=16062.174291857,
 			y=4241.3371694394
 		},
-		[2004]={
+		[2005]={
 			nodes={
 				[1]=36676
 			},
@@ -29551,7 +29965,17 @@ return {
 			x=16062.174291857,
 			y=4573.5371694394
 		},
-		[2005]={
+		[2006]={
+			nodes={
+				[1]=12795
+			},
+			orbits={
+				[1]=0
+			},
+			x=16126.964291857,
+			y=4825.3071694394
+		},
+		[2007]={
 			nodes={
 				[1]=40
 			},
@@ -29561,7 +29985,7 @@ return {
 			x=16247.584291857,
 			y=4713.5671694394
 		},
-		[2006]={
+		[2008]={
 			nodes={
 				[1]=39292
 			},
@@ -29571,7 +29995,7 @@ return {
 			x=16312.134291857,
 			y=4953.2271694394
 		},
-		[2007]={
+		[2009]={
 			nodes={
 				[1]=35187
 			},
@@ -29581,7 +30005,7 @@ return {
 			x=12273.850873367,
 			y=7840.8826635581
 		},
-		[2008]={
+		[2010]={
 			nodes={
 				[1]=18826,
 				[2]=34567,
@@ -29614,7 +30038,7 @@ return {
 			x=15602.497775843,
 			y=-1597.3503925972
 		},
-		[2009]={
+		[2011]={
 			nodes={
 				[1]=41008
 			},
@@ -29624,7 +30048,7 @@ return {
 			x=12608.660873367,
 			y=8077.0326635581
 		},
-		[2010]={
+		[2012]={
 			nodes={
 				[1]=42441
 			},
@@ -29634,7 +30058,7 @@ return {
 			x=12678.700873367,
 			y=7806.3126635581
 		},
-		[2011]={
+		[2013]={
 			nodes={
 				[1]=43095
 			},
@@ -29644,7 +30068,7 @@ return {
 			x=12840.850873367,
 			y=7992.7926635581
 		},
-		[2012]={
+		[2014]={
 			nodes={
 				[1]=528
 			},
@@ -29654,7 +30078,7 @@ return {
 			x=13075.280873367,
 			y=8278.2526635581
 		},
-		[2013]={
+		[2015]={
 			nodes={
 				[1]=19233
 			},
@@ -29664,7 +30088,7 @@ return {
 			x=13184.820873367,
 			y=7869.4626635581
 		},
-		[2014]={
+		[2016]={
 			nodes={
 				[1]=41401,
 				[2]=27773,
@@ -29696,7 +30120,7 @@ return {
 			x=11758.548008111,
 			y=10873.396414947
 		},
-		[2015]={
+		[2017]={
 			nodes={
 				[1]=55796
 			},
@@ -29706,7 +30130,7 @@ return {
 			x=13407.840873367,
 			y=8144.7326635581
 		},
-		[2016]={
+		[2018]={
 			nodes={
 				[1]=9294
 			},
@@ -29716,7 +30140,7 @@ return {
 			x=13591.620873367,
 			y=8497.0126635581
 		},
-		[2017]={
+		[2019]={
 			nodes={
 				[1]=7979
 			},
@@ -29726,7 +30150,7 @@ return {
 			x=13742.510873367,
 			y=7931.1526635581
 		},
-		[2018]={
+		[2020]={
 			nodes={
 				[1]=46071
 			},
@@ -29736,7 +30160,7 @@ return {
 			x=13948.620873367,
 			y=8497.0126635581
 		},
-		[2019]={
+		[2021]={
 			nodes={
 				[1]=35033
 			},
@@ -29746,7 +30170,7 @@ return {
 			x=13974.890873367,
 			y=8296.6726635581
 		},
-		[2020]={
+		[2022]={
 			nodes={
 				[1]=60662
 			},
@@ -29756,7 +30180,7 @@ return {
 			x=14052.320873367,
 			y=8110.0126635581
 		},
-		[2021]={
+		[2023]={
 			nodes={
 				[1]=41736
 			},
@@ -29766,7 +30190,7 @@ return {
 			x=14129.360873367,
 			y=7903.7526635581
 		},
-		[2022]={
+		[2024]={
 			nodes={
 				[1]=2702
 			},
@@ -29776,7 +30200,7 @@ return {
 			x=14451.020873367,
 			y=7990.3026635581
 		},
-		[2023]={
+		[2025]={
 			nodes={
 				[1]=7068
 			},
@@ -29786,7 +30210,7 @@ return {
 			x=7964.0694167033,
 			y=12932.333285038
 		},
-		[2024]={
+		[2026]={
 			nodes={
 				[1]=3065
 			},
@@ -29796,7 +30220,7 @@ return {
 			x=14628.700873367,
 			y=7639.8326635581
 		},
-		[2025]={
+		[2027]={
 			nodes={
 				[1]=63254
 			},
@@ -29806,7 +30230,7 @@ return {
 			x=14722.620873367,
 			y=7990.3026635581
 		},
-		[2026]={
+		[2028]={
 			nodes={
 				[1]=6109
 			},
@@ -29816,7 +30240,7 @@ return {
 			x=14722.620873367,
 			y=8220.5326635581
 		},
-		[2027]={
+		[2029]={
 			nodes={
 				[1]=47312
 			},
@@ -29826,7 +30250,7 @@ return {
 			x=14816.500873367,
 			y=7639.9426635581
 		},
-		[2028]={
+		[2030]={
 			nodes={
 				[1]=3223
 			},
@@ -29836,7 +30260,7 @@ return {
 			x=8346.6494167033,
 			y=13267.363285038
 		},
-		[2029]={
+		[2031]={
 			nodes={
 				[1]=5563
 			},
@@ -29846,7 +30270,7 @@ return {
 			x=14984.300873367,
 			y=7990.3026635581
 		},
-		[2030]={
+		[2032]={
 			nodes={
 				[1]=34785
 			},
@@ -29856,7 +30280,7 @@ return {
 			x=8898.9494167033,
 			y=13340.593285038
 		},
-		[2031]={
+		[2033]={
 			nodes={
 				[1]=18280
 			},
@@ -29866,7 +30290,7 @@ return {
 			x=9394.8594167033,
 			y=12443.873285038
 		},
-		[2032]={
+		[2034]={
 			nodes={
 				[1]=62804
 			},
@@ -29876,7 +30300,7 @@ return {
 			x=9614.5094167033,
 			y=12861.723285038
 		},
-		[2033]={
+		[2035]={
 			nodes={
 				[1]=17058
 			},
@@ -29886,7 +30310,7 @@ return {
 			x=9629.9494167033,
 			y=13083.593285038
 		},
-		[2034]={
+		[2036]={
 			nodes={
 				[1]=42017
 			},
@@ -29896,7 +30320,7 @@ return {
 			x=9629.9494167033,
 			y=13340.593285038
 		},
-		[2035]={
+		[2037]={
 			nodes={
 				[1]=58574
 			},
@@ -29906,7 +30330,7 @@ return {
 			x=9629.9494167033,
 			y=13597.593285038
 		},
-		[2036]={
+		[2038]={
 			nodes={
 				[1]=37972
 			},
@@ -29916,7 +30340,7 @@ return {
 			x=9696.6594167033,
 			y=12486.203285038
 		},
-		[2037]={
+		[2039]={
 			nodes={
 				[1]=38813
 			},
@@ -29926,7 +30350,7 @@ return {
 			x=9705.3594167033,
 			y=12147.153285038
 		},
-		[2038]={
+		[2040]={
 			nodes={
 				[1]=36365
 			},
@@ -29936,7 +30360,7 @@ return {
 			x=9768.6294167033,
 			y=12747.333285038
 		},
-		[2039]={
+		[2041]={
 			nodes={
 				[1]=4891
 			},
@@ -29946,7 +30370,7 @@ return {
 			x=9930.7494167033,
 			y=12632.433285038
 		},
-		[2040]={
+		[2042]={
 			nodes={
 				[1]=30100
 			},
@@ -29956,7 +30380,7 @@ return {
 			x=9966.9994167033,
 			y=12272.763285038
 		},
-		[2041]={
+		[2043]={
 			nodes={
 				[1]=58149
 			},
@@ -29966,7 +30390,7 @@ return {
 			x=9974.0494167033,
 			y=12996.353285038
 		},
-		[2042]={
+		[2044]={
 			nodes={
 				[1]=37046
 			},
@@ -29976,7 +30400,7 @@ return {
 			x=10023.009416703,
 			y=11883.353285038
 		},
-		[2043]={
+		[2045]={
 			nodes={
 				[1]=60859
 			},
@@ -29986,7 +30410,7 @@ return {
 			x=10154.699416703,
 			y=12872.303285038
 		},
-		[2044]={
+		[2046]={
 			nodes={
 				[1]=30233
 			},
@@ -29996,7 +30420,7 @@ return {
 			x=10196.169416703,
 			y=12468.283285038
 		},
-		[2045]={
+		[2047]={
 			nodes={
 				[1]=22661
 			},
@@ -30006,7 +30430,7 @@ return {
 			x=10331.529416703,
 			y=12812.263285038
 		},
-		[2046]={
+		[2048]={
 			nodes={
 				[1]=11776
 			},
@@ -30209,7 +30633,7 @@ return {
 			ascendancyName="Pathfinder",
 			connections={
 			},
-			group=2005,
+			group=2007,
 			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderEvasionDmgReducVsElementalDmg.dds",
 			isNotable=true,
 			name="Sustainable Practices",
@@ -30384,7 +30808,7 @@ return {
 					orbit=5
 				}
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/damage.dds",
 			isAscendancyStart=true,
 			name="Acolyte of Chayula",
@@ -31289,7 +31713,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2012,
+			group=2014,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonNode.dds",
 			name="Accuracy",
 			nodeOverlay={
@@ -31446,12 +31870,39 @@ return {
 			flavourText="The warbands of Wraeclast wage war eternal.\nTo join them in arms, you must choose a side.",
 			group=1087,
 			icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoice.dds",
+			isMultipleChoiceVariant=true,
 			isNotable=true,
 			name="Lessons in War",
 			nodeOverlay={
 				alloc="Master at ArmsFrameLargeAllocated",
 				path="Master at ArmsFrameLargeCanAllocate",
 				unalloc="Master at ArmsFrameLargeNormal"
+			},
+			options={
+				[1]={
+					effectId=19007,
+					icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoiceRedblade.dds",
+					name="Redblade",
+					stats={
+						[1]="Grants Skill: Forge of the Molten One"
+					}
+				},
+				[2]={
+					effectId=19993,
+					icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoiceMutewind.dds",
+					name="Mutewind",
+					stats={
+						[1]="Grants Skill: Tempest of the Snowy Peaks"
+					}
+				},
+				[3]={
+					effectId=20051,
+					icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoiceBrinerot.dds",
+					name="Brinerot",
+					stats={
+						[1]="Grants Skill: Conduit of the Stormy Seas"
+					}
+				}
 			},
 			orbit=3,
 			orbitIndex=12,
@@ -31774,7 +32225,7 @@ return {
 			ascendancyName="Spirit Walker",
 			connections={
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerCompanionDmgWeapon.dds",
 			isNotable=true,
 			name="The Mórrigan's Balance",
@@ -32831,7 +33282,7 @@ return {
 					orbit=7
 				}
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaNode.dds",
 			name="Skill Speed",
 			nodeOverlay={
@@ -34706,10 +35157,9 @@ return {
 				[2]="Conduit of the Stormy Seas creates two Conduits"
 			},
 			stringId="AscendancyDuelist1Style2Choice3Notable1_",
-			unlockConstraint={
-				nodes={
-					[1]=20051
-				}
+			variantRequirement={
+				effectId=20051,
+				nodeId=635
 			}
 		},
 		[2350]={
@@ -35354,7 +35804,7 @@ return {
 					orbit=7
 				}
 			},
-			group=2022,
+			group=2024,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonNode.dds",
 			name="Life Leech",
 			nodeOverlay={
@@ -35389,7 +35839,10 @@ return {
 			stats={
 				[1]="Select a Warband to reveal new Passive Skills"
 			},
-			stringId="AscendancyDuelist1BlankNotable2_"
+			stringId="AscendancyDuelist1BlankNotable2_",
+			variantRequirement={
+				nodeId=635
+			}
 		},
 		[2732]={
 			connections={
@@ -36249,7 +36702,7 @@ return {
 			ascendancyName="Amazon",
 			connections={
 			},
-			group=2024,
+			group=2026,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonIncreasedLifeRecoveryRatePerMissingLife.dds",
 			isNotable=true,
 			name="Mystic Harvest",
@@ -36551,7 +37004,7 @@ return {
 					orbit=9
 				}
 			},
-			group=2028,
+			group=2030,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistNode.dds",
 			name="Attributes",
 			nodeOverlay={
@@ -37927,7 +38380,7 @@ return {
 			ascendancyName="Acolyte of Chayula",
 			connections={
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaUnravellingUnallocated.dds",
 			isMultipleChoiceVariant=true,
 			isNotable=true,
@@ -37939,32 +38392,32 @@ return {
 			},
 			options={
 				[1]={
+					effectId=63530,
 					icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaUnravellingFire.dds",
-					id=63530,
 					name="Weaving Fire",
 					stats={
 						[1]="Chaos Damage from Hits also Contributes to Flammability and Ignite Magnitudes"
 					}
 				},
 				[2]={
+					effectId=48096,
 					icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaUnravellingCold.dds",
-					id=48096,
 					name="Weaving Cold",
 					stats={
 						[1]="Chaos Damage from Hits also Contributes to Freeze Buildup"
 					}
 				},
 				[3]={
+					effectId=53592,
 					icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaUnravellingLightning.dds",
-					id=53592,
 					name="Weaving Lightning",
 					stats={
 						[1]="Chaos Damage from Hits also Contributes to Shock Chance"
 					}
 				},
 				[4]={
+					effectId=42427,
 					icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaUnravelling.dds",
-					id=42427,
 					name="Unravelling",
 					stats={
 						[1]="Grants Unravelling"
@@ -39245,7 +39698,7 @@ return {
 			ascendancyName="Spirit Walker",
 			connections={
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerOwlFeatherHigherCritDmg.dds",
 			isNotable=true,
 			name="The Mhacha's Gift",
@@ -40456,7 +40909,7 @@ return {
 			ascendancyName="Ritualist",
 			connections={
 			},
-			group=2039,
+			group=2041,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistPlusOneMaxCharm.dds",
 			isNotable=true,
 			name="Intricate Sigils",
@@ -41062,10 +41515,9 @@ return {
 				[1]="Conduit of the Stormy Seas also Triggers Brinerot Arc when you use a Strike within its radius"
 			},
 			stringId="AscendancyDuelist1Style2Choice3Notable2",
-			unlockConstraint={
-				nodes={
-					[1]=20051
-				}
+			variantRequirement={
+				effectId=20051,
+				nodeId=635
 			}
 		},
 		[5257]={
@@ -41515,7 +41967,7 @@ return {
 					orbit=-7
 				}
 			},
-			group=2029,
+			group=2031,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonNode.dds",
 			name="Flask Recovery",
 			nodeOverlay={
@@ -42030,7 +42482,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerNode.dds",
 			name="Spirit",
 			nodeOverlay={
@@ -42658,7 +43110,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2026,
+			group=2028,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonNode.dds",
 			name="Evasion",
 			nodeOverlay={
@@ -44324,7 +44776,7 @@ return {
 			ascendancyName="Ritualist",
 			connections={
 			},
-			group=2023,
+			group=2025,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistIncreasedEffectOfJewellery.dds",
 			isNotable=true,
 			name="Mystic Attunement",
@@ -45677,9 +46129,15 @@ return {
 			connections={
 			},
 			group=956,
-			icon="",
+			icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/unknown.dds",
 			isFreeAllocate=true,
+			isQuestReward=true,
 			name="Uhtred's Boon",
+			nodeOverlay={
+				alloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonhover.dds",
+				path="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonnormal.dds",
+				unalloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbg.dds"
+			},
 			orbit=0,
 			orbitIndex=0,
 			skill=7753,
@@ -45811,22 +46269,28 @@ return {
 			connections={
 			},
 			group=930,
-			icon="",
+			icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a4tattoostr.dds",
 			isFreeAllocate=true,
 			isMultipleChoiceVariant=true,
+			isQuestReward=true,
 			name="Tattoo of Ngamahu",
+			nodeOverlay={
+				alloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonhover.dds",
+				path="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonnormal.dds",
+				unalloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonnormal.dds"
+			},
 			options={
 				[1]={
-					icon="",
-					id=28411,
+					effectId=28411,
+					icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a4tattoostr.dds",
 					name="Strength Tattoo of Ngamahu",
 					stats={
 						[1]="+5 to Strength"
 					}
 				},
 				[2]={
-					icon="",
-					id=47471,
+					effectId=47471,
+					icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a4tattoostr.dds",
 					name="Fire Tattoo of Ngamahu",
 					stats={
 						[1]="+5% to Fire Resistance"
@@ -46013,7 +46477,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2017,
+			group=2019,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonConsumeFrenzyChargeGainElementalInstillation.dds",
 			isNotable=true,
 			name="Elemental Surge",
@@ -46741,7 +47205,9 @@ return {
 			group=1266,
 			icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsDagger.dds",
 			isFreeAllocate=true,
+			isHideConnection=true,
 			isNotable=true,
+			isOnlyWeaponSet=true,
 			name="Weapon Mastery: Malice",
 			nodeOverlay={
 				alloc="Master at ArmsFrameLargeAllocated",
@@ -48416,10 +48882,9 @@ return {
 				[3]="Targets you Electrocute are Shocked"
 			},
 			stringId="AscendancyDuelist1Style2Choice3Notable3",
-			unlockConstraint={
-				nodes={
-					[1]=20051
-				}
+			variantRequirement={
+				effectId=20051,
+				nodeId=635
 			}
 		},
 		[9037]={
@@ -48945,7 +49410,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2016,
+			group=2018,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonExcessChancetoHitConvertedtoCritHitChance.dds",
 			isNotable=true,
 			name="Critical Strike",
@@ -49646,9 +50111,15 @@ return {
 			connections={
 			},
 			group=962,
-			icon="",
+			icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a4hinekora.dds",
 			isFreeAllocate=true,
+			isQuestReward=true,
 			name="Eye of Hinekora",
+			nodeOverlay={
+				alloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonhover.dds",
+				path="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonnormal.dds",
+				unalloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbg.dds"
+			},
 			orbit=0,
 			orbitIndex=0,
 			skill=9654,
@@ -53192,8 +53663,8 @@ return {
 			},
 			options={
 				[1]={
+					effectId=176,
 					icon="Art/2DArt/SkillIcons/passives/Assassin/AssassinIntoTheShadowsSubNode2.dds",
-					id=176,
 					name="Veil of Night",
 					stats={
 						[1]="Deflected Hits do not break Stealth",
@@ -53201,8 +53672,8 @@ return {
 					}
 				},
 				[2]={
+					effectId=7897,
 					icon="Art/2DArt/SkillIcons/passives/Assassin/AssassinIntoTheShadowsSubNode1.dds",
-					id=7897,
 					name="Elusive Shade",
 					stats={
 						[1]="Deflect all Hits while in Stealth",
@@ -54383,7 +54854,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaNode.dds",
 			name="Skill Speed",
 			nodeOverlay={
@@ -54428,7 +54899,7 @@ return {
 					orbit=6
 				}
 			},
-			group=2046,
+			group=2048,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistNode.dds",
 			name="Physical Damage",
 			nodeOverlay={
@@ -55234,7 +55705,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2002,
+			group=2003,
 			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderNode.dds",
 			name="Passive Points",
 			nodeOverlay={
@@ -56237,6 +56708,36 @@ return {
 			stats={
 			},
 			stringId="mastery_aura_6312"
+		},
+		[12795]={
+			ascendancyName="Pathfinder",
+			connections={
+				[1]={
+					id=4739,
+					orbit=0
+				},
+				[2]={
+					id=44871,
+					orbit=0
+				}
+			},
+			group=2006,
+			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheSorceress.dds",
+			isMultipleChoiceOption=true,
+			name="Path of the Sorceress",
+			nodeOverlay={
+				alloc="PathfinderFrameSmallAllocated",
+				path="PathfinderFrameSmallCanAllocate",
+				unalloc="PathfinderFrameSmallNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			skill=12795,
+			stats={
+				[1]="Can Allocate Passive Skills from the Sorceress's starting point",
+				[2]="Grants 4 Passive Skill Point"
+			},
+			stringId="AscendancyRanger3Notable8_1"
 		},
 		[12799]={
 			ascendancyName="Assassin",
@@ -57603,7 +58104,9 @@ return {
 			group=1249,
 			icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsSpear.dds",
 			isFreeAllocate=true,
+			isHideConnection=true,
 			isNotable=true,
+			isOnlyWeaponSet=true,
 			name="Weapon Mastery: Conviction",
 			nodeOverlay={
 				alloc="Master at ArmsFrameLargeAllocated",
@@ -59560,9 +60063,15 @@ return {
 			connections={
 			},
 			group=1089,
-			icon="",
+			icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a3skull.dds",
 			isFreeAllocate=true,
+			isQuestReward=true,
 			name="Gemrot Skull",
+			nodeOverlay={
+				alloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonhover.dds",
+				path="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonnormal.dds",
+				unalloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbg.dds"
+			},
 			orbit=0,
 			orbitIndex=0,
 			skill=14354,
@@ -61408,10 +61917,9 @@ return {
 				[1]="Gain added Fire Attack damage equal to 30% of thrown weapon's Fire damage"
 			},
 			stringId="AscendancyDuelist1Style2Choice1Notable4_",
-			unlockConstraint={
-				nodes={
-					[1]=19007
-				}
+			variantRequirement={
+				effectId=19007,
+				nodeId=635
 			}
 		},
 		[15247]={
@@ -61795,10 +62303,9 @@ return {
 				[1]="Consuming Redblade-Forged causes a Forged Mirage to Echo the Strike"
 			},
 			stringId="AscendancyDuelist1Style2Choice1Notable2",
-			unlockConstraint={
-				nodes={
-					[1]=19007
-				}
+			variantRequirement={
+				effectId=19007,
+				nodeId=635
 			}
 		},
 		[15484]={
@@ -62075,8 +62582,8 @@ return {
 			},
 			options={
 				[1]={
+					effectId=53147,
 					icon="Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorTargetRunefatherForge.dds",
-					id=53147,
 					name="Target: Cadigan's Forge",
 					stats={
 						[1]="+1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour",
@@ -62086,8 +62593,8 @@ return {
 					}
 				},
 				[2]={
+					effectId=51605,
 					icon="Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorTargetRunefatherForge.dds",
-					id=51605,
 					name="Target: Cadigan's Forge",
 					stats={
 						[1]="+1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour",
@@ -62097,8 +62604,8 @@ return {
 					}
 				},
 				[3]={
+					effectId=9043,
 					icon="Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorTargetRunefatherForge.dds",
-					id=9043,
 					name="Target: Cadigan's Forge",
 					stats={
 						[1]="+1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour",
@@ -62108,8 +62615,8 @@ return {
 					}
 				},
 				[4]={
+					effectId=53928,
 					icon="Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorTargetRunefatherForge.dds",
-					id=53928,
 					name="Target: Cadigan's Forge",
 					stats={
 						[1]="+1 to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour",
@@ -63827,35 +64334,25 @@ return {
 				[1]={
 					id=36676,
 					orbit=0
+				},
+				[2]={
+					id=57253,
+					orbit=0
+				},
+				[3]={
+					id=12795,
+					orbit=0
 				}
 			},
-			group=2001,
+			group=2002,
 			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderMultichoicePath.dds",
-			isMultipleChoiceVariant=true,
+			isMultipleChoice=true,
 			isNotable=true,
 			name="Path Seeker",
 			nodeOverlay={
 				alloc="PathfinderFrameLargeAllocated",
 				path="PathfinderFrameLargeCanAllocate",
 				unalloc="PathfinderFrameLargeNormal"
-			},
-			options={
-				[1]={
-					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheSorceress.dds",
-					id=12795,
-					name="Path of the Sorceress",
-					stats={
-						[1]="Can Allocate Passive Skills from the Sorceress's starting point"
-					}
-				},
-				[2]={
-					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheWarrior.dds",
-					id=57253,
-					name="Path of the Warrior",
-					stats={
-						[1]="Can Allocate Passive Skills from the Warrior's starting point"
-					}
-				}
 			},
 			orbit=0,
 			orbitIndex=0,
@@ -65169,7 +65666,7 @@ return {
 			ascendancyName="Ritualist",
 			connections={
 			},
-			group=2033,
+			group=2035,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistNode.dds",
 			name="Reduced Resistances",
 			nodeOverlay={
@@ -66168,9 +66665,15 @@ return {
 			connections={
 			},
 			group=1116,
-			icon="",
+			icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a1candlemass.dds",
 			isFreeAllocate=true,
+			isQuestReward=true,
 			name="Candlemass' Essence",
+			nodeOverlay={
+				alloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonhover.dds",
+				path="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonnormal.dds",
+				unalloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbg.dds"
+			},
 			orbit=0,
 			orbitIndex=0,
 			skill=17386,
@@ -67513,7 +68016,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaNode.dds",
 			name="Skill Speed",
 			nodeOverlay={
@@ -67919,24 +68422,24 @@ return {
 			},
 			options={
 				[1]={
+					effectId=60556,
 					icon="Art/2DArt/SkillIcons/passives/Infernalist/FuryManifest.dds",
-					id=60556,
 					name="Surrender to Beidat",
 					stats={
 						[1]="Grants Skill: Covenant of Beidat"
 					}
 				},
 				[2]={
+					effectId=14424,
 					icon="Art/2DArt/SkillIcons/passives/Infernalist/FuryManifest.dds",
-					id=14424,
 					name="Surrender to Ghorr",
 					stats={
 						[1]="Grants Skill: Covenant of Ghorr"
 					}
 				},
 				[3]={
+					effectId=10155,
 					icon="Art/2DArt/SkillIcons/passives/Infernalist/FuryManifest.dds",
-					id=10155,
 					name="Surrender to K'Tash",
 					stats={
 						[1]="Grants Skill: Covenant of K'Tash"
@@ -68096,7 +68599,9 @@ return {
 			group=1266,
 			icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsQuarterstaff.dds",
 			isFreeAllocate=true,
+			isHideConnection=true,
 			isNotable=true,
+			isOnlyWeaponSet=true,
 			name="Weapon Mastery: Consideration",
 			nodeOverlay={
 				alloc="Master at ArmsFrameLargeAllocated",
@@ -68135,7 +68640,7 @@ return {
 			ascendancyName="Ritualist",
 			connections={
 			},
-			group=2031,
+			group=2033,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistDrainManaActivateCharms.dds",
 			isNotable=true,
 			name="Mind Phylacteries",
@@ -68337,7 +68842,9 @@ return {
 			group=1249,
 			icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBow.dds",
 			isFreeAllocate=true,
+			isHideConnection=true,
 			isNotable=true,
+			isOnlyWeaponSet=true,
 			name="Weapon Mastery: Bombardment",
 			nodeOverlay={
 				alloc="Master at ArmsFrameLargeAllocated",
@@ -69266,7 +69773,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaManaLeechInstant.dds",
 			isNotable=true,
 			name="Order of the Keepers",
@@ -70281,7 +70788,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2013,
+			group=2015,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonNode.dds",
 			name="Elemental Damage",
 			nodeOverlay={
@@ -74499,7 +75006,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerNode.dds",
 			name="Shared Companion Damage",
 			nodeOverlay={
@@ -76570,7 +77077,7 @@ return {
 					orbit=8
 				}
 			},
-			group=2045,
+			group=2047,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistNode.dds",
 			name="Movement Speed",
 			nodeOverlay={
@@ -76857,14 +77364,20 @@ return {
 			connections={
 			},
 			group=1180,
-			icon="",
+			icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a2altar.dds",
 			isFreeAllocate=true,
 			isMultipleChoiceVariant=true,
+			isQuestReward=true,
 			name="Clan Relics",
+			nodeOverlay={
+				alloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonhover.dds",
+				path="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonnormal.dds",
+				unalloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonnormal.dds"
+			},
 			options={
 				[1]={
-					icon="",
-					id=59392,
+					effectId=59392,
+					icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a2altarleft.dds",
 					name="Kabala Clan Relic",
 					stats={
 						[1]="+1 Charm Slot",
@@ -76872,8 +77385,8 @@ return {
 					}
 				},
 				[2]={
-					icon="",
-					id=53229,
+					effectId=53229,
+					icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a2altarright.dds",
 					name="Sun Clan Relic",
 					stats={
 						[1]="30% increased Charm Effect Duration",
@@ -80231,7 +80744,7 @@ return {
 					orbit=-9
 				}
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaNode.dds",
 			name="Chaos Resistance",
 			nodeOverlay={
@@ -82951,7 +83464,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaNode.dds",
 			name="Skill Speed",
 			nodeOverlay={
@@ -82971,7 +83484,7 @@ return {
 			ascendancyName="Acolyte of Chayula",
 			connections={
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaExtraChaosDamage.dds",
 			isNotable=true,
 			name="Sap of Nightmares",
@@ -83151,7 +83664,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaNode.dds",
 			name="Damage as Chaos",
 			nodeOverlay={
@@ -83908,7 +84421,7 @@ return {
 					orbit=5
 				}
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerNode.dds",
 			name="Movement Speed",
 			nodeOverlay={
@@ -85284,10 +85797,9 @@ return {
 				[1]="Tempests destroyed by Projectiles Trigger Icy Slam under enemies within their radius"
 			},
 			stringId="AscendancyDuelist1Style2Choice2Notable2",
-			unlockConstraint={
-				nodes={
-					[1]=19993
-				}
+			variantRequirement={
+				effectId=19993,
+				nodeId=635
 			}
 		},
 		[26969]={
@@ -86979,7 +87491,7 @@ return {
 			ascendancyName="Spirit Walker",
 			connections={
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerVividWisps.dds",
 			isNotable=true,
 			name="The Catha's Guidance",
@@ -88031,7 +88543,7 @@ return {
 			connectionArt="CharacterPlanned",
 			connections={
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerSacredWisp.dds",
 			isFreeAllocate=true,
 			isNotable=true,
@@ -89942,10 +90454,9 @@ return {
 				[2]="stay within 1.5 metres for 0.5 seconds"
 			},
 			stringId="AscendancyDuelist1Style2Choice1Notable3",
-			unlockConstraint={
-				nodes={
-					[1]=19007
-				}
+			variantRequirement={
+				effectId=19007,
+				nodeId=635
 			}
 		},
 		[29074]={
@@ -92033,7 +92544,7 @@ return {
 					orbit=6
 				}
 			},
-			group=2040,
+			group=2042,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistNode.dds",
 			name="Movement Speed",
 			nodeOverlay={
@@ -92363,7 +92874,7 @@ return {
 					orbit=6
 				}
 			},
-			group=2044,
+			group=2046,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistStabCorpse.dds",
 			isNotable=true,
 			name="As the Whispers Demand",
@@ -93415,12 +93926,39 @@ return {
 			flavourText="The choices of your past inform the strategies of your future.",
 			group=1154,
 			icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingMainChoice.dds",
+			isMultipleChoiceVariant=true,
 			isNotable=true,
 			name="Formative Years",
 			nodeOverlay={
 				alloc="Master at ArmsFrameLargeAllocated",
 				path="Master at ArmsFrameLargeCanAllocate",
 				unalloc="Master at ArmsFrameLargeNormal"
+			},
+			options={
+				[1]={
+					effectId=19496,
+					icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingBlackguard.dds",
+					name="Blackguard Training",
+					stats={
+						[1]="Grants Skill: Blades of the Blackguard"
+					}
+				},
+				[2]={
+					effectId=49529,
+					icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingChoiceArena.dds",
+					name="Pit Fighter",
+					stats={
+						[1]="Grants Skill: Blood of the Arena"
+					}
+				},
+				[3]={
+					effectId=52303,
+					icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingChoiceSlums.dds",
+					name="Slumborn Cunning",
+					stats={
+						[1]="Grants Skill: Sand of the Dunes"
+					}
+				}
 			},
 			orbit=7,
 			orbitIndex=12,
@@ -93452,22 +93990,28 @@ return {
 			connections={
 			},
 			group=955,
-			icon="",
+			icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a4tattoodex.dds",
 			isFreeAllocate=true,
 			isMultipleChoiceVariant=true,
+			isQuestReward=true,
 			name="Tattoo of Tawhoa",
+			nodeOverlay={
+				alloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonhover.dds",
+				path="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonnormal.dds",
+				unalloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonnormal.dds"
+			},
 			options={
 				[1]={
-					icon="",
-					id=27836,
+					effectId=27836,
+					icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a4tattoodex.dds",
 					name="Dexterity Tattoo of Tawhoa",
 					stats={
 						[1]="+5 to Dexterity"
 					}
 				},
 				[2]={
-					icon="",
-					id=24890,
+					effectId=24890,
+					icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a4tattoodex.dds",
 					name="Lightning Tattoo of Tawhoa",
 					stats={
 						[1]="+5% to Lightning Resistance"
@@ -94134,7 +94678,7 @@ return {
 			ascendancyName="Acolyte of Chayula",
 			connections={
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaExtraChaosDamagePerDarkness.dds",
 			isNotable=true,
 			name="Grasp of the Void",
@@ -97896,7 +98440,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaNode.dds",
 			name="Chaos Damage",
 			nodeOverlay={
@@ -97965,7 +98509,9 @@ return {
 			group=1231,
 			icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsMace.dds",
 			isFreeAllocate=true,
+			isHideConnection=true,
 			isNotable=true,
+			isOnlyWeaponSet=true,
 			name="Weapon Mastery: Ruin",
 			nodeOverlay={
 				alloc="Master at ArmsFrameLargeAllocated",
@@ -102165,7 +102711,7 @@ return {
 			ascendancyName="Acolyte of Chayula",
 			connections={
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaSpecialNode.dds",
 			isNotable=true,
 			name="Archon of Chayula",
@@ -102186,9 +102732,15 @@ return {
 			connections={
 			},
 			group=1088,
-			icon="",
+			icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a1wolfhead.dds",
 			isFreeAllocate=true,
+			isQuestReward=true,
 			name="Head of the Winter Wolf",
+			nodeOverlay={
+				alloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonhover.dds",
+				path="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonnormal.dds",
+				unalloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbg.dds"
+			},
 			orbit=0,
 			orbitIndex=0,
 			skill=34570,
@@ -102482,7 +103034,7 @@ return {
 					orbit=9
 				}
 			},
-			group=2030,
+			group=2032,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistPlusOneRingSlot.dds",
 			isNotable=true,
 			name="Unfurled Finger",
@@ -102555,7 +103107,7 @@ return {
 					orbit=8
 				}
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaDarknessProtectsLonger.dds",
 			isNotable=true,
 			name="Herald of the Dreamer",
@@ -103051,7 +103603,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2019,
+			group=2021,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonNode.dds",
 			name="Skill Speed",
 			nodeOverlay={
@@ -103263,7 +103815,7 @@ return {
 			ascendancyName="Amazon",
 			connections={
 			},
-			group=2007,
+			group=2009,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonSpeedBloodlustedEnemy.dds",
 			isNotable=true,
 			name="In for the Kill",
@@ -105383,7 +105935,10 @@ return {
 			stats={
 				[1]="Select a Warband to reveal new Passive Skills"
 			},
-			stringId="AscendancyDuelist1BlankNotable4_"
+			stringId="AscendancyDuelist1BlankNotable4_",
+			variantRequirement={
+				nodeId=635
+			}
 		},
 		[36100]={
 			connections={
@@ -105553,40 +106108,40 @@ return {
 			},
 			options={
 				[1]={
+					effectId=20710,
 					icon="Art/2DArt/SkillIcons/passives/Knight/KnightBannerMaraketh.dds",
-					id=20710,
 					name="Bannerlord of the Maraketh",
 					stats={
 						[1]="Grants Skill: Maraketh Standard"
 					}
 				},
 				[2]={
+					effectId=21650,
 					icon="Art/2DArt/SkillIcons/passives/Knight/KnightBannerKarui.dds",
-					id=21650,
 					name="Bannerlord of the Karui",
 					stats={
 						[1]="Grants Skill: Karui Standard"
 					}
 				},
 				[3]={
+					effectId=44073,
 					icon="Art/2DArt/SkillIcons/passives/Knight/KnightBannerVaal.dds",
-					id=44073,
 					name="Bannerlord of the Vaal",
 					stats={
 						[1]="Grants Skill: Vaal Standard"
 					}
 				},
 				[4]={
+					effectId=55212,
 					icon="Art/2DArt/SkillIcons/passives/Knight/KnightBannerEzomyte.dds",
-					id=55212,
 					name="Bannerlord of the Ezomyte",
 					stats={
 						[1]="Grants Skill: Ezomyte Standard"
 					}
 				},
 				[5]={
+					effectId=4106,
 					icon="Art/2DArt/SkillIcons/passives/Knight/KnightBannerKalguur.dds",
-					id=4106,
 					name="Bannerlord of the Kalguur",
 					stats={
 						[1]="Grants Skill: Kalguuran Standard"
@@ -106019,7 +106574,7 @@ return {
 					orbit=8
 				}
 			},
-			group=2038,
+			group=2040,
 			icon="Art/2DArt/SkillIcons/passives/damage.dds",
 			isAscendancyStart=true,
 			name="Ritualist",
@@ -106739,7 +107294,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2004,
+			group=2005,
 			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderNode.dds",
 			name="Passive Points",
 			nodeOverlay={
@@ -107028,7 +107583,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaNode.dds",
 			name="Leech",
 			nodeOverlay={
@@ -107295,7 +107850,7 @@ return {
 			ascendancyName="Ritualist",
 			connections={
 			},
-			group=2042,
+			group=2044,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistBloodBoils.dds",
 			isNotable=true,
 			name="Corrupted Lifeforce",
@@ -107339,10 +107894,6 @@ return {
 		[37084]={
 			connections={
 				[1]={
-					id=58815,
-					orbit=0
-				},
-				[2]={
 					id=10048,
 					orbit=0
 				}
@@ -108793,7 +109344,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerNode.dds",
 			name="Shared Companion Damage",
 			nodeOverlay={
@@ -109243,7 +109794,7 @@ return {
 					orbit=5
 				}
 			},
-			group=2036,
+			group=2038,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistNode.dds",
 			name="Charm Charges",
 			nodeOverlay={
@@ -109734,10 +110285,9 @@ return {
 				[1]="Gain added Cold Attack damage equal to 30% of thrown weapon's Cold damage"
 			},
 			stringId="AscendancyDuelist1Style2Choice2Notable4",
-			unlockConstraint={
-				nodes={
-					[1]=19993
-				}
+			variantRequirement={
+				effectId=19993,
+				nodeId=635
 			}
 		},
 		[38215]={
@@ -111328,7 +111878,7 @@ return {
 			ascendancyName="Ritualist",
 			connections={
 			},
-			group=2037,
+			group=2039,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistStabCorpseHand.dds",
 			isNotable=true,
 			name="Devotion to the King",
@@ -112485,7 +113035,7 @@ return {
 					orbit=-7
 				}
 			},
-			group=2006,
+			group=2008,
 			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderNode.dds",
 			name="Evasion",
 			nodeOverlay={
@@ -113644,7 +114194,7 @@ return {
 			ascendancyName="Spirit Walker",
 			connections={
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerTameBeastTargetUnique.dds",
 			isNotable=true,
 			name="The Natural Order",
@@ -114759,10 +115309,9 @@ return {
 				[2]="Tempests no longer copy Projectiles"
 			},
 			stringId="AscendancyDuelist1Style2Choice2Notable1_",
-			unlockConstraint={
-				nodes={
-					[1]=19993
-				}
+			variantRequirement={
+				effectId=19993,
+				nodeId=635
 			}
 		},
 		[40597]={
@@ -115342,7 +115891,7 @@ return {
 			ascendancyName="Amazon",
 			connections={
 			},
-			group=2009,
+			group=2011,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonGainPhysicalDamageWeaponsAccuracy.dds",
 			isNotable=true,
 			name="Penetrate",
@@ -115750,7 +116299,7 @@ return {
 			ascendancyName="Acolyte of Chayula",
 			connections={
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaManaLeechEnergyShield.dds",
 			isNotable=true,
 			name="Shared Teachings",
@@ -115780,7 +116329,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerNode.dds",
 			name="Projectile Damage",
 			nodeOverlay={
@@ -116215,7 +116764,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerVividStags.dds",
 			isNotable=true,
 			name="Vivid Stampede",
@@ -116851,7 +117400,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2021,
+			group=2023,
 			icon="Art/2DArt/SkillIcons/passives/damage.dds",
 			isAscendancyStart=true,
 			name="Amazon",
@@ -117418,7 +117967,7 @@ return {
 			ascendancyName="Ritualist",
 			connections={
 			},
-			group=2034,
+			group=2036,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistNode.dds",
 			name="Reduced Spirit",
 			nodeOverlay={
@@ -117887,23 +118436,23 @@ return {
 			},
 			options={
 				[1]={
+					effectId=15108,
 					icon="Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorMaligarosPerfection.dds",
-					id=15108,
 					name="Maligaro's Perfection",
 					stats={
 					}
 				},
 				[2]={
+					effectId=42117,
 					icon="Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorIzarosPrototype.dds",
-					id=42117,
 					name="Izaro's Prototype",
 					stats={
 						[1]="Grants Skill: Izaro's Prototype"
 					}
 				},
 				[3]={
+					effectId=54955,
 					icon="Art/2DArt/SkillIcons/passives/Infiltrator/InflitratorAldursMasterwork.dds",
-					id=54955,
 					name="Cadigan's Masterwork",
 					stats={
 						[1]="Grants Skill: Cadigan's Masterwork"
@@ -118538,16 +119087,16 @@ return {
 			},
 			options={
 				[1]={
+					effectId=59542,
 					icon="Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeDealMoreProjectileDamageFarAway.dds",
-					id=59542,
 					name="Far Shot",
 					stats={
 						[1]="Projectiles deal 0% more Hit damage to targets in the first 3.5 metres of their movement, scaling up with distance travelled to reach 20% after 7 metres"
 					}
 				},
 				[2]={
+					effectId=41875,
 					icon="Art/2DArt/SkillIcons/passives/DeadEye/DeadeyeDealMoreProjectileDamageClose.dds",
-					id=41875,
 					name="Point Blank",
 					stats={
 						[1]="Projectiles deal 20% more Hit damage to targets in the first 3.5 metres of their movement, scaling down with distance travelled to reach 0% after 7 metres"
@@ -118565,7 +119114,7 @@ return {
 			ascendancyName="Amazon",
 			connections={
 			},
-			group=2010,
+			group=2012,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonElementalDamageReductionperElementalInstillation.dds",
 			isNotable=true,
 			name="Surging Avatar",
@@ -119901,7 +120450,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2011,
+			group=2013,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonNode.dds",
 			name="Skill Speed",
 			nodeOverlay={
@@ -123672,9 +124221,15 @@ return {
 			connections={
 			},
 			group=945,
-			icon="",
+			icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/unknown.dds",
 			isFreeAllocate=true,
+			isQuestReward=true,
 			name="Vorana's Boon",
+			nodeOverlay={
+				alloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonhover.dds",
+				path="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonnormal.dds",
+				unalloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbg.dds"
+			},
 			orbit=0,
 			orbitIndex=0,
 			skill=44745,
@@ -124681,7 +125236,7 @@ return {
 					orbit=4
 				}
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerNode.dds",
 			name="Companion Life and Area",
 			nodeOverlay={
@@ -126568,7 +127123,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerOwlFeathers.dds",
 			isNotable=true,
 			name="Primal Bounty",
@@ -126595,7 +127150,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2018,
+			group=2020,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonNode.dds",
 			name="Accuracy",
 			nodeOverlay={
@@ -126815,9 +127370,15 @@ return {
 			connections={
 			},
 			group=1106,
-			icon="",
+			icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a1skull.dds",
 			isFreeAllocate=true,
+			isQuestReward=true,
 			name="Gembloom Skull",
+			nodeOverlay={
+				alloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonhover.dds",
+				path="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonnormal.dds",
+				unalloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbg.dds"
+			},
 			orbit=0,
 			orbitIndex=0,
 			skill=46213,
@@ -127330,7 +127891,9 @@ return {
 			group=1231,
 			icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsSword.dds",
 			isFreeAllocate=true,
+			isHideConnection=true,
 			isNotable=true,
+			isOnlyWeaponSet=true,
 			name="Weapon Mastery: Determination",
 			nodeOverlay={
 				alloc="Master at ArmsFrameLargeAllocated",
@@ -127351,7 +127914,7 @@ return {
 			ascendancyName="Pathfinder",
 			connections={
 			},
-			group=2003,
+			group=2004,
 			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderAdditionalPoints.dds",
 			isNotable=true,
 			name="Traveller's Wisdom",
@@ -129086,7 +129649,7 @@ return {
 			ascendancyName="Amazon",
 			connections={
 			},
-			group=2027,
+			group=2029,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonLifeFlasksRecoverManaViceVersa.dds",
 			isNotable=true,
 			name="Azmeri Brew",
@@ -129141,7 +129704,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaNode.dds",
 			name="Chaos Damage",
 			nodeOverlay={
@@ -130941,9 +131504,15 @@ return {
 			connections={
 			},
 			group=896,
-			icon="",
+			icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a5vial.dds",
 			isFreeAllocate=true,
+			isQuestReward=true,
 			name="Mysterious Vial",
+			nodeOverlay={
+				alloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonhover.dds",
+				path="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonnormal.dds",
+				unalloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbg.dds"
+			},
 			orbit=0,
 			orbitIndex=0,
 			skill=48343,
@@ -132906,7 +133475,9 @@ return {
 			group=1249,
 			icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsCrossbow.dds",
 			isFreeAllocate=true,
+			isHideConnection=true,
 			isNotable=true,
+			isOnlyWeaponSet=true,
 			name="Weapon Mastery: Pinpoint",
 			nodeOverlay={
 				alloc="Master at ArmsFrameLargeAllocated",
@@ -132927,9 +133498,15 @@ return {
 			connections={
 			},
 			group=1105,
-			icon="",
+			icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a3flamecore.dds",
 			isFreeAllocate=true,
+			isQuestReward=true,
 			name="The Flame Core",
+			nodeOverlay={
+				alloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonhover.dds",
+				path="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonnormal.dds",
+				unalloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbg.dds"
+			},
 			orbit=0,
 			orbitIndex=0,
 			skill=49123,
@@ -133343,9 +133920,15 @@ return {
 			connections={
 			},
 			group=1182,
-			icon="",
+			icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a2shrine.dds",
 			isFreeAllocate=true,
+			isQuestReward=true,
 			name="Sisters of Garukhan",
+			nodeOverlay={
+				alloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonhover.dds",
+				path="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonnormal.dds",
+				unalloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbg.dds"
+			},
 			orbit=0,
 			orbitIndex=0,
 			skill=49308,
@@ -135147,7 +135730,7 @@ return {
 					orbit=-7
 				}
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaBreachWalk.dds",
 			isNotable=true,
 			name="Waking Dream",
@@ -139474,8 +140057,8 @@ return {
 			},
 			options={
 				[1]={
+					effectId=48839,
 					icon="Art/2DArt/SkillIcons/passives/Knight/KnightChariotChargeMoreDamageSingleEnemy.dds",
-					id=48839,
 					name="Crusade of Justice",
 					stats={
 						[1]="Skills which require Glory generate 3 Glory every 2 seconds",
@@ -139484,8 +140067,8 @@ return {
 					}
 				},
 				[2]={
+					effectId=996,
 					icon="Art/2DArt/SkillIcons/passives/Knight/KnightChariotChargeLessDamageSingleEnemy.dds",
-					id=996,
 					name="Crusade of Faith",
 					stats={
 						[1]="Skills which require Glory generate 3 Glory every 2 seconds",
@@ -140256,7 +140839,7 @@ return {
 			ascendancyName="Acolyte of Chayula",
 			connections={
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaFlameSelector.dds",
 			isMultipleChoiceVariant=true,
 			isNotable=true,
@@ -140268,8 +140851,8 @@ return {
 			},
 			options={
 				[1]={
+					effectId=664,
 					icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaBreachFlameDoubles.dds",
-					id=664,
 					name="Choice of Power",
 					stats={
 						[1]="Remnants you create have 50% increased effect",
@@ -140278,8 +140861,8 @@ return {
 					}
 				},
 				[2]={
+					effectId=26283,
 					icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaExtraChaosDamageBlue.dds",
-					id=26283,
 					name="Choice of Mana",
 					stats={
 						[1]="Remnants you create have 50% increased effect",
@@ -140288,8 +140871,8 @@ return {
 					}
 				},
 				[3]={
+					effectId=56331,
 					icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaExtraChaosDamageRed.dds",
-					id=56331,
 					name="Choice of Life",
 					stats={
 						[1]="Remnants you create have 50% increased effect",
@@ -140482,10 +141065,9 @@ return {
 				[1]="Molten Eruptions grant Redblade-Forged on Hit"
 			},
 			stringId="AscendancyDuelist1Style2Choice1Notable1",
-			unlockConstraint={
-				nodes={
-					[1]=19007
-				}
+			variantRequirement={
+				effectId=19007,
+				nodeId=635
 			}
 		},
 		[52454]={
@@ -140771,30 +141353,36 @@ return {
 			connections={
 			},
 			group=1117,
-			icon="",
+			icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a3potion.dds",
 			isFreeAllocate=true,
 			isMultipleChoiceVariant=true,
+			isQuestReward=true,
 			name="Venom Draught",
+			nodeOverlay={
+				alloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonhover.dds",
+				path="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonnormal.dds",
+				unalloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonnormal.dds"
+			},
 			options={
 				[1]={
-					icon="",
-					id=51539,
+					effectId=51539,
+					icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a3potionred.dds",
 					name="Venom Draught of Stone",
 					stats={
 						[1]="25% increased Stun Threshold"
 					}
 				},
 				[2]={
-					icon="",
-					id=1322,
+					effectId=1322,
+					icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a3potiongreen.dds",
 					name="Venom Draught of the Veil",
 					stats={
 						[1]="30% increased Elemental Ailment Threshold"
 					}
 				},
 				[3]={
-					icon="",
-					id=23584,
+					effectId=23584,
+					icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a3potionblue.dds",
 					name="Venom Draught of Clarity",
 					stats={
 						[1]="25% increased Mana Regeneration Rate"
@@ -145688,10 +146276,9 @@ return {
 				[1]="Freeze you inflict can be Consumed +1 times before being removed"
 			},
 			stringId="AscendancyDuelist1Style2Choice2Notable3",
-			unlockConstraint={
-				nodes={
-					[1]=19993
-				}
+			variantRequirement={
+				effectId=19993,
+				nodeId=635
 			}
 		},
 		[54990]={
@@ -147313,9 +147900,15 @@ return {
 			connections={
 			},
 			group=895,
-			icon="",
+			icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a5skull.dds",
 			isFreeAllocate=true,
+			isQuestReward=true,
 			name="Gemcrust Skull",
+			nodeOverlay={
+				alloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonhover.dds",
+				path="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonnormal.dds",
+				unalloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbg.dds"
+			},
 			orbit=0,
 			orbitIndex=0,
 			skill=55625,
@@ -147590,7 +148183,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2015,
+			group=2017,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonRareUniqueBloodlusted.dds",
 			isNotable=true,
 			name="Predatory Instinct",
@@ -148480,7 +149073,10 @@ return {
 			stats={
 				[1]="Select a Warband to reveal new Passive Skills"
 			},
-			stringId="AscendancyDuelist1BlankNotable3"
+			stringId="AscendancyDuelist1BlankNotable3",
+			variantRequirement={
+				nodeId=635
+			}
 		},
 		[56156]={
 			connections={
@@ -149151,7 +149747,7 @@ return {
 			ascendancyName="Spirit Walker",
 			connections={
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerBonusPerSocketedTalisman.dds",
 			isNotable=true,
 			name="Idolatry",
@@ -150522,12 +151118,43 @@ return {
 			flavourText="The first lesson of the arena? Stay alive.\nNone can slay you if they cannot hit you.",
 			group=1154,
 			icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsDefence.dds",
+			isMultipleChoiceVariant=true,
 			isNotable=true,
 			name="Defensive Styles",
 			nodeOverlay={
 				alloc="Master at ArmsFrameLargeAllocated",
 				path="Master at ArmsFrameLargeCanAllocate",
 				unalloc="Master at ArmsFrameLargeNormal"
+			},
+			options={
+				[1]={
+					effectId=60964,
+					icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBlackguard2.dds",
+					name="Restraint",
+					stats={
+						[1]="Prevent 0.5% of Life Loss from Hits per Rage, up to a maximum of 50%, then lose",
+						[2]="that much Life over 4 seconds",
+						[3]="30% less effects of Rage"
+					}
+				},
+				[2]={
+					effectId=14514,
+					icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsArena1.dds",
+					name="Abundance",
+					stats={
+						[1]="Life Leech can Overflow maximum Life",
+						[2]="80% less amount of Life Leeched while on Full Life"
+					}
+				},
+				[3]={
+					effectId=25284,
+					icon="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsSlums1.dds",
+					name="Bait and Switch",
+					stats={
+						[1]="Deflect Hits you take if you haven't Deflected Recently",
+						[2]="Deflecting grants a Frenzy Charge if you haven't Deflected Recently"
+					}
+				}
 			},
 			orbit=7,
 			orbitIndex=3,
@@ -150748,40 +151375,40 @@ return {
 			},
 			options={
 				[1]={
+					effectId=38004,
 					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionFire.dds",
-					id=38004,
 					name="Explosive Concoction",
 					stats={
 						[1]="Grants Skill: Explosive Concoction"
 					}
 				},
 				[2]={
+					effectId=18940,
 					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionCold.dds",
-					id=18940,
 					name="Shattering Concoction",
 					stats={
 						[1]="Grants Skill: Shattering Concoction"
 					}
 				},
 				[3]={
+					effectId=56618,
 					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionLightning.dds",
-					id=56618,
 					name="Fulminating Concoction",
 					stats={
 						[1]="Grants Skill: Fulminating Concoction"
 					}
 				},
 				[4]={
+					effectId=58379,
 					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionPoison.dds",
-					id=58379,
 					name="Acidic Concoction",
 					stats={
 						[1]="Grants Skill: Acidic Concoction"
 					}
 				},
 				[5]={
+					effectId=9710,
 					icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderBrewConcoctionBleed.dds",
-					id=9710,
 					name="Bleeding Concoction",
 					stats={
 						[1]="Grants Skill: Bleeding Concoction"
@@ -150968,6 +151595,36 @@ return {
 			stats={
 			},
 			stringId="jewel_slot2016"
+		},
+		[57253]={
+			ascendancyName="Pathfinder",
+			connections={
+				[1]={
+					id=38646,
+					orbit=0
+				},
+				[2]={
+					id=3936,
+					orbit=0
+				}
+			},
+			group=2001,
+			icon="Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheWarrior.dds",
+			isMultipleChoiceOption=true,
+			name="Path of the Warrior",
+			nodeOverlay={
+				alloc="PathfinderFrameSmallAllocated",
+				path="PathfinderFrameSmallCanAllocate",
+				unalloc="PathfinderFrameSmallNormal"
+			},
+			orbit=0,
+			orbitIndex=0,
+			skill=57253,
+			stats={
+				[1]="Can Allocate Passive Skills from the Warrior's starting point",
+				[2]="Grants 4 Passive Skill Point"
+			},
+			stringId="AscendancyRanger3Notable8_3"
 		},
 		[57273]={
 			connections={
@@ -152111,9 +152768,15 @@ return {
 			connections={
 			},
 			group=971,
-			icon="",
+			icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/unknown.dds",
 			isFreeAllocate=true,
+			isQuestReward=true,
 			name="Medved's Boon",
+			nodeOverlay={
+				alloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonhover.dds",
+				path="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonnormal.dds",
+				unalloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbg.dds"
+			},
 			orbit=0,
 			orbitIndex=0,
 			skill=57906,
@@ -152670,7 +153333,7 @@ return {
 					orbit=8
 				}
 			},
-			group=2041,
+			group=2043,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistNode.dds",
 			name="Life Recovery Rate",
 			nodeOverlay={
@@ -153434,7 +154097,7 @@ return {
 			ascendancyName="Ritualist",
 			connections={
 			},
-			group=2035,
+			group=2037,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistNode.dds",
 			name="Reduced Mana",
 			nodeOverlay={
@@ -155737,7 +156400,7 @@ return {
 					orbit=8
 				}
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaExtraChaosResistance.dds",
 			isNotable=true,
 			name="Chayula's Gift",
@@ -157001,7 +157664,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2008,
+			group=2010,
 			icon="Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaNode.dds",
 			name="Chaos Damage",
 			nodeOverlay={
@@ -157133,24 +157796,24 @@ return {
 			},
 			options={
 				[1]={
+					effectId=32952,
 					icon="Art/2DArt/SkillIcons/passives/Gemling/GemlingLevelStrSkillGems.dds",
-					id=32952,
 					name="Bolstering Implants",
 					stats={
 						[1]="+2 to Level of all Skills with a Strength requirement"
 					}
 				},
 				[2]={
+					effectId=63259,
 					icon="Art/2DArt/SkillIcons/passives/Gemling/GemlingLevelDexSkillGems.dds",
-					id=63259,
 					name="Motoric Implants",
 					stats={
 						[1]="+2 to Level of all Skills with a Dexterity requirement"
 					}
 				},
 				[3]={
+					effectId=37397,
 					icon="Art/2DArt/SkillIcons/passives/Gemling/GemlingLevelIntSkillGems.dds",
-					id=37397,
 					name="Neurological Implants",
 					stats={
 						[1]="+2 to Level of all Skills with an Intelligence requirement"
@@ -157682,7 +158345,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2020,
+			group=2022,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonNode.dds",
 			name="Elemental Damage",
 			nodeOverlay={
@@ -157991,7 +158654,7 @@ return {
 					orbit=9
 				}
 			},
-			group=2043,
+			group=2045,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistNode.dds",
 			name="Charm Charges",
 			nodeOverlay={
@@ -159768,22 +160431,28 @@ return {
 			connections={
 			},
 			group=941,
-			icon="",
+			icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a4tattooint.dds",
 			isFreeAllocate=true,
 			isMultipleChoiceVariant=true,
+			isQuestReward=true,
 			name="Tattoo of Tasalio",
+			nodeOverlay={
+				alloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonhover.dds",
+				path="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonnormal.dds",
+				unalloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonnormal.dds"
+			},
 			options={
 				[1]={
-					icon="",
-					id=29191,
+					effectId=29191,
+					icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a4tattooint.dds",
 					name="Intelligence Tattoo of Tasalio",
 					stats={
 						[1]="+5 to Intelligence"
 					}
 				},
 				[2]={
-					icon="",
-					id=37405,
+					effectId=37405,
+					icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a4tattooint.dds",
 					name="Cold Tattoo of Tasalio",
 					stats={
 						[1]="+5% to Cold Resistance"
@@ -160440,22 +161109,28 @@ return {
 			connections={
 			},
 			group=973,
-			icon="",
+			icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a4sharkfin.dds",
 			isFreeAllocate=true,
 			isMultipleChoiceVariant=true,
+			isQuestReward=true,
 			name="Karui Lesson",
+			nodeOverlay={
+				alloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonhover.dds",
+				path="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonnormal.dds",
+				unalloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonnormal.dds"
+			},
 			options={
 				[1]={
-					icon="",
-					id=53541,
+					effectId=53541,
+					icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a4sharkfin.dds",
 					name="Kaom's Lesson",
 					stats={
 						[1]="30% increased Armour, Evasion and Energy Shield"
 					}
 				},
 				[2]={
-					icon="",
-					id=28333,
+					effectId=28333,
+					icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a4sharkfin.dds",
 					name="Rakiata's Lesson",
 					stats={
 						[1]="+15% of Armour also applies to Elemental Damage",
@@ -161251,10 +161926,9 @@ return {
 				[1]="Gain added Lightning Attack damage equal to 30% of thrown weapon's Lightning damage"
 			},
 			stringId="AscendancyDuelist1Style2Choice3Notable4",
-			unlockConstraint={
-				nodes={
-					[1]=20051
-				}
+			variantRequirement={
+				effectId=20051,
+				nodeId=635
 			}
 		},
 		[62323]={
@@ -161459,7 +162133,7 @@ return {
 			ascendancyName="Spirit Walker",
 			connections={
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerNode.dds",
 			name="Projectile Damage",
 			nodeOverlay={
@@ -162090,7 +162764,7 @@ return {
 					orbit=-7
 				}
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerNode.dds",
 			name="Movement Speed",
 			nodeOverlay={
@@ -162168,7 +162842,7 @@ return {
 					orbit=0
 				}
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerWildBear.dds",
 			isNotable=true,
 			name="Wild Protector",
@@ -162320,7 +162994,7 @@ return {
 			ascendancyName="Ritualist",
 			connections={
 			},
-			group=2032,
+			group=2034,
 			icon="Art/2DArt/SkillIcons/passives/Primalist/PrimalistLifeLeechFromElementalOrChaos.dds",
 			isNotable=true,
 			name="Wildwood Persistence",
@@ -163128,7 +163802,7 @@ return {
 			ascendancyName="Amazon",
 			connections={
 			},
-			group=2025,
+			group=2027,
 			icon="Art/2DArt/SkillIcons/passives/Amazon/AmazonDoubleEvasionfromGlovesBootsHelmsHalvedBodyArmour.dds",
 			isNotable=true,
 			name="Stalking Panther",
@@ -163548,7 +164222,7 @@ return {
 					orbit=5
 				}
 			},
-			group=2014,
+			group=2016,
 			icon="Art/2DArt/SkillIcons/passives/damage.dds",
 			isAscendancyStart=true,
 			name="Spirit Walker",
@@ -165948,22 +166622,28 @@ return {
 			connections={
 			},
 			group=996,
-			icon="",
+			icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a4goddess.dds",
 			isFreeAllocate=true,
 			isMultipleChoiceVariant=true,
+			isQuestReward=true,
 			name="Goddess of Justice",
+			nodeOverlay={
+				alloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonhover.dds",
+				path="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonnormal.dds",
+				unalloc="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusbgbuttonnormal.dds"
+			},
 			options={
 				[1]={
-					icon="",
-					id=37114,
+					effectId=37114,
+					icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a4goddessright.dds",
 					name="Goddess of Justice",
 					stats={
 						[1]="30% increased Life Recovery from Flasks"
 					}
 				},
 				[2]={
-					icon="",
-					id=57480,
+					effectId=57480,
+					icon="art/textures/interface/2d/2dart/uiimages/ingame/passivetree/bonusicons/a4goddessleft.dds",
 					name="Goddess of Justice",
 					stats={
 						[1]="30% increased Mana Recovery from Flasks"
@@ -167037,7 +167717,10 @@ return {
 			stats={
 				[1]="Select a Warband to reveal new Passive Skills"
 			},
-			stringId="AscendancyDuelist1BlankNotable1"
+			stringId="AscendancyDuelist1BlankNotable1",
+			variantRequirement={
+				nodeId=635
+			}
 		},
 		[65353]={
 			activeEffectImage="Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryBannerPattern",
@@ -167349,18 +168032,5 @@ tree.spriteCoords["Recipe-PotentLiquidMelancholy.png"]={["PotentLiquidMelancholy
 local recipeKeysBeta2={["Despair"]="LiquidDespair",["Disgust"]="LiquidDisgust",["Envy"]="LiquidEnvy",["Isolation"]="ConcentratedLiquidIsolation",["Guilt"]="DilutedLiquidGuilt",["Paranoia"]="LiquidParanoia",["Greed"]="DilutedLiquidGreed",["Fear"]="ConcentratedLiquidFear",["Suffering"]="ConcentratedLiquidSuffering",["Ire"]="DilutedLiquidIre",["Contempt"]="PotentLiquidContempt",["Ferocity"]="PotentLiquidFerocity",["Melancholy"]="PotentLiquidMelancholy"}
 for _,node in pairs(tree.nodes)do
  if node.recipe then for i,key in ipairs(node.recipe)do node.recipe[i]=assert(recipeKeysBeta2[key],"Unproven recipe ingredient "..key)end end
-end
--- Retain published selection metadata omitted by the DAT exporter.
--- Exact ID/name anchors; current raw stats remain authoritative.
-local retainedVariantMetadata={["15234"]={["variantRequirement"]={["effectId"]=19007,["nodeId"]=635},["name"]="Molten Offering"},["15479"]={["variantRequirement"]={["effectId"]=19007,["nodeId"]=635},["name"]="Heat Mirage"},["2349"]={["variantRequirement"]={["effectId"]=20051,["nodeId"]=635},["name"]="Deadly Current"},["26959"]={["variantRequirement"]={["effectId"]=19993,["nodeId"]=635},["name"]="Avalanche"},["2714"]={["variantRequirement"]={["nodeId"]=635},["name"]="Warband: Training"},["29066"]={["variantRequirement"]={["effectId"]=19007,["nodeId"]=635},["name"]="From the Ashes"},["30726"]={["options"]={{["effectId"]=19496,["icon"]="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingBlackguard.png",["name"]="Blackguard Training",["stats"]={"Grants Skill: Blades of the Blackguard"}},{["effectId"]=49529,["icon"]="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingChoiceArena.png",["name"]="Pit Fighter",["stats"]={"Grants Skill: Blood of the Arena"}},{["effectId"]=52303,["icon"]="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsUpbringingChoiceSlums.png",["name"]="Slumborn Cunning",["stats"]={"Grants Skill: Sand of the Dunes"}}},["isMultipleChoiceVariant"]=true,["name"]="Formative Years"},["36093"]={["variantRequirement"]={["nodeId"]=635},["name"]="Warband: Mastery"},["38214"]={["variantRequirement"]={["effectId"]=19993,["nodeId"]=635},["name"]="Mountain's Favour"},["40578"]={["variantRequirement"]={["effectId"]=19993,["nodeId"]=635},["name"]="Myriad Flurry"},["52449"]={["variantRequirement"]={["effectId"]=19007,["nodeId"]=635},["name"]="Forged in Pain"},["5252"]={["variantRequirement"]={["effectId"]=20051,["nodeId"]=635},["name"]="Lightning Strikes"},["54987"]={["variantRequirement"]={["effectId"]=19993,["nodeId"]=635},["name"]="One with Winter"},["56149"]={["variantRequirement"]={["nodeId"]=635},["name"]="Warband: Fighting"},["62321"]={["variantRequirement"]={["effectId"]=20051,["nodeId"]=635},["name"]="Tsoatha's Blessing"},["635"]={["options"]={{["effectId"]=19007,["icon"]="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoiceRedblade.png",["name"]="Redblade",["stats"]={"Grants Skill: Forge of the Molten One"}},{["effectId"]=19993,["icon"]="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoiceMutewind.png",["name"]="Mutewind",["stats"]={"Grants Skill: Tempest of the Snowy Peaks"}},{["effectId"]=20051,["icon"]="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsWarbandChoiceBrinerot.png",["name"]="Brinerot",["stats"]={"Grants Skill: Conduit of the Stormy Seas"}}},["isMultipleChoiceVariant"]=true,["name"]="Lessons in War"},["65349"]={["variantRequirement"]={["nodeId"]=635},["name"]="Warband: Introduction"},["9029"]={["variantRequirement"]={["effectId"]=20051,["nodeId"]=635},["name"]="The Storm Lord"},["57008"]={["options"]={{["effectId"]=60964,["icon"]="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsBlackguard2.png",["name"]="Restraint",["stats"]={"Prevent 0.5% of Life Loss from Hits per Rage, up to a maximum of 50%, then lose\nthat much Life over 4 seconds","30% less effects of Rage"}},{["effectId"]=14514,["icon"]="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsArena1.png",["name"]="Abundance",["stats"]={"Life Leech can Overflow maximum Life","80% less amount of Life Leeched while on Full Life"}},{["effectId"]=25284,["icon"]="Art/2DArt/SkillIcons/passives/MasterAtArms/MasterAtArmsSlums1.png",["name"]="Bait and Switch",["stats"]={"Deflect Hits you take if you haven't Deflected Recently","Deflecting grants a Frenzy Charge if you haven't Deflected Recently"}}},["isMultipleChoiceVariant"]=true,["name"]="Defensive Styles"}}
-for id,metadata in pairs(retainedVariantMetadata)do
- local node=assert(tree.nodes[tonumber(id)])
- assert(node.name==metadata.name,"Variant identity changed: "..id)
- for key,value in pairs(metadata)do if key~="name"then node[key]=value end end
- if metadata.variantRequirement and metadata.variantRequirement.effectId then
-  local constraint=node.unlockConstraint
-  assert(constraint and #constraint.nodes==1 and constraint.nodes[1]==metadata.variantRequirement.effectId)
-  node.unlockConstraint=nil -- effect ID is handled by the parent variant, not a node allocation
- end
 end
 return tree

@@ -42966,4 +42966,67 @@ for _,id in ipairs(attributeIds)do
  entry.variants=entry.variants or {}
  entry.variants.Defences={en="Defences",name="Защита",strictTree10=true,stats={["5% increased Armour, Evasion and Energy Shield"]="5% увеличение брони, уклонения и энергетического щита"}}
 end
+current.nodes[57253]={en="Path of the Warrior",name="Путь воина",strictTree10=true,stats={["Can Allocate Passive Skills from the Warrior's starting point"]="Можно брать пассивные умения от начальной точки воина",["Grants 4 Passive Skill Point"]="Дарует 4 очка пассивных умений"}}
+current.nodes[12795]={en="Path of the Sorceress",name="Путь чародейки",strictTree10=true,stats={["Can Allocate Passive Skills from the Sorceress's starting point"]="Можно брать пассивные умения от начальной точки чародейки",["Grants 4 Passive Skill Point"]="Дарует 4 очка пассивных умений"}}
+do local e=assert(current.nodes[61559]);assert(e.en=="Tattoo of Tasalio");e.variants=e.variants or {};e.questLabels={}
+e.questLabels["+5 to Intelligence"]="Интеллект"
+e.stats["Intelligence Tattoo of Tasalio"]="Интеллект";e.variants["Intelligence Tattoo of Tasalio"]={en="Intelligence Tattoo of Tasalio",name="Интеллект",strictTree10=true,stats=e.stats}
+e.stats["+5 to Intelligence"]="+5 к интеллекту"
+e.questLabels["+5% to Cold Resistance"]="Холод"
+e.stats["Cold Tattoo of Tasalio"]="Холод";e.variants["Cold Tattoo of Tasalio"]={en="Cold Tattoo of Tasalio",name="Холод",strictTree10=true,stats=e.stats}
+e.stats["+5% to Cold Resistance"]="+5% к сопротивлению холоду"
+end
+do local e=assert(current.nodes[30762]);assert(e.en=="Tattoo of Tawhoa");e.variants=e.variants or {};e.questLabels={}
+e.questLabels["+5 to Dexterity"]="Ловкость"
+e.stats["Dexterity Tattoo of Tawhoa"]="Ловкость";e.variants["Dexterity Tattoo of Tawhoa"]={en="Dexterity Tattoo of Tawhoa",name="Ловкость",strictTree10=true,stats=e.stats}
+e.stats["+5 to Dexterity"]="+5 к ловкости"
+e.questLabels["+5% to Lightning Resistance"]="Молния"
+e.stats["Lightning Tattoo of Tawhoa"]="Молния";e.variants["Lightning Tattoo of Tawhoa"]={en="Lightning Tattoo of Tawhoa",name="Молния",strictTree10=true,stats=e.stats}
+e.stats["+5% to Lightning Resistance"]="+5% к сопротивлению молнии"
+end
+do local e=assert(current.nodes[52660]);assert(e.en=="Venom Draught");e.variants=e.variants or {};e.questLabels={}
+e.questLabels["25% increased Stun Threshold"]="Ядовитое зелье камня"
+e.stats["Venom Draught of Stone"]="Ядовитое зелье камня";e.variants["Venom Draught of Stone"]={en="Venom Draught of Stone",name="Ядовитое зелье камня",strictTree10=true,stats=e.stats}
+e.stats["25% increased Stun Threshold"]="25% повышение порога оглушения"
+e.questLabels["30% increased Elemental Ailment Threshold"]="Ядовитое зелье завесы"
+e.stats["Venom Draught of the Veil"]="Ядовитое зелье завесы";e.variants["Venom Draught of the Veil"]={en="Venom Draught of the Veil",name="Ядовитое зелье завесы",strictTree10=true,stats=e.stats}
+e.stats["30% increased Elemental Ailment Threshold"]="30% повышение порога стихийных состояний"
+e.questLabels["25% increased Mana Regeneration Rate"]="Ядовитое зелье ясности"
+e.stats["Venom Draught of Clarity"]="Ядовитое зелье ясности";e.variants["Venom Draught of Clarity"]={en="Venom Draught of Clarity",name="Ядовитое зелье ясности",strictTree10=true,stats=e.stats}
+e.stats["25% increased Mana Regeneration Rate"]="25% повышение скорости восстановления маны"
+end
+do local e=assert(current.nodes[7855]);assert(e.en=="Tattoo of Ngamahu");e.variants=e.variants or {};e.questLabels={}
+e.questLabels["+5 to Strength"]="Сила"
+e.stats["Strength Tattoo of Ngamahu"]="Сила";e.variants["Strength Tattoo of Ngamahu"]={en="Strength Tattoo of Ngamahu",name="Сила",strictTree10=true,stats=e.stats}
+e.stats["+5 to Strength"]="+5 к силе"
+e.questLabels["+5% to Fire Resistance"]="Огонь"
+e.stats["Fire Tattoo of Ngamahu"]="Огонь";e.variants["Fire Tattoo of Ngamahu"]={en="Fire Tattoo of Ngamahu",name="Огонь",strictTree10=true,stats=e.stats}
+e.stats["+5% to Fire Resistance"]="+5% к сопротивлению огню"
+end
+do local e=assert(current.nodes[22820]);assert(e.en=="Clan Relics");e.variants=e.variants or {};e.questLabels={}
+e.questLabels["+1 Charm Slot"]="Реликвия клана Кабала"
+e.stats["Kabala Clan Relic"]="Реликвия клана Кабала";e.variants["Kabala Clan Relic"]={en="Kabala Clan Relic",name="Реликвия клана Кабала",strictTree10=true,stats=e.stats}
+e.stats["+1 Charm Slot"]="+1 ячейка оберега"
+e.stats["30% increased Charm Charges gained"]="30% увеличение количества получаемых зарядов оберегов"
+e.questLabels["30% increased Charm Effect Duration"]="Реликвия клана Солнца"
+e.stats["Sun Clan Relic"]="Реликвия клана Солнца";e.variants["Sun Clan Relic"]={en="Sun Clan Relic",name="Реликвия клана Солнца",strictTree10=true,stats=e.stats}
+e.stats["30% increased Charm Effect Duration"]="30% увеличение длительности эффектов оберегов"
+e.stats["+1 Charm Slot"]="+1 ячейка оберега"
+end
+do local e=assert(current.nodes[61963]);assert(e.en=="Karui Lesson");e.variants=e.variants or {};e.questLabels={}
+e.questLabels["30% increased Armour, Evasion and Energy Shield"]="Урок Каома"
+e.stats["Kaom's Lesson"]="Урок Каома";e.variants["Kaom's Lesson"]={en="Kaom's Lesson",name="Урок Каома",strictTree10=true,stats=e.stats}
+e.stats["30% increased Armour, Evasion and Energy Shield"]="30% увеличение брони, уклонения и энергетического щита"
+e.questLabels["+15% of Armour also applies to Elemental Damage"]="Урок Ракиаты"
+e.stats["Rakiata's Lesson"]="Урок Ракиаты";e.variants["Rakiata's Lesson"]={en="Rakiata's Lesson",name="Урок Ракиаты",strictTree10=true,stats=e.stats}
+e.stats["+15% of Armour also applies to Elemental Damage"]="+15% брони также применяется к урону от стихий"
+e.stats["Gain Deflection Rating equal to 12% of Evasion Rating"]="Вы получаете рейтинг отражения ударов в размере 12% от уклонения"
+e.stats["12% faster start of Energy Shield Recharge"]="На 12% быстрее начало перезарядки энергетического щита"
+end
+do local e=assert(current.nodes[64768]);assert(e.en=="Goddess of Justice");e.variants=e.variants or {};e.questLabels={}
+e.questLabels["30% increased Life Recovery from Flasks"]="Восстановление здоровья"
+e.stats["30% increased Life Recovery from Flasks"]="30% увеличение восстановления здоровья от флаконов"
+e.questLabels["30% increased Mana Recovery from Flasks"]="Восстановление маны"
+e.stats["30% increased Mana Recovery from Flasks"]="30% увеличение восстановления маны от флаконов"
+end
 return current

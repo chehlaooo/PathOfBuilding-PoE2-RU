@@ -4620,7 +4620,6 @@ minions["Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderSoldier"] = {
 	companionReservation = 31.2,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
-		"Academy (Map)",
 		"Arastas (Act 4)",
 		"Cliffside (Map)",
 		"Enslavement Quarry (Act 5)",
@@ -4671,7 +4670,6 @@ minions["Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderOfficer_"] = {
 	companionReservation = 37.8,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
-		"Academy (Map)",
 		"Arastas (Act 4)",
 		"Cliffside (Map)",
 		"Enslavement Quarry (Act 5)",
@@ -13897,7 +13895,7 @@ minions["Metadata/Monsters/FallenGods/FallenGodsStalkerFoundry_"] = {
 	companionReservation = 31.2,
 	monsterCategory = "Demon",
 	spawnLocation = {
-		"Divine Heights (Map)",
+		"Cloister (Map)",
 		"Eternal Pantheon (Act 5)",
 		"Mawdun Mine (Act 2)",
 		"Found in Maps",
@@ -13978,7 +13976,6 @@ minions["Metadata/Monsters/FallenGods/FallenHooksFoundry"] = {
 	companionReservation = 32.1,
 	monsterCategory = "Demon",
 	spawnLocation = {
-		"Divine Heights (Map)",
 		"Eternal Pantheon (Act 5)",
 		"Mawdun Mine (Act 2)",
 		"Found in Maps",
@@ -16253,7 +16250,6 @@ minions["Metadata/Monsters/DrownedCrew/DrownedCrewSword_"] = {
 		"Flotsam (Map)",
 		"Journey's End (Act 4)",
 		"Kedge Bay (Act 4)",
-		"Marooned (Map)",
 		"Port (Map)",
 		"The Drowned City (Act 3)",
 		"Found in Maps",
@@ -16502,7 +16498,6 @@ minions["Metadata/Monsters/Pirates/PirateBarrel"] = {
 		"Castaway (Map)",
 		"Flotsam (Map)",
 		"Journey's End (Act 4)",
-		"Marooned (Map)",
 		"Oriath Harbour (Act 5)",
 		"Found in Maps",
 	},
@@ -18325,7 +18320,6 @@ minions["Metadata/Monsters/KaruiSoulCaster/KaruiSoulCaster_"] = {
 		"Morukoa Castle",
 		"Sinkhole (Map)",
 		"Found in Maps",
-		"Trail (Map)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -18372,7 +18366,6 @@ minions["Metadata/Monsters/FallenKarui/FallenKaruiArcher_______"] = {
 		"Sinkhole (Map)",
 		"Tavakai's Dream (Act 6)",
 		"Found in Maps",
-		"Trail (Map)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -18417,7 +18410,6 @@ minions["Metadata/Monsters/FallenKarui/FallenKaruiShieldAxe"] = {
 		"Morukoa Castle",
 		"Sinkhole (Map)",
 		"Found in Maps",
-		"Trail (Map)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -18460,7 +18452,6 @@ minions["Metadata/Monsters/FallenKarui/FallenKaruiTwoHandAxe"] = {
 		"Morukoa Castle",
 		"Sinkhole (Map)",
 		"Found in Maps",
-		"Trail (Map)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -18502,7 +18493,6 @@ minions["Metadata/Monsters/FallenKarui/FallenKaruiOneHandMace"] = {
 		"Morukoa Castle",
 		"Sinkhole (Map)",
 		"Found in Maps",
-		"Trail (Map)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -19529,7 +19519,6 @@ minions["Metadata/Monsters/KaruiWarriorHorn/KaruiWarriorHorn_"] = {
 		"Morukoa Castle",
 		"Sinkhole (Map)",
 		"Found in Maps",
-		"Trail (Map)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -19662,6 +19651,7 @@ minions["Metadata/Monsters/TwilightOrderStigmata/TwilightOrderStigmataMace_"] = 
 		"Arastas (Act 4)",
 		"Cliffside (Map)",
 		"Cradle of the Nine (Act 5)",
+		"Mezzanine (Map)",
 		"Noble Terraces (Act 5)",
 		"Square of the Saviour (Act 5)",
 		"The Excavation (Act 4)",
@@ -19759,7 +19749,6 @@ minions["Metadata/Monsters/TwilightOrderSorceror/TwilightOrderSorcerer"] = {
 		"Square of the Saviour (Act 5)",
 		"The Excavation (Act 4)",
 		"Found in Maps",
-		"Urban Park (Map)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -22858,7 +22847,6 @@ minions["Metadata/Monsters/CrowBell/CrowBellBossMinion1"] = {
 	monsterTags = { "beast", "fast_movement", "mammal_beast", "MonsterBlunt_onhit_audio", "red_blood", },
 	extraFlags = {
 		recommendedBeast = true,
-		uniqueBoss = true,
 	},
 	life = 2.5,
 	baseDamageIgnoresAttackSpeed = true,
@@ -22937,7 +22925,6 @@ minions["Metadata/Monsters/CrowBell/CrowBellBossMinion2"] = {
 	monsterTags = { "beast", "fast_movement", "mammal_beast", "MonsterBlunt_onhit_audio", "red_blood", },
 	extraFlags = {
 		recommendedBeast = true,
-		uniqueBoss = true,
 	},
 	life = 2.5,
 	baseDamageIgnoresAttackSpeed = true,
@@ -23016,7 +23003,6 @@ minions["Metadata/Monsters/MudBurrower/MudBurrowerHeadBossMinion1"] = {
 	monsterTags = { "beast", "Beast_onhit_audio", "mammal_beast", "medium_movement", "not_dex", "not_int", "red_blood", },
 	extraFlags = {
 		recommendedBeast = true,
-		uniqueBoss = true,
 	},
 	life = 2.5,
 	baseDamageIgnoresAttackSpeed = true,
@@ -23083,7 +23069,6 @@ minions["Metadata/Monsters/MudBurrower/MudBurrowerHeadBossMinion2"] = {
 	monsterTags = { "beast", "Beast_onhit_audio", "mammal_beast", "medium_movement", "not_dex", "not_int", "red_blood", },
 	extraFlags = {
 		recommendedBeast = true,
-		uniqueBoss = true,
 	},
 	life = 2.5,
 	baseDamageIgnoresAttackSpeed = true,
@@ -23150,7 +23135,6 @@ minions["Metadata/Monsters/ChimeraWetlandsBoss/ChimeraWetlandsBossMinion1"] = {
 	monsterTags = { "beast", "flying", "mammal_beast", "red_blood", "Slice1HMetal_onhit_audio", "slow_movement", },
 	extraFlags = {
 		recommendedBeast = true,
-		uniqueBoss = true,
 	},
 	life = 2.5,
 	baseDamageIgnoresAttackSpeed = true,
@@ -23225,7 +23209,6 @@ minions["Metadata/Monsters/ChimeraWetlandsBoss/ChimeraWetlandsBossMinion2"] = {
 	monsterTags = { "beast", "flying", "mammal_beast", "red_blood", "Slice1HMetal_onhit_audio", "slow_movement", },
 	extraFlags = {
 		recommendedBeast = true,
-		uniqueBoss = true,
 	},
 	life = 2.5,
 	baseDamageIgnoresAttackSpeed = true,
@@ -23300,7 +23283,6 @@ minions["Metadata/Monsters/Ultimatum/ChimeraUltimatumBossMinion1"] = {
 	monsterTags = { "beast", "flying", "mammal_beast", "red_blood", "Slice1HMetal_onhit_audio", "slow_movement", },
 	extraFlags = {
 		recommendedBeast = true,
-		uniqueBoss = true,
 	},
 	life = 2.5,
 	baseDamageIgnoresAttackSpeed = true,
@@ -23369,7 +23351,6 @@ minions["Metadata/Monsters/Ultimatum/ChimeraUltimatumBossMinion2"] = {
 	monsterTags = { "beast", "flying", "mammal_beast", "red_blood", "Slice1HMetal_onhit_audio", "slow_movement", },
 	extraFlags = {
 		recommendedBeast = true,
-		uniqueBoss = true,
 	},
 	life = 2.5,
 	baseDamageIgnoresAttackSpeed = true,
@@ -23438,7 +23419,6 @@ minions["Metadata/Monsters/Bird2/MutantBird2Minion1"] = {
 	monsterTags = { "beast", "Beast_onhit_audio", "flying", "red_blood", "very_slow_movement", },
 	extraFlags = {
 		recommendedBeast = true,
-		uniqueBoss = true,
 	},
 	life = 2.5,
 	baseDamageIgnoresAttackSpeed = true,
@@ -23525,7 +23505,6 @@ minions["Metadata/Monsters/Bird2/MutantBird2Minion2"] = {
 	monsterTags = { "beast", "Beast_onhit_audio", "flying", "red_blood", "very_slow_movement", },
 	extraFlags = {
 		recommendedBeast = true,
-		uniqueBoss = true,
 	},
 	life = 2.5,
 	baseDamageIgnoresAttackSpeed = true,
@@ -23612,7 +23591,6 @@ minions["Metadata/Monsters/HyenaMonster/RathbreakerBossMinion1"] = {
 	monsterTags = { "beast", "fast_movement", "mammal_beast", "melee", "physical_affinity", "red_blood", "Sword2H_onhit_audio", },
 	extraFlags = {
 		recommendedBeast = true,
-		uniqueBoss = true,
 	},
 	life = 2.5,
 	baseDamageIgnoresAttackSpeed = true,
@@ -23665,7 +23643,6 @@ minions["Metadata/Monsters/HyenaMonster/RathbreakerBossMinion2"] = {
 	monsterTags = { "beast", "fast_movement", "mammal_beast", "melee", "physical_affinity", "red_blood", "Sword2H_onhit_audio", },
 	extraFlags = {
 		recommendedBeast = true,
-		uniqueBoss = true,
 	},
 	life = 2.5,
 	baseDamageIgnoresAttackSpeed = true,
@@ -23718,7 +23695,6 @@ minions["Metadata/Monsters/Quadrilla/QuadrillaBossMinion1"] = {
 	monsterTags = { "beast", "fast_movement", "mammal_beast", "MonsterBlunt_onhit_audio", "not_dex", "not_int", "red_blood", "very_fast_movement", },
 	extraFlags = {
 		recommendedBeast = true,
-		uniqueBoss = true,
 	},
 	life = 2.5,
 	baseDamageIgnoresAttackSpeed = true,
@@ -23766,7 +23742,6 @@ minions["Metadata/Monsters/Quadrilla/QuadrillaBossMinion2"] = {
 	monsterTags = { "beast", "fast_movement", "mammal_beast", "MonsterBlunt_onhit_audio", "not_dex", "not_int", "red_blood", "very_fast_movement", },
 	extraFlags = {
 		recommendedBeast = true,
-		uniqueBoss = true,
 	},
 	life = 2.5,
 	baseDamageIgnoresAttackSpeed = true,
@@ -23814,7 +23789,6 @@ minions["Metadata/Monsters/Quadrilla/IcyQuadrillaBossMinion2"] = {
 	monsterTags = { "beast", "fast_movement", "mammal_beast", "MonsterBlunt_onhit_audio", "not_dex", "not_int", "red_blood", "very_fast_movement", },
 	extraFlags = {
 		recommendedBeast = true,
-		uniqueBoss = true,
 	},
 	life = 2.5,
 	baseDamageIgnoresAttackSpeed = true,
@@ -23870,7 +23844,6 @@ minions["Metadata/Monsters/GreatWhiteOne/GreatWhiteOneMinion1"] = {
 	monsterTags = { "beast", "fast_movement", "MonsterBlunt_onhit_audio", "not_dex", "not_int", "red_blood", },
 	extraFlags = {
 		recommendedBeast = true,
-		uniqueBoss = true,
 	},
 	life = 2.88,
 	baseDamageIgnoresAttackSpeed = true,
@@ -23949,7 +23922,6 @@ minions["Metadata/Monsters/GreatWhiteOne/GreatWhiteOneMinion2"] = {
 	monsterTags = { "beast", "fast_movement", "MonsterBlunt_onhit_audio", "not_dex", "not_int", "red_blood", },
 	extraFlags = {
 		recommendedBeast = true,
-		uniqueBoss = true,
 	},
 	life = 2.88,
 	baseDamageIgnoresAttackSpeed = true,
@@ -24028,7 +24000,6 @@ minions["Metadata/Monsters/Goblins/Beast/ArenaBeastBossMinion1_"] = {
 	monsterTags = { "beast", "mammal_beast", "medium_movement", "not_dex", "not_int", "red_blood", "Slice1HMetal_onhit_audio", },
 	extraFlags = {
 		recommendedBeast = true,
-		uniqueBoss = true,
 	},
 	life = 3,
 	baseDamageIgnoresAttackSpeed = true,
@@ -24101,7 +24072,6 @@ minions["Metadata/Monsters/ChaosGodOwlBoss/ChaosGodOwlBossMinion"] = {
 	monsterTags = { "beast", "Beast_onhit_audio", "flying", "not_str", "red_blood", "slow_movement", },
 	extraFlags = {
 		recommendedBeast = true,
-		uniqueBoss = true,
 	},
 	life = 2.5,
 	baseDamageIgnoresAttackSpeed = true,
@@ -24170,7 +24140,6 @@ minions["Metadata/Monsters/ChaosGodOwlBoss/IcyOwlBossMinion1"] = {
 	monsterTags = { "beast", "Beast_onhit_audio", "flying", "not_str", "red_blood", "slow_movement", },
 	extraFlags = {
 		recommendedBeast = true,
-		uniqueBoss = true,
 	},
 	life = 2.5,
 	baseDamageIgnoresAttackSpeed = true,
@@ -24238,7 +24207,6 @@ minions["Metadata/Monsters/ChaosGodOwlBoss/IcyOwlBossMinion2"] = {
 	monsterTags = { "beast", "Beast_onhit_audio", "flying", "not_str", "red_blood", "slow_movement", },
 	extraFlags = {
 		recommendedBeast = true,
-		uniqueBoss = true,
 	},
 	life = 2.5,
 	baseDamageIgnoresAttackSpeed = true,
@@ -24306,7 +24274,6 @@ minions["Metadata/Monsters/MarakethSanctumTrial/Boss/Shakari/ShakariMinion1_"] =
 	monsterTags = { "beast", "fast_movement", "insect", "MonsterStab_onhit_audio", "not_dex", "not_int", "red_blood", "sanctum_monster", "very_fast_movement", },
 	extraFlags = {
 		recommendedBeast = true,
-		uniqueBoss = true,
 	},
 	life = 2.5,
 	baseDamageIgnoresAttackSpeed = true,
@@ -24361,7 +24328,6 @@ minions["Metadata/Monsters/MarakethSanctumTrial/Boss/Shakari/ShakariMinion2"] = 
 	monsterTags = { "beast", "fast_movement", "insect", "MonsterStab_onhit_audio", "not_dex", "not_int", "red_blood", "sanctum_monster", "very_fast_movement", },
 	extraFlags = {
 		recommendedBeast = true,
-		uniqueBoss = true,
 	},
 	life = 2.5,
 	baseDamageIgnoresAttackSpeed = true,
@@ -24416,7 +24382,6 @@ minions["Metadata/Monsters/Goblins/Beast/FireBeastBoss/FireBeastBossMinion2"] = 
 	monsterTags = { "beast", "fast_movement", "fire", "mammal_beast", "not_dex", "not_int", "Slice1HMetal_onhit_audio", },
 	extraFlags = {
 		recommendedBeast = true,
-		uniqueBoss = true,
 	},
 	life = 3.13,
 	baseDamageIgnoresAttackSpeed = true,
@@ -24480,7 +24445,6 @@ minions["Metadata/Monsters/MarakethSanctumTrial/Boss/Shakari/ShakariDuoMinion"] 
 	monsterTags = { "beast", "fast_movement", "insect", "MonsterStab_onhit_audio", "not_dex", "not_int", "red_blood", "very_fast_movement", },
 	extraFlags = {
 		recommendedBeast = true,
-		uniqueBoss = true,
 	},
 	life = 2,
 	baseDamageIgnoresAttackSpeed = true,
@@ -24532,9 +24496,6 @@ minions["Metadata/Monsters/MarakethSanctumTrial/Boss/Shakari/ShakariDuoMinion"] 
 minions["Metadata/Monsters/Monkeys/MonkeyJungleTamed"] = {
 	name = "Feral Primate",
 	monsterTags = { "animal_claw_weapon", "beast", "flesh_armour", "is_unarmed", "mammal_beast", "medium_movement", "melee", "not_int", "not_str", "physical_affinity", "primate_beast", "red_blood", "small_height", "Unarmed_onhit_audio", },
-	extraFlags = {
-		uniqueBoss = true,
-	},
 	life = 0.65,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.3,
@@ -24571,9 +24532,6 @@ minions["Metadata/Monsters/Monkeys/MonkeyJungleTamed"] = {
 minions["Metadata/Monsters/QuillCrab/QuillCrabBigElite"] = {
 	name = "Porcupine Crab",
 	monsterTags = { "allows_additional_projectiles", "beast", "fire_affinity", "insect", "MonsterStab_onhit_audio", "not_dex", "not_int", "ranged", "red_blood", "slow_movement", },
-	extraFlags = {
-		uniqueBoss = true,
-	},
 	life = 0.85,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.25,
@@ -24614,9 +24572,6 @@ minions["Metadata/Monsters/QuillCrab/QuillCrabBigElite"] = {
 minions["Metadata/Monsters/QuillCrab/QuillCrabBigPoisonElite"] = {
 	name = "Venomous Crab Matriarch",
 	monsterTags = { "allows_additional_projectiles", "allows_inc_aoe", "beast", "insect", "monster_applies_poison", "MonsterStab_onhit_audio", "not_dex", "not_int", "physical_affinity", "ranged", "red_blood", "slow_movement", },
-	extraFlags = {
-		uniqueBoss = true,
-	},
 	life = 0.85,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.25,
@@ -24658,9 +24613,6 @@ minions["Metadata/Monsters/QuillCrab/QuillCrabBigPoisonElite"] = {
 minions["Metadata/Monsters/HuhuGrub/HuhuGrubLarvaeRanged1Spectre"] = {
 	name = "Flesh Larva",
 	monsterTags = { "allows_additional_projectiles", "allows_inc_aoe", "beast", "cannot_be_monolith", "insect", "medium_movement", "melee", "monster_applies_poison", "monster_barely_moves", "monster_summons_adds", "physical_affinity", "ranged", "red_blood", "Stab1HMetal_onhit_audio", },
-	extraFlags = {
-		uniqueBoss = true,
-	},
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -24701,9 +24653,6 @@ minions["Metadata/Monsters/HuhuGrub/HuhuGrubLarvaeRanged1Spectre"] = {
 minions["Metadata/Monsters/DemonSpiders/BlackStrider"] = {
 	name = "Black Strider",
 	monsterTags = { "allows_inc_aoe", "beast", "fast_movement", "melee", "physical_affinity", "spider", "Stab1HMetal_onhit_audio", },
-	extraFlags = {
-		uniqueBoss = true,
-	},
 	life = 2,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = -30,
@@ -24754,9 +24703,6 @@ minions["Metadata/Monsters/DemonSpiders/BlackStrider"] = {
 minions["Metadata/Monsters/DemonSpiders/BlackStriderSanctumTrial"] = {
 	name = "Black Strider",
 	monsterTags = { "allows_inc_aoe", "beast", "fast_movement", "melee", "physical_affinity", "sanctum_monster", "spider", "Stab1HMetal_onhit_audio", },
-	extraFlags = {
-		uniqueBoss = true,
-	},
 	life = 2,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = -30,
@@ -24804,9 +24750,6 @@ minions["Metadata/Monsters/DemonSpiders/BlackStriderSanctumTrial"] = {
 minions["Metadata/Monsters/EtchedBeetles/SmallEtchedBeetleArmouredDullSanctumScorpionBoss"] = {
 	name = "Tarnished Beetle",
 	monsterTags = { "allows_inc_aoe", "beast", "insect", "lightning_affinity", "medium_movement", "melee", "not_dex", "not_int", "sanctum_monster", "Slice1HMetal_onhit_audio", },
-	extraFlags = {
-		uniqueBoss = true,
-	},
 	life = 0.85,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.5,
@@ -24847,9 +24790,6 @@ minions["Metadata/Monsters/EtchedBeetles/SmallEtchedBeetleArmouredDullSanctumSco
 minions["Metadata/Monsters/EtchedBeetles/MediumEtchedBeetleArmouredTuskWideSanctumTrial"] = {
 	name = "Adorned Scarab",
 	monsterTags = { "allows_inc_aoe", "beast", "fast_movement", "insect", "lightning_affinity", "melee", "not_dex", "not_int", "sanctum_monster", "Sword2H_onhit_audio", },
-	extraFlags = {
-		uniqueBoss = true,
-	},
 	life = 1.5,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.7,
@@ -24892,9 +24832,6 @@ minions["Metadata/Monsters/EtchedBeetles/MediumEtchedBeetleArmouredTuskWideSanct
 minions["Metadata/Monsters/EtchedBeetles/LargeEtchedBeetleBossMinion"] = {
 	name = "Adorned Beetle",
 	monsterTags = { "allows_inc_aoe", "beast", "fast_movement", "insect", "lightning_affinity", "melee", "not_dex", "not_int", "Slice1HMetal_onhit_audio", },
-	extraFlags = {
-		uniqueBoss = true,
-	},
 	life = 0.85,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.5,
@@ -24933,9 +24870,6 @@ minions["Metadata/Monsters/EtchedBeetles/LargeEtchedBeetleBossMinion"] = {
 minions["Metadata/Monsters/HyenaMonster/HyenaMonsterHighAggro"] = {
 	name = "Hyena Demon",
 	monsterTags = { "beast", "Beast_onhit_audio", "fast_movement", "mammal_beast", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "very_fast_movement", },
-	extraFlags = {
-		uniqueBoss = true,
-	},
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.3,
@@ -24977,9 +24911,6 @@ minions["Metadata/Monsters/HyenaMonster/HyenaMonsterHighAggro"] = {
 minions["Metadata/Monsters/HyenaMonster/HyenaCentaurSpearBossMinion_"] = {
 	name = "Sun Clan Scavenger",
 	monsterTags = { "allows_additional_projectiles", "beast", "fast_movement", "mammal_beast", "melee", "physical_affinity", "red_blood", "SpearMetal_onhit_audio", },
-	extraFlags = {
-		uniqueBoss = true,
-	},
 	life = 2,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -25028,9 +24959,6 @@ minions["Metadata/Monsters/HyenaMonster/HyenaCentaurSpearBossMinion_"] = {
 minions["Metadata/Monsters/PorcupineAnt/PorcupineAntMediumSanctumTrial"] = {
 	name = "Rasp Scavenger",
 	monsterTags = { "allows_additional_projectiles", "allows_inc_aoe", "beast", "insect", "melee", "MonsterStab_onhit_audio", "not_dex", "not_int", "physical_affinity", "ranged", "sanctum_monster", "slow_movement", },
-	extraFlags = {
-		uniqueBoss = true,
-	},
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.35,
@@ -25073,9 +25001,6 @@ minions["Metadata/Monsters/PorcupineAnt/PorcupineAntMediumSanctumTrial"] = {
 minions["Metadata/Monsters/PorcupineAnt/PorcupineAntLargeSanctumTrial"] = {
 	name = "Rasp Scavenger",
 	monsterTags = { "allows_additional_projectiles", "allows_inc_aoe", "beast", "insect", "medium_movement", "melee", "MonsterStab_onhit_audio", "not_dex", "not_int", "physical_affinity", "ranged", "sanctum_monster", },
-	extraFlags = {
-		uniqueBoss = true,
-	},
 	life = 1.2,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.4,
@@ -25118,9 +25043,6 @@ minions["Metadata/Monsters/PorcupineAnt/PorcupineAntLargeSanctumTrial"] = {
 minions["Metadata/Monsters/CaveDweller/CaveDwellerSanctumTrial__"] = {
 	name = "Tombshrieker",
 	monsterTags = { "allows_inc_aoe", "beast", "Beast_onhit_audio", "mammal_beast", "medium_movement", "melee", "physical_affinity", "red_blood", "sanctum_monster", },
-	extraFlags = {
-		uniqueBoss = true,
-	},
 	life = 1.35,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -25167,9 +25089,6 @@ minions["Metadata/Monsters/CaveDweller/CaveDwellerSanctumTrial__"] = {
 minions["Metadata/Monsters/PlagueNymph/PlagueNymphFoundry"] = {
 	name = "Plague Nymph",
 	monsterTags = { "allows_additional_projectiles", "allows_inc_aoe", "beast", "insect", "melee", "MonsterStab_onhit_audio", "not_int", "not_str", "physical_affinity", "ranged", "red_blood", "slow_movement", },
-	extraFlags = {
-		uniqueBoss = true,
-	},
 	life = 1.25,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.2,
@@ -25212,9 +25131,6 @@ minions["Metadata/Monsters/PlagueNymph/PlagueNymphFoundry"] = {
 minions["Metadata/Monsters/ChawMongrel/ChawMongrelLeashBoss"] = {
 	name = "Chaw Mongrel",
 	monsterTags = { "beast", "Beast_onhit_audio", "fast_movement", "melee", "not_int", "physical_affinity", "red_blood", },
-	extraFlags = {
-		uniqueBoss = true,
-	},
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.2,
@@ -25254,9 +25170,6 @@ minions["Metadata/Monsters/ChawMongrel/ChawMongrelLeashBoss"] = {
 minions["Metadata/Monsters/Goblins/Beast/ArenaBeastBossMinion2"] = {
 	name = "The Ravenous Fang",
 	monsterTags = { "beast", "mammal_beast", "medium_movement", "not_dex", "not_int", "red_blood", "Slice1HMetal_onhit_audio", },
-	extraFlags = {
-		uniqueBoss = true,
-	},
 	life = 3,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.25,
@@ -25326,9 +25239,6 @@ minions["Metadata/Monsters/Goblins/Beast/ArenaBeastBossMinion2"] = {
 minions["Metadata/Monsters/ParasiteMonsters/ParasiteMonster01"] = {
 	name = "Armoured Parasite",
 	monsterTags = { "beast", "insect", "MonsterStab_onhit_audio", "red_blood", "very_slow_movement", },
-	extraFlags = {
-		uniqueBoss = true,
-	},
 	life = 0.8,
 	baseDamageIgnoresAttackSpeed = true,
 	fireResist = 0,
@@ -25365,9 +25275,6 @@ minions["Metadata/Monsters/ParasiteMonsters/ParasiteMonster01"] = {
 minions["Metadata/Monsters/ParasiteMonsters/ParasiteMonster02"] = {
 	name = "Kreth Parasite",
 	monsterTags = { "beast", "medium_movement", "MonsterStab_onhit_audio", "not_int", "not_str", "red_blood", },
-	extraFlags = {
-		uniqueBoss = true,
-	},
 	life = 0.7,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.5,
@@ -25405,9 +25312,6 @@ minions["Metadata/Monsters/ParasiteMonsters/ParasiteMonster02"] = {
 minions["Metadata/Monsters/MorayClanMonster/MorayClan"] = {
 	name = "Moray Clan",
 	monsterTags = { "beast", "fast_movement", "not_int", "not_str", "Unarmed_onhit_audio", },
-	extraFlags = {
-		uniqueBoss = true,
-	},
 	life = 1,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.25,
@@ -25444,9 +25348,6 @@ minions["Metadata/Monsters/MorayClanMonster/MorayClan"] = {
 minions["Metadata/Monsters/Baron/BaronWerewolfProwlerSummon"] = {
 	name = "Tendril Prowler",
 	monsterTags = { "beast", "Beast_onhit_audio", "mammal_beast", "medium_movement", "not_int", "not_str", "red_blood", },
-	extraFlags = {
-		uniqueBoss = true,
-	},
 	life = 1.4,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.4,
@@ -25488,9 +25389,6 @@ minions["Metadata/Monsters/Baron/BaronWerewolfProwlerSummon"] = {
 minions["Metadata/Monsters/RabidFeralDogMonster/RabidDogLargeFarmlandsNoName"] = {
 	name = "Rabid Dog",
 	monsterTags = { "beast", "mammal_beast", "melee", "not_int", "not_str", "physical_affinity", "quest_null_monster_mods", "red_blood", "Snap_onhit_audio", "very_slow_movement", },
-	extraFlags = {
-		uniqueBoss = true,
-	},
 	life = 1.15,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.25,
@@ -25529,9 +25427,6 @@ minions["Metadata/Monsters/RabidFeralDogMonster/RabidDogLargeFarmlandsNoName"] =
 minions["Metadata/Monsters/PlagueNymph/TwilightOrderPlagueNymph"] = {
 	name = "Nymph Wasp",
 	monsterTags = { "allows_additional_projectiles", "allows_inc_aoe", "beast", "caster", "insect", "melee", "MonsterStab_onhit_audio", "not_int", "not_str", "physical_affinity", "ranged", "red_blood", "slow_movement", },
-	extraFlags = {
-		uniqueBoss = true,
-	},
 	life = 1.25,
 	baseDamageIgnoresAttackSpeed = true,
 	evasion = 0.2,
@@ -25572,9 +25467,6 @@ minions["Metadata/Monsters/PlagueNymph/TwilightOrderPlagueNymph"] = {
 minions["Metadata/Monsters/MudBurrower/DevourerDuo/DevourerBossDuoHeadMinion"] = {
 	name = "Anundr, the Sandworm",
 	monsterTags = { "beast", "mammal_beast", "medium_movement", "not_dex", "not_int", "Slice1HMetal_onhit_audio", },
-	extraFlags = {
-		uniqueBoss = true,
-	},
 	life = 2,
 	baseDamageIgnoresAttackSpeed = true,
 	armour = 0.35,

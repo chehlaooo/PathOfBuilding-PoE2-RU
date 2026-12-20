@@ -1,3 +1,10 @@
+# Russian PoB 0.27.0 RU beta 4
+Based on [v0.27.0](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/tree/fe64d19f40608af7595d4a737441c7651aa33e2f), with Russian interface, compatibility, localization and renderer changes derived from 0.26.0 RU beta 3. English game data includes upstream 1.0 changes. Russian game strings include inherited build 27464856 and earlier client extracts, supplemented by editorial translations. Some English text and unsupported calculations remain.
+
+The Liberation/DirectWrite renderer, clipboard support, legacy gem handling and file-delta updater are carried forward. The new update dialog reads release notes as plain text. Optional support opens Boosty only on user action. See LICENSE.md and LICENSE-i18n.md.
+
+## Historical provenance of the previous Russian base
+
 # Source provenance — Russian PoB 0.26.0
 
 Application and English game-data baseline: PathOfBuildingCommunity/PathOfBuilding-PoE2, release v0.26.0, immutable commit `3d6df1a6600976d50131baa5698e606f31e51db5`.

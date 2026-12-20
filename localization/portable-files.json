@@ -95,6 +95,11 @@
     "sha256": "ecc407f717bef9bf194fa080eb8ae2abb96cbf8fd3c9f3e9574f7de6eef2c368"
   },
   {
+    "path": "Assets/icon_flask.png",
+    "source": "src/Assets/icon_flask.png",
+    "sha256": "c98d7a87cc8f066e28055b7b4c66c9f1f2ae740b041b7c5c525f03f1fc01de74"
+  },
+  {
     "path": "Assets/icon_gloves.png",
     "source": "src/Assets/icon_gloves.png",
     "sha256": "8a6c0492b88e9203b4f506cfbcfea0bf3268c54a89f1d8af75ff93f3b4601619"
@@ -105,9 +110,19 @@
     "sha256": "52ffb9fc66d34a8a4248fc4503c3929eabdb738f1b14971c378bf72499192136"
   },
   {
+    "path": "Assets/icon_jewel.png",
+    "source": "src/Assets/icon_jewel.png",
+    "sha256": "ff57b119b5969642fde19aaa794bc4d13569bc542153df849e95ff4428ab7d40"
+  },
+  {
     "path": "Assets/icon_quiver.png",
     "source": "src/Assets/icon_quiver.png",
     "sha256": "8108a077b42dbaa8a472bbe2bd6c735092c9959d120514d5abc9738c73782c6d"
+  },
+  {
+    "path": "Assets/icon_ring.png",
+    "source": "src/Assets/icon_ring.png",
+    "sha256": "796b3fbe9b627ee51435b10532899de8105ad553f910b7b9529815fbb48a3b22"
   },
   {
     "path": "Assets/icon_ring_left.png",
@@ -512,17 +527,17 @@
   {
     "path": "Classes/CalcBreakdownControl.lua",
     "source": "src/Classes/CalcBreakdownControl.lua",
-    "sha256": "29851c618f18a83c6bdd833b8d6fd2b92925a24b32d57be6af31488aa079db7c"
+    "sha256": "345336a4e10052990db7af72631f83d690974e29b10bff2eed89b2596ee091ae"
   },
   {
     "path": "Classes/CalcSectionControl.lua",
     "source": "src/Classes/CalcSectionControl.lua",
-    "sha256": "695e2d909e6b39f0803d76c6b207eb3e5924894592a325e40427225343f681ef"
+    "sha256": "ba8d255c1e911e992d09869178b8cce253bf008ae1be9f9e988484f3c2dc3d3f"
   },
   {
     "path": "Classes/CalcsTab.lua",
     "source": "src/Classes/CalcsTab.lua",
-    "sha256": "1d97820fd8d64b2da0f1127f9266e46fbd6a77958448b6cc1c7bb8457435daae"
+    "sha256": "71c1223b24ceb2f6346d34c6ed80a96557bc3297a94c90341333e8bbdbd8f32f"
   },
   {
     "path": "Classes/CheckBoxControl.lua",
@@ -532,7 +547,7 @@
   {
     "path": "Classes/CompareBuySimilar.lua",
     "source": "src/Classes/CompareBuySimilar.lua",
-    "sha256": "7eba63c13bd0159d9c98964d254d740d9d45c19e381cfa631e44e94c002206b9"
+    "sha256": "dedd2069f7a182dd376c9b3e2629b61eb8e94ce5ac85a1030f6e5134730e759d"
   },
   {
     "path": "Classes/CompareCalcsHelpers.lua",
@@ -552,7 +567,7 @@
   {
     "path": "Classes/CompareTab.lua",
     "source": "src/Classes/CompareTab.lua",
-    "sha256": "cf4b1ca654cdfb879d498d0a69581eb525bd0ccd3a3677e8ef482f6e501a7cc5"
+    "sha256": "6f101c0f5c57ed2739f8f2a4eb3bbc9fe90b4785f2380a8d9243c89b60997e25"
   },
   {
     "path": "Classes/ConfigSetListControl.lua",
@@ -577,7 +592,7 @@
   {
     "path": "Classes/ControlHost.lua",
     "source": "src/Classes/ControlHost.lua",
-    "sha256": "a34b971cad97eaa584feadbe474e5bf7542d549951cd1dce48c2ef8ef0f3ce56"
+    "sha256": "6132554acc362b1f402254064fe60ad13ad18125fec9df7e990748a57015abbe"
   },
   {
     "path": "Classes/DraggerControl.lua",
@@ -587,7 +602,7 @@
   {
     "path": "Classes/DropDownControl.lua",
     "source": "src/Classes/DropDownControl.lua",
-    "sha256": "a35f6263b0f33543939e5a970f6212e89d873ad00f8eac658ffdebd53b6bd20a"
+    "sha256": "2a580b2d994f9f0f6517adf611489e844deef179ef70b5858d97bed9679048f8"
   },
   {
     "path": "Classes/EditControl.lua",
@@ -622,22 +637,22 @@
   {
     "path": "Classes/ImportTab.lua",
     "source": "src/Classes/ImportTab.lua",
-    "sha256": "7eff3c92990c8f732d9499f157363435947772adbbc834761f39c9b0f8e88a83"
+    "sha256": "c1577065dbf65c0e65eddc7ce5615e9d3a80b8a47e867430725f75ff9c7ea6fe"
   },
   {
     "path": "Classes/Item.lua",
     "source": "src/Classes/Item.lua",
-    "sha256": "afb3425ee4c7786e91ba197fdee5e3fe7e07f3503dcb123fde7acfe19052ce2c"
+    "sha256": "18f1fc79eb37bcd070986459ce1cf0f71e882689cc52230e06e317cc01111dad"
   },
   {
     "path": "Classes/ItemDBControl.lua",
     "source": "src/Classes/ItemDBControl.lua",
-    "sha256": "a2acd06e6a7578778bcec4bc73f407e2b0af4a58d3a89296435945affeab4f45"
+    "sha256": "18467296311a2f2fc712f912aca49193bd6ad56b770dc4329ddabf470b48b41e"
   },
   {
     "path": "Classes/ItemListControl.lua",
     "source": "src/Classes/ItemListControl.lua",
-    "sha256": "c2bc41ddb2b404d16d61ad1b88a5b457881abe846a43827b8088f09420109da3"
+    "sha256": "188d6ec8cb0429c2023aa3d8cffd10232d7ce8e4ff0d1d0369f86da8326c395a"
   },
   {
     "path": "Classes/ItemSetListControl.lua",
@@ -652,12 +667,12 @@
   {
     "path": "Classes/ItemSlotControl.lua",
     "source": "src/Classes/ItemSlotControl.lua",
-    "sha256": "0db176365026fcb317cd2ffbf855a79b658534f03815ff4d044255211b55bea2"
+    "sha256": "00241dc8c7af1e0d4962c639d64125522f0ff9a49f5463b2a9d0da1e9c7b2299"
   },
   {
     "path": "Classes/ItemsTab.lua",
     "source": "src/Classes/ItemsTab.lua",
-    "sha256": "477dfbdca7a816d17b88e3a05f2847f41f74b8056f22d0058f17cc95dbd609a2"
+    "sha256": "1d3faf49a4240e665515959ebe586278d7524e18a1f4bdf39e0fba6b83ef0fa2"
   },
   {
     "path": "Classes/LabelControl.lua",
@@ -667,7 +682,7 @@
   {
     "path": "Classes/ListControl.lua",
     "source": "src/Classes/ListControl.lua",
-    "sha256": "ab1bad418d9ebfc1c53ebf9b5f831bde3093d0914afa6f6871a830cf6c21ba00"
+    "sha256": "6b1c4e41e7acb40d0a96746d594b802c2d270f0c48d22b1a8ac1d24e7e6c1196"
   },
   {
     "path": "Classes/MinionListControl.lua",
@@ -702,12 +717,12 @@
   {
     "path": "Classes/NotesTab.lua",
     "source": "src/Classes/NotesTab.lua",
-    "sha256": "b38ff363560215fc9f81de1a1ad306990a2aed873c4acf971d6142cc20426996"
+    "sha256": "f68cd27902f7e42946bdf1741f0992225257125e9bc71480eb5eab1995db5c6f"
   },
   {
     "path": "Classes/PartyTab.lua",
     "source": "src/Classes/PartyTab.lua",
-    "sha256": "99b8a883569d56c77006f35198b362c1fcf5918259bdbbb34620497bece04576"
+    "sha256": "7cdf412f5e7c0547970d0375936f3b410793ca92b3912baa53a5fc49c3dee1c6"
   },
   {
     "path": "Classes/PassiveMasteryControl.lua",
@@ -717,7 +732,7 @@
   {
     "path": "Classes/PassiveSpec.lua",
     "source": "src/Classes/PassiveSpec.lua",
-    "sha256": "ce6b2ad7fd39e174873ff24f94713207cfc3e50fe68a446fa527cc5c9c708166"
+    "sha256": "39bac58e063b737028a3acf832aaa3520e4def9a76e9cfdc46e836394fcda3e8"
   },
   {
     "path": "Classes/PassiveSpecListControl.lua",
@@ -727,12 +742,12 @@
   {
     "path": "Classes/PassiveTree.lua",
     "source": "src/Classes/PassiveTree.lua",
-    "sha256": "ee0c7d21f3af47172ec4e034940b697028da152a0f0cb8305d0b0db27fdde2a7"
+    "sha256": "b53b649a746324273a69bc5c71c9201026375ea590f263cd38227a54dd29c54c"
   },
   {
     "path": "Classes/PassiveTreeView.lua",
     "source": "src/Classes/PassiveTreeView.lua",
-    "sha256": "0c207a2f48a49e7875f4c7c5eba94f0efe367731982edbb44787b849f310c0cb"
+    "sha256": "ee70e701ed2804ae1368fa56d6759bd8a7f57c2fe670280ae207e99ce2757be9"
   },
   {
     "path": "Classes/PathControl.lua",
@@ -747,7 +762,7 @@
   {
     "path": "Classes/PoEAPI.lua",
     "source": "src/Classes/PoEAPI.lua",
-    "sha256": "10a0df2406b2441bf721227bf4161aa4213f3a2cfc4df5d1dc6f87b29a3152f2"
+    "sha256": "f8a51225e04db7516b52e1766afac7f3b4ab5752bb3df7e6d7db62c7ede02455"
   },
   {
     "path": "Classes/PopupDialog.lua",
@@ -792,7 +807,7 @@
   {
     "path": "Classes/SharedItemSetListControl.lua",
     "source": "src/Classes/SharedItemSetListControl.lua",
-    "sha256": "18eae6614227e25d12cfa50aef91745eb551fcedf8fbf6e5cbd435aa9f181012"
+    "sha256": "de20f963bf2dab3ea5e1c34aa3c019e0d631e6b79a21a5f9a6a110303f084597"
   },
   {
     "path": "Classes/SkillListControl.lua",
@@ -852,12 +867,12 @@
   {
     "path": "Classes/TradeQuery.lua",
     "source": "src/Classes/TradeQuery.lua",
-    "sha256": "7edf514bbf4a2d90857c2709b71fcd63e2dd340bc16b307e50c5f8865b0b5f4c"
+    "sha256": "d2ba4216814c55ae7a755f65317f86c640877e9c9f3187c8e33e84e8d28fd37b"
   },
   {
     "path": "Classes/TradeQueryGenerator.lua",
     "source": "src/Classes/TradeQueryGenerator.lua",
-    "sha256": "140ee4d44223678009d6e4bbddd02c7eee404d7eab4725dadf1226f040a9748a"
+    "sha256": "4eb03503f6bfb1c559b47b90590a475fdc3c9da1dd2742b3e608356028e2c382"
   },
   {
     "path": "Classes/TradeQueryRateLimiter.lua",
@@ -877,12 +892,17 @@
   {
     "path": "Classes/TreeTab.lua",
     "source": "src/Classes/TreeTab.lua",
-    "sha256": "36bef8da3060a794e319ce98badd95dc32db19807403494157b6db3ad2e56e5b"
+    "sha256": "93102d7fe6550cb8b601c61adf662fb818c8993fc7e0f5b9383dd9c4d89bd2d6"
   },
   {
     "path": "Classes/UndoHandler.lua",
     "source": "src/Classes/UndoHandler.lua",
     "sha256": "cd8bd4e141a85b86368e2f9c623d755d55b9393ffb7a1ec7d9b51f479d1e5ca0"
+  },
+  {
+    "path": "Data/Affinities.lua",
+    "source": "src/Data/Affinities.lua",
+    "sha256": "4953ed5e71e4468562e4ec34af9566ace3cf9d9e2c3ec02b0538c086c015f377"
   },
   {
     "path": "Data/Assets.lua",
@@ -912,7 +932,7 @@
   {
     "path": "Data/Bases/boots.lua",
     "source": "src/Data/Bases/boots.lua",
-    "sha256": "293d9629d6d12153679872d24ff5b5a34a46301c4d5ba1e40ba79651e8e341c5"
+    "sha256": "fbea214bef8b4152a8e8e0127be7d3e2e797b84f2e3a8dc00da866aecf82fec3"
   },
   {
     "path": "Data/Bases/bow.lua",
@@ -1055,6 +1075,11 @@
     "sha256": "fc90d81366726cf7f54e955ac8532dd2d28ffa06d1726e1d9cb30ea41c732157"
   },
   {
+    "path": "Data/CharmEmpowerments.lua",
+    "source": "src/Data/CharmEmpowerments.lua",
+    "sha256": "885805cc2d60b208aa643fc7bf3366f9642f47165191b59e8a7a6c24068f2026"
+  },
+  {
     "path": "Data/ClusterJewels.lua",
     "source": "src/Data/ClusterJewels.lua",
     "sha256": "2f9ffd2aaf71817badf1c636006bd0939783ff8a961911795752a96025bfd610"
@@ -1067,22 +1092,22 @@
   {
     "path": "Data/CurrencyNames.lua",
     "source": "src/Data/CurrencyNames.lua",
-    "sha256": "87b83d80ea1288559d018d541a128e92ad569be62b5e7f98d72f51ce7b106117"
+    "sha256": "cce602031dbba9cdf56dd82efe49d329f4f5d346a5022da42e96b707a68c8728"
   },
   {
     "path": "Data/Essence.lua",
     "source": "src/Data/Essence.lua",
-    "sha256": "12304613a391f6c63db2fed0cf6fe2ba7d2cf35c9b877af46a31d05f53fb2138"
+    "sha256": "2b7042ffe24cf53f35033355e50ffedd336389f0efa4f37861d85c3517402412"
   },
   {
     "path": "Data/FlavourText.lua",
     "source": "src/Data/FlavourText.lua",
-    "sha256": "3e15f348425692646f7ec1868cabe0eec8ad64ac44a732cecb516d752d06fc74"
+    "sha256": "d7b5f878e25b9dfed00b80cb34871c7e101e0a068f52d3c38356da86e27d072e"
   },
   {
     "path": "Data/Gems.lua",
     "source": "src/Data/Gems.lua",
-    "sha256": "cef66300dba42386e0f488332da3cd930d9674b02c8370e7ee8b7e31f124bbfd"
+    "sha256": "1590d3c17202349916df0c112ff1b9eb67a1759b854f39d4dc3bf5112f37292e"
   },
   {
     "path": "Data/Global.lua",
@@ -1092,7 +1117,7 @@
   {
     "path": "Data/InventorySlots.lua",
     "source": "src/Data/InventorySlots.lua",
-    "sha256": "0eb01cba23b9e0d97bf25a08bf319e56b66ccf0f535d0f6f4cd4ed0f30dbf251"
+    "sha256": "4be1f3ecf2425b6d1d591678980cc150e3dd83aa72876a51eb2e582975e1efbd"
   },
   {
     "path": "Data/LegacyBaseNames026.lua",
@@ -1177,12 +1202,12 @@
   {
     "path": "Data/Locale/tree_1_0_ru.lua",
     "source": "src/Data/Locale/tree_1_0_ru.lua",
-    "sha256": "206bf557540ed775c96ee6abccd2bcbcae83f760305138f7ab1e0872582543d4"
+    "sha256": "85022dbfd4a59fb85ae404e09e098ec483e1bfbdd079b8d3e4713c56a3f110bc"
   },
   {
     "path": "Data/Minions.lua",
     "source": "src/Data/Minions.lua",
-    "sha256": "b618828f16e29984f56b6e3353c232a2a723cf2ae24386256d7cb0b97ea33ea6"
+    "sha256": "0f98ca87266c97a596a0046d0045f9d9b8f51200a4176af00b9906e1cf2cbf7f"
   },
   {
     "path": "Data/Misc.lua",
@@ -1192,12 +1217,17 @@
   {
     "path": "Data/ModAssassinCoin.lua",
     "source": "src/Data/ModAssassinCoin.lua",
-    "sha256": "7f6217141697305e65efbbfcee9d56e77e3b7cfe395fb91ac8795b17e3733f1d"
+    "sha256": "2bd727c41762b2769759942961d87bdcfb198812205d1b330f8eca1810057be6"
+  },
+  {
+    "path": "Data/ModBloodmarked.lua",
+    "source": "src/Data/ModBloodmarked.lua",
+    "sha256": "61d341e27823f237cf2a68857a0421f4ed1cf2c8bc7b1e2ff8f948a2830eb4d9"
   },
   {
     "path": "Data/ModCache.lua",
     "source": "src/Data/ModCache.lua",
-    "sha256": "24dcf0125d7f661e597de484bf531727a19f5f8777d31bf20cb0fd2674f01e9d"
+    "sha256": "09e28318f64d488a60ebe3ab899f9b9a0a18d497bca924f5dd5b4260a10d03fe"
   },
   {
     "path": "Data/ModCharm.lua",
@@ -1207,7 +1237,7 @@
   {
     "path": "Data/ModCorrupted.lua",
     "source": "src/Data/ModCorrupted.lua",
-    "sha256": "3f0e386a8bd24a1be86457931fc9af2ff81aa138a7aa55fb13f652c26105a851"
+    "sha256": "95070cda484875bf30bfd17d9499cea35fb7878690b8347629a6704f834b3931"
   },
   {
     "path": "Data/ModFlask.lua",
@@ -1222,17 +1252,17 @@
   {
     "path": "Data/ModItem.lua",
     "source": "src/Data/ModItem.lua",
-    "sha256": "c21c529e34511027bf31c2adee1752eee8ab4b3eb0a1608ee575084031bce72c"
+    "sha256": "6d765e23fd7da3b2731c809bfecb1e0ab9af0eb17d6ed855708580a50b2c31a0"
   },
   {
     "path": "Data/ModItemExclusive.lua",
     "source": "src/Data/ModItemExclusive.lua",
-    "sha256": "fed18bb7ae27c347b484bdbabdb4cf0b784b63bcb5eda47dee88b05596a21753"
+    "sha256": "59117835fea5a6c9fa59d8a568fd1b076b81ec6d60979ee60140e0b1eb017314"
   },
   {
     "path": "Data/ModJewel.lua",
     "source": "src/Data/ModJewel.lua",
-    "sha256": "a2f20e13664212bb60129c8d5e8c4383dc2e2084049697a38dffb6a6cb0f8764"
+    "sha256": "a1e5dd7b211da12259fb9d874c44bd3d33d6f6bede06e8c81c44a2deb350e3ba"
   },
   {
     "path": "Data/ModMap.lua",
@@ -1242,17 +1272,17 @@
   {
     "path": "Data/ModRunes.lua",
     "source": "src/Data/ModRunes.lua",
-    "sha256": "fe76a92022c678e75fd1f66ebab123e4d3530e7e6149979aa4fb9779be2ad20d"
+    "sha256": "c2fbdc6624b05cbcf24fca35c8304fbdd1deae628c20f654a00dca39117774ab"
   },
   {
     "path": "Data/ModScalability.lua",
     "source": "src/Data/ModScalability.lua",
-    "sha256": "929915e143361b630e0f870b8ad21b5b8c9110f69d73b7822e3ce076ed317be3"
+    "sha256": "a352a639a7995a22a24a039353d2cb785dace2faf63e026f1d169c879b94eaea"
   },
   {
     "path": "Data/ModVeiled.lua",
     "source": "src/Data/ModVeiled.lua",
-    "sha256": "fbab1e30265373263e646f993c65ebd5e221dc51140add5291ea6b8e69309ded"
+    "sha256": "bdbbb9e173596631e46bf04e96825129a9201069a1ebc2d1257af520451743f6"
   },
   {
     "path": "Data/Pantheons.lua",
@@ -1267,12 +1297,7 @@
   {
     "path": "Data/QueryMods.lua",
     "source": "src/Data/QueryMods.lua",
-    "sha256": "5ab83c80046bec685ea3e0f0772b4186336737440a7039fbe4af3c191f67a2ef"
-  },
-  {
-    "path": "Data/QuestRewards.lua",
-    "source": "src/Data/QuestRewards.lua",
-    "sha256": "66429f8ef76747aecf0a449dc898fc749a499f066711b08a4e5cd7a6690b35af"
+    "sha256": "d9a63b286d2e4e3d378b137c7810316f1d575bca91d93a6f9cd408ad6e939259"
   },
   {
     "path": "Data/Rares.lua",
@@ -1287,7 +1312,7 @@
   {
     "path": "Data/SkillStatMap.lua",
     "source": "src/Data/SkillStatMap.lua",
-    "sha256": "3dba2df485462bf4dab043e7e5cd21e8ebfebbfa7e7e28941f4dc3ee75d9361c"
+    "sha256": "b31c71e14748d8f97faaa5642d92ba89454fcfe1b1d5e68508bd0c84d6c82de5"
   },
   {
     "path": "Data/Skills/SkillAssets.lua",
@@ -1297,17 +1322,17 @@
   {
     "path": "Data/Skills/act_dex.lua",
     "source": "src/Data/Skills/act_dex.lua",
-    "sha256": "65efca45a7a1030f16af7ba4d9d45559d65fa3cb786111293857e0d026aa9eb5"
+    "sha256": "d714a89cfb033ea88f26d4c6538620b8d8a8831361b46a6cd70f5b0342e0f109"
   },
   {
     "path": "Data/Skills/act_int.lua",
     "source": "src/Data/Skills/act_int.lua",
-    "sha256": "2c84902938f22f6b5953549665d560bbf0e055676834e5d8cec7ebd6e8d963af"
+    "sha256": "79eafafa4a428e2904f36834209d3fde3bd80fd6788b50d2f377948dbd9c6b93"
   },
   {
     "path": "Data/Skills/act_str.lua",
     "source": "src/Data/Skills/act_str.lua",
-    "sha256": "87675c34337ad02c4e5962a030d843bf879f1cc7ce2b216ced73038030920072"
+    "sha256": "5a5e285f010913eb12b4df7e6403f453deb2b7c840e88a4b125c08407dfb2796"
   },
   {
     "path": "Data/Skills/gem-backgrounds_700_372_BC7.dds.zst",
@@ -1342,37 +1367,37 @@
   {
     "path": "Data/Skills/minion.lua",
     "source": "src/Data/Skills/minion.lua",
-    "sha256": "182c8f600a936b54475940b4621d59cdf27bd4b20cc19c9751a1ce51600e0c0b"
+    "sha256": "b67c1682a8ed1171a442ebb0177ab9b6f9274cc7c76110b0216fd41c8cf16ecf"
   },
   {
     "path": "Data/Skills/other.lua",
     "source": "src/Data/Skills/other.lua",
-    "sha256": "4be3e149b60cf2c2c9aeb30bcd382b3c6e9aa46fd7c8847fec30491561cdff3f"
+    "sha256": "7a48c2cc23ad21934fa21d2c94a3ec55b8f6efa938d66e52a8db32345108f306"
   },
   {
     "path": "Data/Skills/spectre.lua",
     "source": "src/Data/Skills/spectre.lua",
-    "sha256": "c85aadc94ccabe2e6f70fa197c18a4fbcfdd25f48b77419b60efcd8c14215425"
+    "sha256": "740feeb9bba9df5ae10df50bd63c4a0be4ae38316d80494553117d7666595746"
   },
   {
     "path": "Data/Skills/sup_dex.lua",
     "source": "src/Data/Skills/sup_dex.lua",
-    "sha256": "8b6832ea25e2e57ba3db84b2cf75935dc4c2d4f4c4a48f9e86114b98ee24774c"
+    "sha256": "32605cf525f457e45db6122753140d601c02b8b960852acc6e49449055fcf9ff"
   },
   {
     "path": "Data/Skills/sup_int.lua",
     "source": "src/Data/Skills/sup_int.lua",
-    "sha256": "32e350855cfb7597af9384eacfa717defc773e322194f754104f4610f5d42b00"
+    "sha256": "431c36a2dcd77e64dde135a1f2134d6e81b74e7e16943b91797cc0e0314d508d"
   },
   {
     "path": "Data/Skills/sup_str.lua",
     "source": "src/Data/Skills/sup_str.lua",
-    "sha256": "93d2c7313582d489b45d5d619cac112ced881f34152da5372336eb311525a912"
+    "sha256": "157bd5f43e65b5c438a98082a9cc24b8d1e62c57f6aff6344096f8709539959b"
   },
   {
     "path": "Data/Spectres.lua",
     "source": "src/Data/Spectres.lua",
-    "sha256": "8dd1a62497c8417066b4b77f5eaf131f27d26f789d8d2f564f77ae808dc0c7fb"
+    "sha256": "be75663c4a079c3ce4f6c1c090c4b4084945b78c50cf66e7e9fe9386100294bb"
   },
   {
     "path": "Data/StatDescriptions/Specific_Skill_Stat_Descriptions/abyssal_living_bomb.lua",
@@ -2862,7 +2887,7 @@
   {
     "path": "Data/StatDescriptions/Specific_Skill_Stat_Descriptions/eviscerate.lua",
     "source": "src/Data/StatDescriptions/Specific_Skill_Stat_Descriptions/eviscerate.lua",
-    "sha256": "2517a6b58841e60a4df942042ae959d217e7981ce87863b26f83ce1eb4607012"
+    "sha256": "6a9cc05f5a5383749a0af016ea147b141b7f6d1ba2a69d1bc48ef3969c1b4cf5"
   },
   {
     "path": "Data/StatDescriptions/Specific_Skill_Stat_Descriptions/exploding_poison_toad.lua",
@@ -3812,7 +3837,7 @@
   {
     "path": "Data/StatDescriptions/Specific_Skill_Stat_Descriptions/kinetic_overload.lua",
     "source": "src/Data/StatDescriptions/Specific_Skill_Stat_Descriptions/kinetic_overload.lua",
-    "sha256": "1ba9fb6a024015b097ba4ac281dae856d2a27380f5c6a6c3745ccbd223d2ed3a"
+    "sha256": "898e11878fb89ac7f678d609e99d3a4ad5f15651e831419f7d086781dfb19f2b"
   },
   {
     "path": "Data/StatDescriptions/Specific_Skill_Stat_Descriptions/knockback_wave.lua",
@@ -6502,7 +6527,7 @@
   {
     "path": "Data/StatDescriptions/gem_stat_descriptions.lua",
     "source": "src/Data/StatDescriptions/gem_stat_descriptions.lua",
-    "sha256": "4e54e18b0a62ce871edae193b60278f16ffd2adbf598a0e6b88535b2ccc180d8"
+    "sha256": "578a1737098a9aaa5907b621941685abcbae475a8528780bc7615e0776e5fa19"
   },
   {
     "path": "Data/StatDescriptions/meta_gem_stat_descriptions.lua",
@@ -6522,17 +6547,17 @@
   {
     "path": "Data/StatDescriptions/passive_skill_stat_descriptions.lua",
     "source": "src/Data/StatDescriptions/passive_skill_stat_descriptions.lua",
-    "sha256": "fcb30bc82e3634e247749e9c29ef114a2384330dff30e04bccce553e1b9bab9c"
+    "sha256": "6c606c67f27855b69c8ee6ddce6a57d22d42100f36c3fd1e47eb39df4dc04643"
   },
   {
     "path": "Data/StatDescriptions/skill_stat_descriptions.lua",
     "source": "src/Data/StatDescriptions/skill_stat_descriptions.lua",
-    "sha256": "cd66f2578db74059b513208b4229dafdcce3dce86d5c02161362872337d9ab55"
+    "sha256": "bc5db8cb4c0ac1ca63b0939cd4097af6ed47ff7130d7c0b91f13b6e672e8ff09"
   },
   {
     "path": "Data/StatDescriptions/stat_descriptions.lua",
     "source": "src/Data/StatDescriptions/stat_descriptions.lua",
-    "sha256": "8b7f8153c5a62ab415156e9d3baa06f858e46e012d4fb946571845b645ec36cf"
+    "sha256": "e9ff859f941dfd25e6cc6f8c60a42a47b9cf207f00b19d28ad4fddade6eb9ce1"
   },
   {
     "path": "Data/StatDescriptions/utility_flask_buff_stat_descriptions.lua",
@@ -6540,9 +6565,14 @@
     "sha256": "a4b84012d087e9d22eb06ac05c028d2035a82b647420799ae54d39b24e832f6a"
   },
   {
+    "path": "Data/StatLookups.lua",
+    "source": "src/Data/StatLookups.lua",
+    "sha256": "24ac39a16a7e46c9fc2673f855c470fb9089ee76cf64bd920645cbb3d77048ce"
+  },
+  {
     "path": "Data/TimelessJewelData/LegionPassives.lua",
     "source": "src/Data/TimelessJewelData/LegionPassives.lua",
-    "sha256": "34f21ea667ec7d7a9de59a658263020fb51882ff538e61fba50ce3df97ed693a"
+    "sha256": "756fac61e08d44782520baf364164a248f3c911c31bf3193dd56259d7b6df16f"
   },
   {
     "path": "Data/TimelessJewelData/LegionTradeIds.lua",
@@ -6557,12 +6587,12 @@
   {
     "path": "Data/TradeSiteStats.lua",
     "source": "src/Data/TradeSiteStats.lua",
-    "sha256": "e332b70a2c707c60bc67f34993861dae4f9978638801c7043ad623da89af4f00"
+    "sha256": "3e9de496002a982f303deed54c8b81dfff1e8f20e5989a9bf991856e7de1cf94"
   },
   {
     "path": "Data/Uniques/Special/Generated.lua",
     "source": "src/Data/Uniques/Special/Generated.lua",
-    "sha256": "6ef7d59d260b876533073870846d5aaac0e870709b7ad1e787507c9a405bf03e"
+    "sha256": "2230a42876210f933b95450cad828b9041aa781e97fdd08c1d5ec19725afe67b"
   },
   {
     "path": "Data/Uniques/Special/New.lua",
@@ -6577,7 +6607,7 @@
   {
     "path": "Data/Uniques/amulet.lua",
     "source": "src/Data/Uniques/amulet.lua",
-    "sha256": "7569c328cecf1202477cdc4158a42fa1337126c0732bf1267ec1f553e264453d"
+    "sha256": "af6e90d7b903d8ecaf765335bd57eadbbe867649872adf613d6070ca9af1429e"
   },
   {
     "path": "Data/Uniques/axe.lua",
@@ -6587,22 +6617,22 @@
   {
     "path": "Data/Uniques/belt.lua",
     "source": "src/Data/Uniques/belt.lua",
-    "sha256": "8a020f1deeb2b6cca5541d7f09da5f7fc3e4ace624c05587e21dfb7f070fd7f1"
+    "sha256": "8f89abd442ea9b212852ced693e622c5d3b3b12ae43e4f0d18dfb1bdd6e638d3"
   },
   {
     "path": "Data/Uniques/body.lua",
     "source": "src/Data/Uniques/body.lua",
-    "sha256": "0b730b296646a21a89e3815c9a66c538865bad1c8c4b03813a1eba2cd0ea96d1"
+    "sha256": "0b39804b83d9b7850e1a0acdfa567b4de8de25dee490d5a37473f3b02ec35290"
   },
   {
     "path": "Data/Uniques/boots.lua",
     "source": "src/Data/Uniques/boots.lua",
-    "sha256": "7278dbdc7673ed30a533b6940b1624f6ecd6b801392e26cee0f696caf36f6f9b"
+    "sha256": "b7f632c7a1d4cd17dad25bfb2ae503032e55eae4da6fa05f0fb9882cf662f597"
   },
   {
     "path": "Data/Uniques/bow.lua",
     "source": "src/Data/Uniques/bow.lua",
-    "sha256": "dec585c92631da99f86396de659b568584849b1ef8924d4b48214699ab4ac02e"
+    "sha256": "d0ddddb90bce845271dabacfbfbe65789add7466098c400aef855c1228fef494"
   },
   {
     "path": "Data/Uniques/claw.lua",
@@ -6617,12 +6647,12 @@
   {
     "path": "Data/Uniques/crossbow.lua",
     "source": "src/Data/Uniques/crossbow.lua",
-    "sha256": "bf3733d431bd0162ce821b9d078a85cb9787b0064facd79a9b59d6f4f3282373"
+    "sha256": "5979c6c9f503cd2e6ea9ed5ed0b33a8ee6c5e6837c480c83726ff9392c1cea1d"
   },
   {
     "path": "Data/Uniques/dagger.lua",
     "source": "src/Data/Uniques/dagger.lua",
-    "sha256": "85d561ff65fe805248834fdc9dc961e41ca02294f6a5f50dfb5a0a88985d6e9c"
+    "sha256": "4c9c666b123067f8cb8aa0341d4834982f8263d5010aa39083247ea73b78bb41"
   },
   {
     "path": "Data/Uniques/fishing.lua",
@@ -6637,22 +6667,22 @@
   {
     "path": "Data/Uniques/flask.lua",
     "source": "src/Data/Uniques/flask.lua",
-    "sha256": "bf2ebe8192066c443c47220ffcba7d19c233df6501b8627df0eb0fac2c2a8399"
+    "sha256": "7afa399588ab69f879ab1464010acf2c5e0a0c7a55f1764c7ea117b5bb4aefc1"
   },
   {
     "path": "Data/Uniques/focus.lua",
     "source": "src/Data/Uniques/focus.lua",
-    "sha256": "b2a8fc1aff225a5cbfd8191864f1abcaeff9fb5df511bf48004cb99eb6d9b160"
+    "sha256": "ed46fdae5c1a0ec86107bc0b6017f357466181f106b1d75edf74ffb9c3a42955"
   },
   {
     "path": "Data/Uniques/gloves.lua",
     "source": "src/Data/Uniques/gloves.lua",
-    "sha256": "32fc44ffaeed5e81f19818e5045fa877a492d882ca6613bda441aba8bac722b6"
+    "sha256": "d04cc5c72c40cfb441f76dd6e3287362a376812d7301a13014e40e180207493f"
   },
   {
     "path": "Data/Uniques/helmet.lua",
     "source": "src/Data/Uniques/helmet.lua",
-    "sha256": "bbeaf4eadc48ab555354141e0c9081cb2ad0dcef70cfe2a0d2e56e9b88a2092f"
+    "sha256": "1e24b4a7d5a0679773accb501fba283519715c1ebb5fa79ce8e90ff3d0ef899f"
   },
   {
     "path": "Data/Uniques/incursionlimb.lua",
@@ -6662,32 +6692,32 @@
   {
     "path": "Data/Uniques/jewel.lua",
     "source": "src/Data/Uniques/jewel.lua",
-    "sha256": "1c0639d2fa842aba895c85b0de076ceda66a4aa5957d2957354a07dc02fea4a2"
+    "sha256": "04ced43c6f934555aaa62f13b592ed6aa6e1c95659adfad01e2451552a4eaa83"
   },
   {
     "path": "Data/Uniques/mace.lua",
     "source": "src/Data/Uniques/mace.lua",
-    "sha256": "291db1571d5a3aff1eb6a983d39526a397086291fa05423a5b38e2f9db265e6c"
+    "sha256": "a6bddc2968a07669d116bd04401f4c78031bb617f91b36610fff8b2a0210090a"
   },
   {
     "path": "Data/Uniques/quiver.lua",
     "source": "src/Data/Uniques/quiver.lua",
-    "sha256": "546ab6f1a255c4396ca1e8d047cf77eb61df7fa23d050def83040d66ee288aac"
+    "sha256": "13c54262b37ea78aaa88735697bdf24d7dc5ffa0f4d9ccd4780c00a9af3a3092"
   },
   {
     "path": "Data/Uniques/ring.lua",
     "source": "src/Data/Uniques/ring.lua",
-    "sha256": "ae3ab76d63ada4fd33025f0179343095b85232e46cc4db5aa4dbfbc5b4e47ca8"
+    "sha256": "6dbccb067543d42cf9db1053913dcb0edb8322941b4e1ac81c9a085008a6546a"
   },
   {
     "path": "Data/Uniques/sceptre.lua",
     "source": "src/Data/Uniques/sceptre.lua",
-    "sha256": "1c87c462cb6371be598dff5137e6c97e36c95f5aa8cc075c61d002255855a369"
+    "sha256": "ef4e00df5ab5024b7e57516228080ab5efd2eea17a6e5f925608e56a826d40a5"
   },
   {
     "path": "Data/Uniques/shield.lua",
     "source": "src/Data/Uniques/shield.lua",
-    "sha256": "16273c09ad9d48f484668afd8f09e0adffcb13234d57f20f943a80428661753b"
+    "sha256": "624ff7cf75ce01c2b15a117adf8621af177fea8556ac20de52d4375bc7e66749"
   },
   {
     "path": "Data/Uniques/soulcore.lua",
@@ -6697,22 +6727,22 @@
   {
     "path": "Data/Uniques/spear.lua",
     "source": "src/Data/Uniques/spear.lua",
-    "sha256": "faa2fd717072c6a194cf1a213a67ab78ec78f1d537a7f16915cf1de778bfe262"
+    "sha256": "d6b4efa7ab47e37a56bd044ccb5572a945ee849d28947cacfb08321b33b77ab6"
   },
   {
     "path": "Data/Uniques/staff.lua",
     "source": "src/Data/Uniques/staff.lua",
-    "sha256": "4907141c733813e01d0dd74e8aea06a7f4a42daa65521438cedad519cc8ddb16"
+    "sha256": "61c4a227f70f0e593337bd4cd7533664d0bca742c47947c473b8df938c303db9"
   },
   {
     "path": "Data/Uniques/sword.lua",
     "source": "src/Data/Uniques/sword.lua",
-    "sha256": "dd81a9410b042301d1b1d875ae7aecf94a74ba4203903d03ac1ef194c84f859b"
+    "sha256": "120f2f4479819719a0c903d154a3a089a8064dcc67c64a1ff347a304b6460ca1"
   },
   {
     "path": "Data/Uniques/talisman.lua",
     "source": "src/Data/Uniques/talisman.lua",
-    "sha256": "6ede303b3b3df3766ab30e4fb0857b5c7487e45b7992c17574df996b6db272b9"
+    "sha256": "5d6e577e9161adbb1c6edf1b39d50f44e6b2211345e7bf13e8b20b81d847873c"
   },
   {
     "path": "Data/Uniques/tincture.lua",
@@ -6727,17 +6757,17 @@
   {
     "path": "Data/Uniques/wand.lua",
     "source": "src/Data/Uniques/wand.lua",
-    "sha256": "21dab9fea748bf3ba6c29b45de9dd51fd3db5a32987e7e385b728d44ea472cbb"
+    "sha256": "1a0ec034f91eda195fb30a0749d4d24111b0292995bec19c1f2229b95c1b15de"
   },
   {
     "path": "Data/VerisiumCrafts.lua",
     "source": "src/Data/VerisiumCrafts.lua",
-    "sha256": "51316c68ca2848cde863f44f808aefd82ec7d4b549cdb40fb989cf5a526a03a6"
+    "sha256": "975ca1979fcb7a85f433f21ac2452827a2c6c5e45030ad92f579c6108b7af283"
   },
   {
     "path": "Data/WorldAreas.lua",
     "source": "src/Data/WorldAreas.lua",
-    "sha256": "3450c9cf69cc9208f2c02d543af076a9aabaa562c8fbd5c74fc89c8d9cff50a6"
+    "sha256": "534177106bc7d160c9e749a2ff418536ca57be8ed4732a4e768d592f8ee3a019"
   },
   {
     "path": "Export/Bases/Rares.txt",
@@ -6912,7 +6942,7 @@
   {
     "path": "Export/Classes/GGPKData.lua",
     "source": "src/Export/Classes/GGPKData.lua",
-    "sha256": "8fa9fca62b20926d2f10cf17fd3c380fad10fbfdf55b6adfffa99014f4726827"
+    "sha256": "860d0342eb3e2b9daf39f09607e6e5f17bed2758540d651bc5ce3894ceb5f221"
   },
   {
     "path": "Export/Classes/GGPKSourceListControl.lua",
@@ -6952,17 +6982,17 @@
   {
     "path": "Export/Main.lua",
     "source": "src/Export/Main.lua",
-    "sha256": "2740b0720dc8829041a2b6f140dd5620655b593fb1bc0a90556aeb35f19909c2"
+    "sha256": "77f8f9e49ee9569d0e44ea17c6d4f248db73ee905860fd6547fb0abff0b3a661"
   },
   {
     "path": "Export/Minions/Minions.txt",
     "source": "src/Export/Minions/Minions.txt",
-    "sha256": "94e750064c9916c7fcba3f7de3135d8913fd8aa3e22b0dbe1af8abbc91a5757a"
+    "sha256": "c0008aed056641f301bbe2522df271c4cd018342f315fbd26dedfba125789d05"
   },
   {
     "path": "Export/Minions/SpectreList.txt",
     "source": "src/Export/Minions/SpectreList.txt",
-    "sha256": "1ada6663172f1cc4701d913f84b132f262e5c58653c0d017d78405d189670f55"
+    "sha256": "7b9c5275998359cbeb53d9fcc37d5a5e87aad1a59df57f427d77082d259f4df2"
   },
   {
     "path": "Export/Minions/Spectres.txt",
@@ -7007,7 +7037,7 @@
   {
     "path": "Export/Scripts/buildplanner.lua",
     "source": "src/Export/Scripts/buildplanner.lua",
-    "sha256": "d051c2b04d5f47252f100233dfd93f4035157a6862dbd777e2f2d9c0c16b7edb"
+    "sha256": "bd7deeb9ffd4db329d2993f5dbc1177c0b7e29b14f5f556443d70af52e156a85"
   },
   {
     "path": "Export/Scripts/costs.lua",
@@ -7042,7 +7072,7 @@
   {
     "path": "Export/Scripts/miscdata.lua",
     "source": "src/Export/Scripts/miscdata.lua",
-    "sha256": "152372ce40a6f33d633ea8fb650be14422c29557709ba9b113c30e5436837891"
+    "sha256": "20c8e55305f18613d7737263f84daaeee5600ddd80cd2f85e3f473b9002fa84b"
   },
   {
     "path": "Export/Scripts/modScalability.lua",
@@ -7052,7 +7082,7 @@
   {
     "path": "Export/Scripts/mods.lua",
     "source": "src/Export/Scripts/mods.lua",
-    "sha256": "2fde915af124db1fc6b94c4d8bb9ec458b3e253b806bba2922414ae852cc6a0f"
+    "sha256": "549dcd08a163e886ad27caef836dff92b61d5e8709ff564e7e10a84004f720ba"
   },
   {
     "path": "Export/Scripts/pantheons.lua",
@@ -7062,22 +7092,22 @@
   {
     "path": "Export/Scripts/passivetree.lua",
     "source": "src/Export/Scripts/passivetree.lua",
-    "sha256": "396dd407b9f098f6ecb983812a1f219bea5baafdd98a88ba3afde724377d24ab"
+    "sha256": "b87898baa2fac412c270596b2bbd96cfe12f6bc534ae71f71d6ae553a5b527d8"
   },
   {
     "path": "Export/Scripts/passivetree_ggg.lua",
     "source": "src/Export/Scripts/passivetree_ggg.lua",
-    "sha256": "9786e97d1f4b9478f8a0d382c6e64a0e608a0151e897075f3ad05eb7ff611537"
+    "sha256": "5f1e8007cbfbb495ccc01f8cd3d142734aee254fe7624d5b1a658f036a0e9725"
   },
   {
     "path": "Export/Scripts/skillGemList.lua",
     "source": "src/Export/Scripts/skillGemList.lua",
-    "sha256": "32eea0455ba81d93275dded1697d410ce9e1da21636b5bd620d6479eb1fffbbf"
+    "sha256": "a6f06ea33e49fc2f9ff56d866839bea360ddfaeda1a4d8434a86dd4f2351a314"
   },
   {
     "path": "Export/Scripts/skills.lua",
     "source": "src/Export/Scripts/skills.lua",
-    "sha256": "6571776ff27c34d48af8e2376747849665442fa5e724bbab1f33efd66dac535a"
+    "sha256": "9772d8f43c1eaf7f267037ddd5af33e2c6b73e893e2d0b9b96fb9cb3db4aa7a1"
   },
   {
     "path": "Export/Scripts/soulcores.lua",
@@ -7095,6 +7125,11 @@
     "sha256": "6fac942b680499ece12be3f04992b5101b4dec50b2facc19e664faa66a38f449"
   },
   {
+    "path": "Export/Scripts/statLookups.lua",
+    "source": "src/Export/Scripts/statLookups.lua",
+    "sha256": "83960c30052d88a6738e1dbcc06b141965c441b9411505b75ad79f7e183df68d"
+  },
+  {
     "path": "Export/Scripts/statdesc.lua",
     "source": "src/Export/Scripts/statdesc.lua",
     "sha256": "12f295df1b697ab4ef4ea169cf7203409a395746c64c2191e890625531e5374c"
@@ -7102,7 +7137,7 @@
   {
     "path": "Export/Scripts/uModsToText.lua",
     "source": "src/Export/Scripts/uModsToText.lua",
-    "sha256": "e26b69f3c324c1a77f0a67ffaac84def8c15a319264fb25c9de3e1b710d4630f"
+    "sha256": "4ef30ff1cf99e157e31660e4eb2379d0e033b51fdb542420cee4dee307c9c66d"
   },
   {
     "path": "Export/Scripts/worldAreas.lua",
@@ -7112,27 +7147,27 @@
   {
     "path": "Export/Skills/SkillGems.txt",
     "source": "src/Export/Skills/SkillGems.txt",
-    "sha256": "1fa5b0e502b02efce7b05a9cb174e76b497069354369c0e2fdcb66fd2b7c156c"
+    "sha256": "1bf8fbdacf4c194805f4d7d5d09180c3235798381858772d5764d81c8162bb06"
   },
   {
     "path": "Export/Skills/SkillGemsExport.txt",
     "source": "src/Export/Skills/SkillGemsExport.txt",
-    "sha256": "39aefe6c5af52754c02b28a47e2a52834fd1929af873db709ab1ea8050f13864"
+    "sha256": "9b5ac2e3d44c8b6fdc2b150b412c5a0ec266d4e1a9fcad3beb737a670969cc2a"
   },
   {
     "path": "Export/Skills/act_dex.txt",
     "source": "src/Export/Skills/act_dex.txt",
-    "sha256": "540430b25e341ce9cbdb411a0ef88f360750617f7667446ae504f1d49d8feb2a"
+    "sha256": "ff8eeb753b81b3dfd8a4f4c02ef052dc9294129e7f9072debe667fe0862b926a"
   },
   {
     "path": "Export/Skills/act_int.txt",
     "source": "src/Export/Skills/act_int.txt",
-    "sha256": "a417a4d47ada393792821e82c9fbd6f9554ec6a996937d2675165481ab0cd0db"
+    "sha256": "8933a9efc349b3756fa4c31e32c822c29c47ed8f07b94874206657bda4d3e039"
   },
   {
     "path": "Export/Skills/act_str.txt",
     "source": "src/Export/Skills/act_str.txt",
-    "sha256": "b2f17da176ae267ee5145ba463cbae0fae156b69929504cb30664d7b462c25ed"
+    "sha256": "2b5953b7130c809889b357b01aa7a7ddbc51b6e32b2371b35b7fd2750184b924"
   },
   {
     "path": "Export/Skills/glove.txt",
@@ -7142,32 +7177,32 @@
   {
     "path": "Export/Skills/minion.txt",
     "source": "src/Export/Skills/minion.txt",
-    "sha256": "3c1580160b42f9ca076f4b6a2d83f68523c76b13cefc35adf486d0a0ce310d85"
+    "sha256": "844314759006267ff99a4152b4e2ce669aa59a90de4250cb2db66c9a3962a41e"
   },
   {
     "path": "Export/Skills/other.txt",
     "source": "src/Export/Skills/other.txt",
-    "sha256": "f1382e30875600e4b47cca1ffb7ec6d5180998b9d0107f0fd02589b84ac868bc"
+    "sha256": "762f39f1e411cb7f2b630081067d31e7acb8207006a8f71066cc59e6706eb2fc"
   },
   {
     "path": "Export/Skills/spectre.txt",
     "source": "src/Export/Skills/spectre.txt",
-    "sha256": "cdd7ed9e9a7b5816fa54bb1c9dfb9296fe490574d00b977ca9eed77d3021ffc4"
+    "sha256": "3c77742d3a3216448878125a87a503c56e313ab567878a3586bcf95feceba287"
   },
   {
     "path": "Export/Skills/sup_dex.txt",
     "source": "src/Export/Skills/sup_dex.txt",
-    "sha256": "a569561c27460c287cbb88cb3c9cf25de83a412dba5e128bf14d8d3a2f191bf7"
+    "sha256": "58e9020c484c21da394746b9cc98a212bddf8b78d0209374f236328ae6e3aa11"
   },
   {
     "path": "Export/Skills/sup_int.txt",
     "source": "src/Export/Skills/sup_int.txt",
-    "sha256": "b880c4f30c99c020643d53e72ae67b2cbdac7c87b0e537dcc1401fe53d2139f7"
+    "sha256": "6573df4135dcf1096891c487580894ae4c5f76e45caec050a1c6a489ab8c8d6f"
   },
   {
     "path": "Export/Skills/sup_str.txt",
     "source": "src/Export/Skills/sup_str.txt",
-    "sha256": "c0ff0048e3e32a9c9d9397e1dc6f829a5b8a8e75a37a44d2006cc267400a160d"
+    "sha256": "12c5f27e93a6a29cfe139f58ca22cc26bd7e3a67843d59d937d67d53ac7fb1b2"
   },
   {
     "path": "Export/Tree/gimpbatch/combine_images.scm",
@@ -7192,7 +7227,7 @@
   {
     "path": "Export/Uniques/amulet.lua",
     "source": "src/Export/Uniques/amulet.lua",
-    "sha256": "eeb8ed42bd2ae24d428037f70266f2d889a65f550b9ad0403b9b3aa00e2023d6"
+    "sha256": "8018e7c2db89d0112fad2eb0bb04c17e5ae9539bdd4bc9da088906e1773dd9e6"
   },
   {
     "path": "Export/Uniques/axe.lua",
@@ -7202,22 +7237,22 @@
   {
     "path": "Export/Uniques/belt.lua",
     "source": "src/Export/Uniques/belt.lua",
-    "sha256": "4319b92f91fc40b9f168c8fc83002a3e1a7f1e033568c1611ed1556b509bbe90"
+    "sha256": "c8416b9db8f0426d0be5d87a9e8cdae8fdd838e95b602ebf7828770911c8a21b"
   },
   {
     "path": "Export/Uniques/body.lua",
     "source": "src/Export/Uniques/body.lua",
-    "sha256": "0c2a628a7fdf1df7a488a2698be918bf704afeb1791c138e376e5eb9401ca5f9"
+    "sha256": "4b88c7d649b487fd70e7472ffe77998fa8b7721b8fb800cfb356e822ff0ed0a9"
   },
   {
     "path": "Export/Uniques/boots.lua",
     "source": "src/Export/Uniques/boots.lua",
-    "sha256": "00d9f1215d5d3f8fb5bc02d4bec7ec6783bfc0aa291c94a53d179f30771c0142"
+    "sha256": "fcd8080981f022a9a7e29ddd65885620b6fa2fd9f50fde23948381a674300c03"
   },
   {
     "path": "Export/Uniques/bow.lua",
     "source": "src/Export/Uniques/bow.lua",
-    "sha256": "c18843fa423a0bc2cb31f02ab424579f25c8e91fff50598ce299f974ccac79f3"
+    "sha256": "f2117d17fb01ec64c75476e338e36489cf4d6fd5e61bb4a499e78790565ea32c"
   },
   {
     "path": "Export/Uniques/claw.lua",
@@ -7232,12 +7267,12 @@
   {
     "path": "Export/Uniques/crossbow.lua",
     "source": "src/Export/Uniques/crossbow.lua",
-    "sha256": "6d79f13ae3d0ddfbd97f58255a0b1786c980fb282bed23ae3f1047e31d6f2fc6"
+    "sha256": "9e98c880c07ca102d830fe61c19fb48b330afed8389cf70cb3c8a000b3d979fb"
   },
   {
     "path": "Export/Uniques/dagger.lua",
     "source": "src/Export/Uniques/dagger.lua",
-    "sha256": "85d561ff65fe805248834fdc9dc961e41ca02294f6a5f50dfb5a0a88985d6e9c"
+    "sha256": "642ab74f198ee3d92cce4e5835dfb7ead5f57e1546f576c804bef9adcc84d970"
   },
   {
     "path": "Export/Uniques/fishing.lua",
@@ -7252,22 +7287,22 @@
   {
     "path": "Export/Uniques/flask.lua",
     "source": "src/Export/Uniques/flask.lua",
-    "sha256": "5485774d68ed67c4821a07514dbfae395304b3858444616d28201177f8dcf272"
+    "sha256": "dbb63a18ffeddfbdf2effda73a29e9ccd2b8108b2103bfc7692311c3800aa0ce"
   },
   {
     "path": "Export/Uniques/focus.lua",
     "source": "src/Export/Uniques/focus.lua",
-    "sha256": "bcaa5ed50eeff00c1b3100dac56beab334bde3a9954f502dfaedf98636dddd6a"
+    "sha256": "773e0c673f51d07ca806e5d846947b4f83a7bd7af5273c99ab73231ed1334a56"
   },
   {
     "path": "Export/Uniques/gloves.lua",
     "source": "src/Export/Uniques/gloves.lua",
-    "sha256": "4c1bae9d79c2215e7163bed66d61c3509b020232649b51352af677dfe1ce5463"
+    "sha256": "a0665dd6f74642d15ec3625c950f7ac7c80c14fbb4ceac47573ee5dc0db2a05a"
   },
   {
     "path": "Export/Uniques/helmet.lua",
     "source": "src/Export/Uniques/helmet.lua",
-    "sha256": "240359692526f022c7735b1943ff393264c44e3e2a9bcff303aadada3b31341d"
+    "sha256": "56e826d49371d7cdf553593191d8bccc6a26895783d96a67317e5a9c06c117fc"
   },
   {
     "path": "Export/Uniques/incursionlimb.lua",
@@ -7277,32 +7312,32 @@
   {
     "path": "Export/Uniques/jewel.lua",
     "source": "src/Export/Uniques/jewel.lua",
-    "sha256": "e35c3196c5770859861b4b72db3e48af7f4192503c253dd08b2e4f9be44f739a"
+    "sha256": "ab9dd8f7269a93e40ce7782c9916a6341d832a07559a4f4a469435d0571132d5"
   },
   {
     "path": "Export/Uniques/mace.lua",
     "source": "src/Export/Uniques/mace.lua",
-    "sha256": "b252701e38851126aa6ad8809c0de2c0fa8a959c849160167d11258b9eccbc77"
+    "sha256": "082c0272509d4cb77ca617e158827092b59d4b181d4cf7f2b102ca97793485ea"
   },
   {
     "path": "Export/Uniques/quiver.lua",
     "source": "src/Export/Uniques/quiver.lua",
-    "sha256": "737df97b7b0646124a536799f5e48de7c44c5a0394ae11a65d99777f321cc575"
+    "sha256": "d4a82811ae0a8f4b1da81ce7e07dc0c3258664d904ec6a096f3bf5bdec2fd8f1"
   },
   {
     "path": "Export/Uniques/ring.lua",
     "source": "src/Export/Uniques/ring.lua",
-    "sha256": "45bdde9181f21baf746e177a25bc3ea440fb97c8824471f7f02d1e18548b04e9"
+    "sha256": "b160e7c8687205722f5f94b895d24b2d5f4cd510d606957ca5236255189ee294"
   },
   {
     "path": "Export/Uniques/sceptre.lua",
     "source": "src/Export/Uniques/sceptre.lua",
-    "sha256": "e3a245561144a9046452f4ffe26e3f9e75422e5bd9db228f4de2409d9ae2df75"
+    "sha256": "e9a6334f33ac2a478ddaba52c8450dfcc1904cf0eb2d56036b79211e3edd75eb"
   },
   {
     "path": "Export/Uniques/shield.lua",
     "source": "src/Export/Uniques/shield.lua",
-    "sha256": "ee193e1946afd2d35ae3ae359faaff2611f076e05b5e6405e264cda6f75eb122"
+    "sha256": "3748469fccfc7f8f7b4ecdddb353c2c0567bd817bd7fa96b49316ba207c8e7e3"
   },
   {
     "path": "Export/Uniques/soulcore.lua",
@@ -7312,22 +7347,22 @@
   {
     "path": "Export/Uniques/spear.lua",
     "source": "src/Export/Uniques/spear.lua",
-    "sha256": "727db3e9d3de3a41e402b7e98e40f99277ad29a5048d16031fda6dd37dae46d2"
+    "sha256": "18eff16facf61c9ad480c5a9fb401c56919134da74d8cc67b5e4468b12acf511"
   },
   {
     "path": "Export/Uniques/staff.lua",
     "source": "src/Export/Uniques/staff.lua",
-    "sha256": "e7cb34030dffa68220762520473a4fbc547729d7a027fc5b58805166f33310b0"
+    "sha256": "b93c9117bb395039a393761e8878c373ff43e665f89170082cd00daf5fea7d5d"
   },
   {
     "path": "Export/Uniques/sword.lua",
     "source": "src/Export/Uniques/sword.lua",
-    "sha256": "dd81a9410b042301d1b1d875ae7aecf94a74ba4203903d03ac1ef194c84f859b"
+    "sha256": "3ec2833c47ebe8026a287ea88a9a9e364ba78d9b031cd88d8dc7d77dfa1fcd46"
   },
   {
     "path": "Export/Uniques/talisman.lua",
     "source": "src/Export/Uniques/talisman.lua",
-    "sha256": "13fe196c606847de34ccf45be2946b9f110917431ee60c62f7171ea118839fcf"
+    "sha256": "d8330030bd00630aab600aa1f615eedc78badbf3b7734d1737c12ec02227d55c"
   },
   {
     "path": "Export/Uniques/traptool.lua",
@@ -7337,7 +7372,7 @@
   {
     "path": "Export/Uniques/wand.lua",
     "source": "src/Export/Uniques/wand.lua",
-    "sha256": "88597ad97952b9042cc22ee4c33542dc8dd36d8fa249c31c871321281c95b37f"
+    "sha256": "20ab06d9d97c638c0148edaf144c9875499a261eb15495d08c2c176978b8ca9a"
   },
   {
     "path": "Export/browse.lua",
@@ -7357,12 +7392,12 @@
   {
     "path": "Export/spec.lua",
     "source": "src/Export/spec.lua",
-    "sha256": "c30b309c88499f5c83e86d38fb1b8f009e19d1e63152484ce4cbf95723bc6bcd"
+    "sha256": "c6319e829169666b9bbff3768c158a62123e3458a22c504f2ffec12f9e6d9242"
   },
   {
     "path": "Export/statdesc.lua",
     "source": "src/Export/statdesc.lua",
-    "sha256": "813aef8284c5616b466a6235938ef2b840d5bdb224f411546add8285246f0499"
+    "sha256": "f317d342e7d290bd96e70e3058837e31c4ceac2f9f66c66d07e8b1b256dc93e0"
   },
   {
     "path": "GameVersions.lua",
@@ -7392,7 +7427,7 @@
   {
     "path": "LaunchServer.lua",
     "source": "src/LaunchServer.lua",
-    "sha256": "7bce3d7a34fb0f2db1c23334e24a585a5b83b4a3082791d756204c241b7eab1b"
+    "sha256": "0fba0e43c7b92223e17bdf0abe927b851baab52496d0631c51dc6279684c060e"
   },
   {
     "path": "Modules/Ascendancy.lua",
@@ -7407,17 +7442,17 @@
   {
     "path": "Modules/Build.lua",
     "source": "src/Modules/Build.lua",
-    "sha256": "488c7e3b400b93b60c60679d0dadc9715409a5e870c143b48ecd482739616b8c"
+    "sha256": "5edb7c7d425e2b274004a245f810556143b186a73818dea4a88067e8715f84f6"
   },
   {
     "path": "Modules/BuildDisplayStats.lua",
     "source": "src/Modules/BuildDisplayStats.lua",
-    "sha256": "24de1366e32f2655dfacd12989d693f23642ecfc9fc07ce1658ae0b8b77ac655"
+    "sha256": "4d0e9f1dc1c69ab00340980e8b33a7cca515a1e4382e056175817ad08ce017dc"
   },
   {
     "path": "Modules/BuildExportPoE2.lua",
     "source": "src/Modules/BuildExportPoE2.lua",
-    "sha256": "c1c4378d1f79f64633155ecf3fba08c8118fc5622e92174d5924ab87ef69a013"
+    "sha256": "80855894a7c5b2b271953f10e14e7b95ac733f5d201c3f8df3937dbd19152f99"
   },
   {
     "path": "Modules/BuildList.lua",
@@ -7442,7 +7477,7 @@
   {
     "path": "Modules/CalcActiveSkill.lua",
     "source": "src/Modules/CalcActiveSkill.lua",
-    "sha256": "a75dfc312d1db2b7d2bef88567f3d600878026e014d18d0a8beb42d1b3d064e4"
+    "sha256": "c440b983290a6417b01fc965d7a7451283f9df7d68a40ca010325f110fe860ee"
   },
   {
     "path": "Modules/CalcBase.lua",
@@ -7452,12 +7487,12 @@
   {
     "path": "Modules/CalcBreakdown.lua",
     "source": "src/Modules/CalcBreakdown.lua",
-    "sha256": "a3728208566598871ed82baa0a772cc980d57e17faa674f039ef010f1efcd0ae"
+    "sha256": "57585d1489c5e960af9a91b6dfbee819a110b781dcf5f5eab86ac707c4a8e44b"
   },
   {
     "path": "Modules/CalcDefence.lua",
     "source": "src/Modules/CalcDefence.lua",
-    "sha256": "150f78fa3b118a69a90f782d254bbd5ad328fb8998df48fffc1977b1d62a5e5a"
+    "sha256": "2e692a3434c6db523ab163c2fe2ea1bcf596ab8b6d06a155fd3610cbe26e5b27"
   },
   {
     "path": "Modules/CalcFormat.lua",
@@ -7467,22 +7502,22 @@
   {
     "path": "Modules/CalcOffence.lua",
     "source": "src/Modules/CalcOffence.lua",
-    "sha256": "4fe2aacf2734662275bef8a87172fb4f4ff335b488aa3b55282d236e3e41ee46"
+    "sha256": "3ffcb0c943f59741948d6ddf4cbaa505ad8bb42a82128dbeee159f114300cb36"
   },
   {
     "path": "Modules/CalcPerform.lua",
     "source": "src/Modules/CalcPerform.lua",
-    "sha256": "b8364ff813e4fb4fd72484206d6aab4cb67febc0666220ad730b1f645dfef830"
+    "sha256": "4726fe0aef506ed18e264022a68736c8db5b08af3728109237a806844fd31ef5"
   },
   {
     "path": "Modules/CalcSections.lua",
     "source": "src/Modules/CalcSections.lua",
-    "sha256": "0434c52d76116fd149843f944bb3376f4fcbd4b960703bd3985627b069cb762a"
+    "sha256": "61e30ff86eca259fccec2caa542cb4dcbea3be62b66d79edec625516799bf070"
   },
   {
     "path": "Modules/CalcSetup.lua",
     "source": "src/Modules/CalcSetup.lua",
-    "sha256": "75126e4b3237a5d87369ef72554908ffe7ed73d6767b9d0a6ce276414a43d1e3"
+    "sha256": "3348a17a4b4657ab67ee1995cb8862c6c8e1914c86477351ff5494c65f374324"
   },
   {
     "path": "Modules/CalcTools.lua",
@@ -7492,12 +7527,12 @@
   {
     "path": "Modules/CalcTriggers.lua",
     "source": "src/Modules/CalcTriggers.lua",
-    "sha256": "5b70e3ebe52dc9d234d103b99ab20ee6cb9e8d64a5b1c06ab6a0965da025f59a"
+    "sha256": "317931157d380fd3388555cd096fbb16b33bf044748ae9be7a0dba11e850647a"
   },
   {
     "path": "Modules/Calcs.lua",
     "source": "src/Modules/Calcs.lua",
-    "sha256": "309a54a47ec9ab0b58c8eaf51f88ed502d0431218809811ac2529fd91356d1a0"
+    "sha256": "7dc0233c1c5cf2e39056a23bae18e65d01bdb50dfca111c4da54a02fd22b0ba9"
   },
   {
     "path": "Modules/CharacterImportLocale.lua",
@@ -7517,12 +7552,12 @@
   {
     "path": "Modules/ConfigOptions.lua",
     "source": "src/Modules/ConfigOptions.lua",
-    "sha256": "e6c7def217291acc1c187bf27c31a6c6b2197802b4c3eaf8de2556287e80adc1"
+    "sha256": "3bbc03ba2452127793d70f6fd24fe60cdc25aa18dedcfad7e64524ab7193941f"
   },
   {
     "path": "Modules/Data.lua",
     "source": "src/Modules/Data.lua",
-    "sha256": "ce966190aa35b8686162a89fb88c8333691017b86e8db6b424d3c1e0a0b85ed5"
+    "sha256": "60083ba3cbbc02d698935b1242c469c41a74aad3e7eb7b39d338fd79f5aeac0e"
   },
   {
     "path": "Modules/DataLegionLookUpTableHelper.lua",
@@ -7542,32 +7577,37 @@
   {
     "path": "Modules/ItemTools.lua",
     "source": "src/Modules/ItemTools.lua",
-    "sha256": "93a7353619c5e2ee05ecba8ced0a62bf958cb6747c274603697d299c6f969ada"
+    "sha256": "fd619f744c9bbfc3e51587897bc4caccb727cd1fbf5be103cf6bdf5664893f5f"
   },
   {
     "path": "Modules/Main.lua",
     "source": "src/Modules/Main.lua",
-    "sha256": "46219cf454f196fdc268b7223191564a58e3edd45402b673e4eee0b2059cbad6"
+    "sha256": "ae3d9e58e5a318bd4cf54321f2a4b5a7fe912e76deb6b777d8e143b30ff14a5b"
   },
   {
     "path": "Modules/ModParser.lua",
     "source": "src/Modules/ModParser.lua",
-    "sha256": "69591c319423decd743bd840b93bb68c901432dcb84667df39187f892594dcc5"
+    "sha256": "68a04c88c9ee0ee929d1eae5b2da0829ea9b50932a8a4500b977966d30337c46"
   },
   {
     "path": "Modules/ModTools.lua",
     "source": "src/Modules/ModTools.lua",
-    "sha256": "a2b6e51da9c2f82c2d521bcd60e66c244ebdeadbf55c23f723de29b51d12c087"
+    "sha256": "81e443d72fbc5cf77462c4d25123727a3e7dc8c0cd8f30d8ad54ac8448a27e98"
+  },
+  {
+    "path": "Modules/RuReleaseUI.lua",
+    "source": "src/Modules/RuReleaseUI.lua",
+    "sha256": "202ec8722cf01b6f82f778715b831dc93b3f859bda224fb277dd4a88edf0757a"
   },
   {
     "path": "Modules/RuUpdate.lua",
     "source": "src/Modules/RuUpdate.lua",
-    "sha256": "a0a55d861d81056a7c79de4ef07c41ac19f7b1fddb432b8845e680d393ea2668"
+    "sha256": "c4106503ac05663728d747cea44bab1f9f9ef0a2125b95459336f228a566cf99"
   },
   {
     "path": "Modules/StatDescriber.lua",
     "source": "src/Modules/StatDescriber.lua",
-    "sha256": "def7646389d75e1d5d8165b1ce72089f0816b3a4e1c45267a1f2cc4eeee586cb"
+    "sha256": "dd6984efe9c2529a5c84c65c854015b18c2b8750b314a906f520c7d8fdd51cb4"
   },
   {
     "path": "Modules/UILocale.lua",
@@ -7597,17 +7637,17 @@
   {
     "path": "README.md",
     "source": "localization/portable/README.md",
-    "sha256": "3fa7f3f3899c73b7cc493c9f74fe9f9a7195f70720f5c74f76a85afbe2809c01"
+    "sha256": "22f088d377eb2857efb4aa965f69e7fd7d91d3d5520d5637e16f36ab8a36ada1"
   },
   {
     "path": "RU-VERSION.json",
     "source": "localization/release.json",
-    "sha256": "8e544eaac0935d9f7e02162600c0e3c5307e10d8537f30e21b9a7b227164362d"
+    "sha256": "a1fef55b4cf81ae202cee28aa1b1586984998c5b02978b89eec32418f3de9fc9"
   },
   {
     "path": "SOURCE-PROVENANCE.md",
     "source": "src/SOURCE-PROVENANCE.md",
-    "sha256": "ef06b712c5f50161f81d0307fbde7f6780d3e5f1ab0013149674ebfba0e8686f"
+    "sha256": "63e17005b581e260c119439d08c69ba4cbd939609ab79de51c67e13964fdd7f5"
   },
   {
     "path": "SimpleGraphic.dll",
@@ -11032,77 +11072,17 @@
   {
     "path": "TreeData/1_0/ascendancy-background_4008_4008_BC7.dds.zst",
     "source": "src/TreeData/1_0/ascendancy-background_4008_4008_BC7.dds.zst",
-    "sha256": "ae18ffd84c49ed03711c4edd45cd7e1518a171931c044da9f1f59991a8a2f7b9"
-  },
-  {
-    "path": "TreeData/1_0/background-druid.webp",
-    "source": "src/TreeData/1_0/background-druid.webp",
-    "sha256": "c5ca72d61154b1502bf09ccdd09fac3098f876098ed5b3a59a2f783c3f803557"
-  },
-  {
-    "path": "TreeData/1_0/background-duelist.webp",
-    "source": "src/TreeData/1_0/background-duelist.webp",
-    "sha256": "d044704a5758eb295bcc5e1bcadcd4cbc4536ec71d591633adba0c29505a81d7"
-  },
-  {
-    "path": "TreeData/1_0/background-huntress.webp",
-    "source": "src/TreeData/1_0/background-huntress.webp",
-    "sha256": "411b230bf639b4f3d4639a81b89f1f8ca79571508ccc8a7e57f6820639649314"
-  },
-  {
-    "path": "TreeData/1_0/background-mercenary.webp",
-    "source": "src/TreeData/1_0/background-mercenary.webp",
-    "sha256": "b7bf229ba6a2c30cb522c2967799f48ed6bc6d834fca26b3acfcf8c893dce113"
-  },
-  {
-    "path": "TreeData/1_0/background-monk.webp",
-    "source": "src/TreeData/1_0/background-monk.webp",
-    "sha256": "634d7d3b07ab3067c9b8096336f23ac88c9c4dc05e566515706583c41b88c48c"
-  },
-  {
-    "path": "TreeData/1_0/background-ranger.webp",
-    "source": "src/TreeData/1_0/background-ranger.webp",
-    "sha256": "53978d611dd6b2b312e78460c13f04b2e89d7e2a93959595d5626495a24eb53b"
-  },
-  {
-    "path": "TreeData/1_0/background-shadow.webp",
-    "source": "src/TreeData/1_0/background-shadow.webp",
-    "sha256": "506663bfdb5f789d845ce5bf308a5112adca717131abd9c54cff6753209c83a3"
-  },
-  {
-    "path": "TreeData/1_0/background-sorceress.webp",
-    "source": "src/TreeData/1_0/background-sorceress.webp",
-    "sha256": "fe1e80be86fcea8d44ec3e9b84901cd8ae8731c1abe0d40286499ecf9e2e37d4"
-  },
-  {
-    "path": "TreeData/1_0/background-warrior.webp",
-    "source": "src/TreeData/1_0/background-warrior.webp",
-    "sha256": "6022abc8613650de6b576fec5e1315fbf2b1c1e587f561076bdfc5ad5663cce5"
-  },
-  {
-    "path": "TreeData/1_0/background-witch.webp",
-    "source": "src/TreeData/1_0/background-witch.webp",
-    "sha256": "65f72d5c6a3baf94281c3874770b70a7c55013f63be4169e31ccf3c4881d5a86"
-  },
-  {
-    "path": "TreeData/1_0/background.webp",
-    "source": "src/TreeData/1_0/background.webp",
-    "sha256": "97a2fc6f454cc1628f2ba109e3d2adf1c281dd260a592f39d7dba09218f6797b"
-  },
-  {
-    "path": "TreeData/1_0/frame.webp",
-    "source": "src/TreeData/1_0/frame.webp",
-    "sha256": "30cd2b70f2e98a72169a4621e2faf9794bc0d6bed2d36bddb64ed5fc749d3332"
-  },
-  {
-    "path": "TreeData/1_0/group-background.webp",
-    "source": "src/TreeData/1_0/group-background.webp",
-    "sha256": "9ab11bf6007372991727257a1e576f78872a782d048d21a382d4748ca4828a69"
+    "sha256": "012341c4b64652a733a8b63157f8a85f41e053e93a3df71d89e4937bd5de5fb3"
   },
   {
     "path": "TreeData/1_0/group-background_100_100_BC7.dds.zst",
     "source": "src/TreeData/1_0/group-background_100_100_BC7.dds.zst",
     "sha256": "8225e8ad46a0799d56dfadd9826adda6088e83ea085b753631a78c215bd7af98"
+  },
+  {
+    "path": "TreeData/1_0/group-background_108_108_BC7.dds.zst",
+    "source": "src/TreeData/1_0/group-background_108_108_BC7.dds.zst",
+    "sha256": "03fc910d9d8734fface21d29123fb1cc4bea54b762e0f89f8183cfaaf8d48e81"
   },
   {
     "path": "TreeData/1_0/group-background_112_112_BC7.dds.zst",
@@ -11128,6 +11108,11 @@
     "path": "TreeData/1_0/group-background_168_172_BC7.dds.zst",
     "source": "src/TreeData/1_0/group-background_168_172_BC7.dds.zst",
     "sha256": "b3e801b4798284818d79e5af157530479dbe360c9590c2fd52a43797e1de7dfc"
+  },
+  {
+    "path": "TreeData/1_0/group-background_188_188_BC7.dds.zst",
+    "source": "src/TreeData/1_0/group-background_188_188_BC7.dds.zst",
+    "sha256": "0b3856753549b362be366dc573852251950f12d3c4926990fb0be1faef66c10c"
   },
   {
     "path": "TreeData/1_0/group-background_216_216_BC7.dds.zst",
@@ -11190,11 +11175,6 @@
     "sha256": "31840318680c1d876c53d8cabb8577945c0d0ee0a45dab64d9789168bcf80b5c"
   },
   {
-    "path": "TreeData/1_0/mastery-effect-active.webp",
-    "source": "src/TreeData/1_0/mastery-effect-active.webp",
-    "sha256": "33f0e592f82f4c6a4c0d8ac0156261c7e4ba53bfa0bb5b59e28dede21b90381e"
-  },
-  {
     "path": "TreeData/1_0/oils_108_108_RGBA.dds.zst",
     "source": "src/TreeData/1_0/oils_108_108_RGBA.dds.zst",
     "sha256": "418ae507493278ddb30e989d72605dcc8e4c50bac0be065484d1cae87d919d70"
@@ -11202,7 +11182,12 @@
   {
     "path": "TreeData/1_0/skills-disabled_128_128_BC1.dds.zst",
     "source": "src/TreeData/1_0/skills-disabled_128_128_BC1.dds.zst",
-    "sha256": "8cfb70e29adfe11a61e4e3d8455444e34a9ebdaa6b2a43fc9823b0aefcae595e"
+    "sha256": "57f255683295ebfb20c28d37086fa500fcb1047880843916e65c9e18677e5c48"
+  },
+  {
+    "path": "TreeData/1_0/skills-disabled_168_168_BC7.dds.zst",
+    "source": "src/TreeData/1_0/skills-disabled_168_168_BC7.dds.zst",
+    "sha256": "eb3f441a25b41d6d446e8ff0e3b425148da4437a8e477a56f3f64245be48bd11"
   },
   {
     "path": "TreeData/1_0/skills-disabled_172_172_BC1.dds.zst",
@@ -11220,14 +11205,14 @@
     "sha256": "f91003f66871018e6acded3d38290dd0e26b59f99199e9e6f8d414ac2ed5ca25"
   },
   {
-    "path": "TreeData/1_0/skills.webp",
-    "source": "src/TreeData/1_0/skills.webp",
-    "sha256": "776d36e936e8b4fc2583b6a35376d24aeed3abc2dcc8b2c0dd7321b1d00d0e06"
-  },
-  {
     "path": "TreeData/1_0/skills_128_128_BC1.dds.zst",
     "source": "src/TreeData/1_0/skills_128_128_BC1.dds.zst",
-    "sha256": "8cfb70e29adfe11a61e4e3d8455444e34a9ebdaa6b2a43fc9823b0aefcae595e"
+    "sha256": "57f255683295ebfb20c28d37086fa500fcb1047880843916e65c9e18677e5c48"
+  },
+  {
+    "path": "TreeData/1_0/skills_168_168_BC7.dds.zst",
+    "source": "src/TreeData/1_0/skills_168_168_BC7.dds.zst",
+    "sha256": "eb3f441a25b41d6d446e8ff0e3b425148da4437a8e477a56f3f64245be48bd11"
   },
   {
     "path": "TreeData/1_0/skills_172_172_BC1.dds.zst",
@@ -11247,7 +11232,7 @@
   {
     "path": "TreeData/1_0/tree.lua",
     "source": "src/TreeData/1_0/tree.lua",
-    "sha256": "1972f8df01c73eff806004a3cf34778ce78bf26557c797317cecd192cbce4ac7"
+    "sha256": "520d34b669d44d0a65d8c0efe86d868f2949f5761ea3edfacd8141eaf0d961cf"
   },
   {
     "path": "TreeData/legion/skills-additional-3.jpg",
@@ -11407,7 +11392,7 @@
   {
     "path": "manifest.xml",
     "source": "localization/portable/manifest.xml",
-    "sha256": "0ad8a92eadc046e5d706051b0b121ccf9ce81fc94f1b7cf36944e75c1eb20f15"
+    "sha256": "7736c94a529ddc11100ae18133ee19ff0a7eb414619efa3ca1c13c131edf9aea"
   },
   {
     "path": "msvcp140.dll",

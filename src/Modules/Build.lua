@@ -81,24 +81,15 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 	end
 
 	self.abortSave = true
-	-- calculate acts Table based on data.questRewards
-	self.acts = { { level = 1 , questPoints = 0 } }
-	for _, quest in ipairs(data.questRewards) do
-		if not quest.questPoints then
-			goto nextQuest
-		end
-		local act = quest.Act + (quest.Type == "Cruel" and 3 or 0) + 1
-		if not self.acts[act] then
-			self.acts[act] = {
-				level = quest.AreaLevel,
-				questPoints = quest.questPoints + self.acts[act - 1].questPoints,
-			}
-		else
-			self.acts[act].questPoints = self.acts[act].questPoints + quest.questPoints
-			self.acts[act].level = m_max(self.acts[act].level, quest.AreaLevel)
-		end
-		:: nextQuest ::
-	end
+	self.acts = {
+		{ level = 1, questPoints = 0 },
+		{ level = 16, questPoints = 4 },
+		{ level = 33, questPoints = 8 },
+		{ level = 46, questPoints = 12 },
+		{ level = 54, questPoints = 16 },
+		{ level = 61, questPoints = 20 },
+		{ level = 65, questPoints = 24 },
+	}
 	self.maxActs = #self.acts
 	self.maxWeaponSets = self.acts[self.maxActs].questPoints
 
@@ -1111,7 +1102,7 @@ function buildMode:EstimatePlayerProgress()
 			end
 		end
 
-		self.Act = act == self.maxActs and "Endgame" or "Act " .. act
+		self.Act = act
 
 		local weaponSetPointStr = ""
 		for set = 1, weaponSetCount do
@@ -1127,7 +1118,7 @@ function buildMode:EstimatePlayerProgress()
 		)
 		self.controls.pointDisplay.req = string.format(
 			"Required Level: %d\nEstimated Progress:\nAct: %s\nExtra Skillpoints: %d%s",
-			level, self.Act, extra, labSuggest
+			level, act == self.maxActs and "Endgame" or "Act " .. act, extra, labSuggest
 		)
 	end
 end
@@ -1301,8 +1292,8 @@ end
 
 function buildMode:ResetModFlags()
 	self.modFlag = false
-	self.notesTab.modFlag = false
-	self.partyTab.modFlag = false
+	self.notesTab:ResetModFlags()
+	self.partyTab:ResetModFlags()
 	self.configTab.modFlag = false
 	self.treeTab.modFlag = false
 	self.treeTab.searchFlag = false
@@ -2570,6 +2561,17 @@ function buildMode:InsertItemWarnings()
 	end
 	if self.calcsTab.mainEnv.itemWarnings.smithBodyArmour then
 		InsertIfNew(self.controls.warnings.lines, UILocale.language == "ru" and "Мастерству кузнеца требуется нагрудный доспех обычной редкости. Надетый доспех не учитывается." or "Smith's Masterwork requires Normal Body Armour. Your equipped Body Armour is ignored.")
+	end
+	local enabledCharms = 0
+	for _, slot in ipairs(self.itemsTab.orderedSlots) do
+		local item = slot.active and self.itemsTab.items[slot.selItemId]
+		if item and item.type == "Charm" then
+			enabledCharms = enabledCharms + 1
+		end
+	end
+	local charmLimit = self.calcsTab.mainOutput.CharmLimit
+	if enabledCharms > charmLimit then
+		InsertIfNew(self.controls.warnings.lines, s_format("Enabled charms exceed available charm slots (%d enabled, %d available).", enabledCharms, charmLimit))
 	end
 	if self.calcsTab.mainEnv.itemWarnings.jewelLimitWarning then
 		for _, warning in ipairs(self.calcsTab.mainEnv.itemWarnings.jewelLimitWarning) do

@@ -1,37 +1,27 @@
 {
-  "tag": "v0.26.0-ru.1-beta.3",
-  "ruVersion": "0.26.0-ru.1-beta.3",
-  "pobVersion": "0.26.0",
+  "tag": "v0.27.0-ru.1-beta.4",
+  "ruVersion": "0.27.0-ru.1-beta.4",
+  "pobVersion": "0.27.0",
   "gameVersion": "1.0",
   "steamBuildId": 27464856,
   "upstream": "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2",
-  "upstreamCommit": "3d6df1a6600976d50131baa5698e606f31e51db5",
+  "upstreamCommit": "fe64d19f40608af7595d4a737441c7651aa33e2f",
   "gameDataSources": {
-    "upstream026": "3d6df1a6600976d50131baa5698e606f31e51db5",
-    "russianGameSnapshot": "27464856 selected DAT/CSD + inherited beta 2"
+    "russianGameSnapshot": "27464856 selected DAT/CSD + inherited beta 2",
+    "upstream027": "fe64d19f40608af7595d4a737441c7651aa33e2f"
   },
   "repository": "chehlaooo/PathOfBuilding-PoE2-RU",
   "prerelease": true,
-  "buildDate": "2026-12-17",
+  "buildDate": "2026-12-20",
   "fontSha256": "21c15363eb66c733130b42450c5ec8b21396aa60d10f18017a03fa6d2618fdf9",
-  "archiveRoot": "PoB2-RU-0.26.0-ru.1-beta.3",
-  "archiveName": "PoB2-RU-0.26.0-ru.1-beta.3-Windows.zip",
+  "archiveRoot": "PoB2-RU-0.27.0-ru.1-beta.4",
+  "archiveName": "PoB2-RU-0.27.0-ru.1-beta.4-Windows.zip",
   "limitations": [
-    "Open PR pins; not official release",
-    "No campaign config/import migration",
-    "133 derived EN occurrences;24 finite option stat EN;361 option caption fallbacks",
-    "Way of Stonefist unsupported",
-    "No in-game certification; no all476/all1286 claims",
-    "Root owns packaging/version/updater and promotion"
+    "Community RU prerelease. Some inherited translations and English fallbacks.",
+    "Not all effects and builds verified in game."
   ],
   "weaponSets": 2,
-  "upstreamRelease": "v0.26.0",
-  "selectedPullRequests": [
-    2833,
-    2822,
-    2825
-  ],
-  "selectedPullRequestProvenance": "SOURCE-PROVENANCE.md",
+  "upstreamRelease": "v0.27.0",
   "updaterProtocol": {
     "schema": 1,
     "mode": "file-delta-in-place",
@@ -41,9 +31,5 @@
     "legacyBootstrap": "full ZIP required once from old updater",
     "nonmatchingBaseVersion": "automatic full archive in sibling folder; same-tag modified files fail safely"
   },
-  "gamePatch": "1.0.0c",
-  "selectedFixes": [
-    2851,
-    2853
-  ]
+  "gamePatch": "1.0.0c"
 }

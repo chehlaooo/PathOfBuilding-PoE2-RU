@@ -60,6 +60,8 @@ function DropDownClass:DropDownControl(anchor, rect, list, selFunc, tooltipText,
 	self.enableDroppedWidth = false
 	-- Set by the parent control. Activates the auto width of the box component.
 	self.enableChangeBoxWidth = false
+	-- Set by the parent control. Hides the detail text of the selected entry in the box component.
+	self.hideSelDetail = false
 	-- self.tag = "-"
 	return self
 end
@@ -344,6 +346,9 @@ function DropDownClass:Draw(viewPort, noTooltip)
 			selLabel = self.displayLabelAccessor and self.displayLabelAccessor(selItem) or selItem.selectedLabel or selItem.label
 			selDetail = selItem.detail
 			selStrikethrough = selItem.strikethrough
+			if not self.hideSelDetail then
+				selDetail = selItem.detail
+			end
 		else
 			selLabel = self.displayStringLabelAccessor and self.displayStringLabelAccessor(selItem) or selItem
 		end
@@ -400,7 +405,8 @@ function DropDownClass:Draw(viewPort, noTooltip)
 		end
 
 		-- draw dropdown items
-		SetViewport(dropX + 2, dropY + 2, scrollBar.enabled and width - 22 or width - 4, self.dropHeight)
+		local listWidth = scrollBar.enabled and width - 22 or width - 4
+		SetViewport(dropX + 2, dropY + 2, listWidth, self.dropHeight)
 		local dropIndex = 0
 		for index, listVal in ipairs(self.list) do
 			local searchInfo = self.searchInfos[index]
@@ -440,7 +446,7 @@ function DropDownClass:Draw(viewPort, noTooltip)
 				if detail ~= nil then
 					local detail = listVal.detail
 					dx = DrawStringWidth(lineHeight, "VAR", detail)
-					DrawString(width - dx - 4 - 22, y, "LEFT", lineHeight, "VAR", detail)
+					DrawString(listWidth - dx - 2, y, "LEFT", lineHeight, "VAR", detail)
 				end
 				if searchInfo then
 					local highlightLabel = self.localizedSearchAccessor and self.localizedSearchAccessor(listVal) or label

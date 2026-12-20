@@ -429,7 +429,6 @@ minions["SummonedHellhound"] = {
 	attackRange = 10,
 	accuracy = 1,
 	critChance = 5,
-	limit = "ActiveInfernalHoundLimit",
 	baseMovementSpeed = 37,
 	spectreReservation = 50,
 	companionReservation = 30,
@@ -866,6 +865,7 @@ minions["TacticianMinion"] = {
 	modList = {
 		-- set_item_drop_slots [set_item_drop_slots = 0]
 		-- set_action_attack_or_cast_time_uses_animation_length [set_action_attack_or_cast_time_uses_animation_length = 0]
+		flag("HiddenMonster"),
 	},
 }
 
@@ -1380,8 +1380,7 @@ minions["Wardbound"] = {
 		-- set_minion_cannot_be_directed [set_minion_cannot_be_directed = 1]
 	},
 }
-
-minions["DemonMagus"] = {
+				minions["DemonMagus"] = {
 	name = "Demon Magus",
 	monsterTags = { "demon", "medium_movement", "not_dex", "not_str", "Sword1H_onhit_audio", },
 	life = 3,
@@ -1466,5 +1465,5 @@ minions["DemonMagus"] = {
 		-- base_is_floating [base_is_floating = 1]
 	},
 }
-				return minions
-			end
+return minions
+end

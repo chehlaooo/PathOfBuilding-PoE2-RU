@@ -254,12 +254,7 @@ function main:Init()
 	self.controls.ruUpdate = new("ButtonControl"):ButtonControl( {"BOTTOMLEFT",self.anchorMain,"BOTTOMLEFT"}, {164,-24,130,20}, "", function()
 		local release = launch.ruRelease
 		if release then
-			local method = release.manifestSha
-				and "Будут загружены изменённые файлы для подходящей версии.\nПрограмма обновится в этой папке; билды и настройки сохранятся.\nПри пропуске версий может потребоваться полный архив и соседняя папка."
-				or "Будет загружен полный архив с GitHub.\nНовая версия откроется из соседней папки."
-			self:OpenConfirmPopup("Обновление русской PoB", "Доступна версия "..release.tag:sub(2)..".\n"..method.."\nПосле загрузки сохраните билд и закройте PoB.", "Скачать", function()
-				LoadModule("Modules/RuUpdate").install(release)
-			end)
+			LoadModule("Modules/RuReleaseUI").offer(self,release)
 		else
 			launch:CheckForUpdate(false)
 		end
@@ -274,7 +269,7 @@ function main:Init()
 	end
 	self.controls.versionLabel = new("LabelControl"):LabelControl( {"BOTTOMLEFT",self.anchorMain,"BOTTOMLEFT"}, {176, -2, 0, 16}, "")
 	self.controls.versionLabel.label = function()
-		return "^80.26.0-ru.1-beta.3"
+		return "^80.27.0-ru.1-beta.4"
 	end
 	self.controls.devMode = new("LabelControl"):LabelControl({ "BOTTOMLEFT", self.anchorMain, "BOTTOMLEFT" }, { 0, -26, 0, 20 }, colorCodes.NEGATIVE .. "Dev Mode")
 	self.controls.devMode.shown = function()
@@ -439,6 +434,10 @@ function main:OnFrame()
 
 	self.viewPort = { x = 0, y = 0, width = self.screenW, height = self.screenH }
 
+	if launch.ruPortable and not launch.devMode and not launch.promptMsg then
+		if not self.ruStartCounted then LoadModule("Modules/RuReleaseUI").start(self) end
+		if self.ruShowReminder and #self.inputEvents == 0 then LoadModule("Modules/RuReleaseUI").remind(self) end
+	end
 	if self.popups[1] then
 		self.popups[1]:ProcessInput(self.inputEvents, self.viewPort)
 		wipeTable(self.inputEvents)
@@ -646,6 +645,9 @@ function main:LoadSettings(ignoreBuild)
 				end
 			elseif node.elem == "Misc" then
 				UILocale.setLanguage(node.attrib.uiLanguage)
+				self.ruStarts = tonumber(node.attrib.ruStarts) or 0
+				self.ruNextReminder = tonumber(node.attrib.ruNextReminder) or 10
+				self.ruNoReminder = node.attrib.ruNoReminder == "true"
 				if node.attrib.buildSortMode then
 					self.buildSortMode = node.attrib.buildSortMode
 				end
@@ -850,6 +852,9 @@ function main:SaveSettings()
 	t_insert(setXML, sharedItemList)
 	t_insert(setXML, { elem = "Misc", attrib = {
 		uiLanguage = UILocale.language,
+		ruStarts = tostring(self.ruStarts or 0),
+		ruNextReminder = tostring(self.ruNextReminder or 10),
+		ruNoReminder = tostring(self.ruNoReminder or false),
 		buildSortMode = self.buildSortMode,
 		connectionProtocol = tostring(launch.connectionProtocol),
 		proxyURL = launch.proxyURL,

@@ -4,7 +4,7 @@
 -- Other active skills
 -- Skill data (c) Grinding Gear Games
 --
-			return function(skills, mod, flag, skill)
+return function(skills, mod, flag, skill)
 ---@cast mod SkillModFunction
 skills["TriggeredAbyssalApparitionPlayer"] = {
 	name = "Abyssal Apparition",
@@ -10851,10 +10851,10 @@ skills["ManifestWeaponPlayer"] = {
 		[39] = { levelRequirement = 90, },
 		[40] = { levelRequirement = 90, },
 	},
-			minionHasItemSet = true,
-			minionUses = {
-				["Weapon 1"] = true,
-			},
+	minionHasItemSet = true,
+	minionUses = {
+		["Weapon 1"] = true,
+	},
 	statSets = {
 		[1] = {
 			label = "Manifest Weapon",
@@ -11188,6 +11188,14 @@ skills["SupportMedvedsFelling"] = {
 			label = "Medved's Felling",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_medveds_felling_gain_x%_of_maximum_rage_on_melee_hit"] = {
+					flag("Condition:CanGainRage", { type = "GlobalEffect", effectType = "Buff", effectName = "Rage" } ),
+				},
+				["support_medveds_felling_attack_speed_+%_per_5_rage"] = {
+					mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "PerStat", stat = "Rage", div = 5 }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -12269,7 +12277,7 @@ skills["SupportMorrigansInsight"] = {
 	levels = {
 		[1] = { levelRequirement = 0, },
 	},
-			grantsThornsDamage = true,
+	grantsThornsDamage = true,
 	statSets = {
 		[1] = {
 			label = "Morrigan's Insight",
@@ -12800,13 +12808,11 @@ skills["ParryPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "parry",
 			statMap = {
-				["base_maximum_active_block_distance_for_non_projectiles"] = {
-					skill("parryRangeNonProj", nil),
-					div = 10,
+				["off_hand_minimum_added_physical_damage_per_5_shield_armour_and_evasion_rating"] = {
+					mod("PhysicalMin", "BASE", nil, 0, 0, { type = "Condition", var = "OffHandAttack" }, { type = "PerStat", statList = { "ArmourOnWeapon 2", "EvasionOnWeapon 2" }, div = 5, }),
 				},
-				["base_maximum_active_block_distance_for_projectiles"] = {
-					skill("parryRangeProj", nil),
-					div = 10,
+				["off_hand_maximum_added_physical_damage_per_5_shield_armour_and_evasion_rating"] = {
+					mod("PhysicalMax", "BASE", nil, 0, 0, { type = "Condition", var = "OffHandAttack" }, { type = "PerStat", statList = { "ArmourOnWeapon 2", "EvasionOnWeapon 2" }, div = 5, }),
 				},
 			},
 			baseFlags = {
@@ -18510,9 +18516,9 @@ skills["TemperWeaponPlayer"] = {
 		[39] = { cooldown = 1, levelRequirement = 90, storedUses = 1, cost = { ManaPerMinute = 4319, }, },
 		[40] = { cooldown = 1, levelRequirement = 90, storedUses = 1, cost = { ManaPerMinute = 4596, }, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:TemperWeaponStage")
-			end,
+	preDamageFunc = function(activeSkill, output)
+		activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:TemperWeaponStage")
+	end,
 	statSets = {
 		[1] = {
 			label = "Temper Weapon",
@@ -19885,11 +19891,11 @@ skills["SupportUhtredsRitePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
-				["support_uhtreds_chalice_damage_+%_final_during_life_flask"] = {
-					mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "UsingLifeFlask" }),
+				["support_uhtreds_chalice_damage_+%_final_if_used_life_flask_in_past_8_seconds"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Condition", varList = { "UsingLifeFlask", "UsedLifeFlaskInPast8Sec" } }),
 				},
-				["base_mana_cost_efficiency_+%_during_mana_flask"] = {
-					mod("ManaCostEfficiency", "INC", nil, 0, 0, { type = "Condition", var = "UsingManaFlask" }),
+				["base_mana_cost_efficiency_+%_if_used_mana_flask_in_past_8_seconds"] = {
+					mod("ManaCostEfficiency", "INC", nil, 0, 0, { type = "Condition", varList = { "UsingManaFlask", "UsedManaFlaskInPast8Sec" } }),
 				},
 			},
 			baseFlags = {
@@ -21389,203 +21395,203 @@ skills["AncientGiftsPlayer"] = {
 		},
 	}
 }
-			skills["BloodbarrierPlayer"] = {
-				name = "Bloodbarrier",
-				baseTypeName = "Bloodbarrier",
-				fromItem = true,
-				skillTypes = { [SkillType.Duration] = true,	[SkillType.AttackInPlace] = true, [SkillType.Physical] = true, [SkillType.DamageOverTime] = true },
-				cannotBeSupported = true,
-				castTime = 0,
-				levels = {
-					[1] = { levelRequirement = 0, },
+skills["BloodbarrierPlayer"] = {
+	name = "Bloodbarrier",
+	baseTypeName = "Bloodbarrier",
+	fromItem = true,
+	skillTypes = { [SkillType.Duration] = true,	[SkillType.AttackInPlace] = true, [SkillType.Physical] = true, [SkillType.DamageOverTime] = true },
+	cannotBeSupported = true,
+	castTime = 0,
+	levels = {
+		[1] = { levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "Corrupted Blood",
+			incrementalEffectiveness = 0,
+			statDescriptionScope = "skill_stat_descriptions",
+			statMap = {
+				["base_physical_damage_%_of_maximum_life_to_deal_per_minute"] = {
+					skill("PhysicalDot", nil, { type = "PercentStat", stat = "Life", percent = 1 }),
 				},
-				statSets = {
-					[1] = {
-						label = "Corrupted Blood",
-						incrementalEffectiveness = 0,
-						statDescriptionScope = "skill_stat_descriptions",
-						statMap = {
-							["base_physical_damage_%_of_maximum_life_to_deal_per_minute"] = {
-								skill("PhysicalDot", nil, { type = "PercentStat", stat = "Life", percent = 1 }),
-							},
-						},
-						baseFlags = {
-							duration = true,
-						},
-						baseMods = {
-							skill("debuff", true),
-							flag("dotIsCorruptingBlood"),
-						},
-						constantStats = {},
-						stats = {},
-						levels = {
-							[1] = {},
-						},
-					},
-				},
-			}
+			},
+			baseFlags = {
+				duration = true,
+			},
+			baseMods = {
+				skill("debuff", true),
+				flag("dotIsCorruptingBlood"),
+			},
+			constantStats = {},
+			stats = {},
+			levels = {
+				[1] = {},
+			},
+		},
+	},
+}
 
-			skills["EnemyExplode"] = {
-				name = "On Kill Monster Explosion",
-				hidden = true,
-				color = 4,
-				skillTypes = { [SkillType.Damage] = true, [SkillType.Area] = true, },
-				castTime = 0,
-				levels = {
-					[1] = { damageEffectiveness = 0, baseMultiplier = 1, levelRequirement = 1, }
-				},
-				preDamageFunc = function(activeSkill, output)
-					output.ExplodeChance = 0
-					local statSet = activeSkill.activeEffect.statSet or activeSkill.activeEffect.statSetCalcs
-					if statSet.index ~= 3 then
-						local allExplodeMods = activeSkill.skillModList:Tabulate("LIST", activeSkill.skillCfg, "ExplodeMod")
-						for _, explodeMod in ipairs(allExplodeMods) do
-							local activeEffectSource = activeSkill.activeEffect.srcInstance.explodeSource.modSource or "Tree:"..activeSkill.activeEffect.srcInstance.explodeSource.id
-							if explodeMod.mod.source == activeEffectSource then
-								local explodeMod = explodeMod.value
-								if explodeMod.type == "RandomElement" then
-									activeSkill.skillData["FireEffectiveExplodePercentage"] = explodeMod.amount / 3
-									activeSkill.skillData["ColdEffectiveExplodePercentage"] = explodeMod.amount / 3
-									activeSkill.skillData["LightningEffectiveExplodePercentage"] = explodeMod.amount / 3
-								else
-									activeSkill.skillData[explodeMod.type.."EffectiveExplodePercentage"] = explodeMod.amount
-								end
-								output.ExplodeChance = statSet.index == 2 and 1 or explodeMod.value / 100
-							end
-						end
+skills["EnemyExplode"] = {
+	name = "On Kill Monster Explosion",
+	hidden = true,
+	color = 4,
+	skillTypes = { [SkillType.Damage] = true, [SkillType.Area] = true, },
+	castTime = 0,
+	levels = {
+		[1] = { damageEffectiveness = 0, baseMultiplier = 1, levelRequirement = 1, }
+	},
+	preDamageFunc = function(activeSkill, output)
+		output.ExplodeChance = 0
+		local statSet = activeSkill.activeEffect.statSet or activeSkill.activeEffect.statSetCalcs
+		if statSet.index ~= 3 then
+			local allExplodeMods = activeSkill.skillModList:Tabulate("LIST", activeSkill.skillCfg, "ExplodeMod")
+			for _, explodeMod in ipairs(allExplodeMods) do
+				local activeEffectSource = activeSkill.activeEffect.srcInstance.explodeSource.modSource or "Tree:"..activeSkill.activeEffect.srcInstance.explodeSource.id
+				if explodeMod.mod.source == activeEffectSource then
+					local explodeMod = explodeMod.value
+					if explodeMod.type == "RandomElement" then
+						activeSkill.skillData["FireEffectiveExplodePercentage"] = explodeMod.amount / 3
+						activeSkill.skillData["ColdEffectiveExplodePercentage"] = explodeMod.amount / 3
+						activeSkill.skillData["LightningEffectiveExplodePercentage"] = explodeMod.amount / 3
 					else
-						local typeAmountChances = { }
-						local explodeModList = activeSkill.skillModList:List(activeSkill.skillCfg, "ExplodeMod")
-						for _, explodeMod in ipairs(explodeModList) do
-							local amountChance = typeAmountChances[explodeMod.type] or { }
-							amountChance[explodeMod.amount] = (amountChance[explodeMod.amount] or 0) + explodeMod.value / 100
-							typeAmountChances[explodeMod.type] = amountChance
-						end
-						for type, amountChance in pairs(typeAmountChances) do
-							local physExplodeChance = 0
-							for amount, chance in pairs(amountChance) do
-								local amountXChance = amount * chance
-								if type == "RandomElement" then
-									activeSkill.skillData["FireEffectiveExplodePercentage"] = (activeSkill.skillData["FireEffectiveExplodePercentage"] or 0) + amountXChance / 3
-									activeSkill.skillData["ColdEffectiveExplodePercentage"] = (activeSkill.skillData["ColdEffectiveExplodePercentage"] or 0) + amountXChance / 3
-									activeSkill.skillData["LightningEffectiveExplodePercentage"] = (activeSkill.skillData["LightningEffectiveExplodePercentage"] or 0) + amountXChance / 3
-								else
-									activeSkill.skillData[type.."EffectiveExplodePercentage"] = (activeSkill.skillData[type.."EffectiveExplodePercentage"] or 0) + amountXChance
-								end
-								if type == "Physical" then
-									physExplodeChance = 1 - ((1 - physExplodeChance) * (1 - chance))
-								end
-								output.ExplodeChance = 1 - ((1 - output.ExplodeChance) * (1 - chance))
-							end
-							if type == "Physical" and physExplodeChance ~= 0 then
-								activeSkill.skillModList:NewMod("CalcArmourAsThoughDealing", "MORE", 100 / math.min(physExplodeChance, 1) - 100)
-							end
-						end
+						activeSkill.skillData[explodeMod.type.."EffectiveExplodePercentage"] = explodeMod.amount
 					end
-					output.ExplodeChance = math.min(output.ExplodeChance * 100, 100)
-				end,
-				statSets = {
-					[1] = {
-						label = "This Source Only",
-						baseFlags = {
-							area = true,
-							monsterExplode = true,
-						},
-						baseMods = {
-							skill("radius", 22),
-							skill("showAverage", true),
-							skill("corpseExplosionLifeMultiplier", 0),
-							skill("explodeCorpse", true),
-							skill("hitChanceIsExplodeChance", true),
-						},
-						stats = {
-							"is_area_damage",
-							"base_skill_show_average_damage_instead_of_dps",
-							"display_skill_deals_secondary_damage",
-							"damage_cannot_be_reflected",
-							"skill_can_add_multiple_charges_per_action",
-						},
-						levels = {
-							[1] = { },
-						},
-					},
-					[2] = {
-						label = "This Source Only, Ignoring Chance",
-						baseFlags = {
-							area = true,
-							monsterExplode = true,
-						},
-						baseMods = {
-							skill("radius", 22),
-							skill("showAverage", true),
-							skill("corpseExplosionLifeMultiplier", 0),
-							skill("explodeCorpse", true),
-						},
-						stats = {
-							"is_area_damage",
-							"base_skill_show_average_damage_instead_of_dps",
-							"display_skill_deals_secondary_damage",
-							"damage_cannot_be_reflected",
-							"skill_can_add_multiple_charges_per_action",
-						},
-						levels = {
-							[1] = { },
-						},
-					},
-					[3] = {
-						label = "Average of All Sources",
-						baseFlags = {
-							area = true,
-							monsterExplode = true,
-						},
-						baseMods = {
-							skill("radius", 22),
-							skill("showAverage", true),
-							skill("corpseExplosionLifeMultiplier", 0),
-							skill("explodeCorpse", true),
-						},
-						stats = {
-							"is_area_damage",
-							"base_skill_show_average_damage_instead_of_dps",
-							"display_skill_deals_secondary_damage",
-							"damage_cannot_be_reflected",
-							"skill_can_add_multiple_charges_per_action",
-						},
-						levels = {
-							[1] = { },
-						},
-					},
-				}
-			}
+					output.ExplodeChance = statSet.index == 2 and 1 or explodeMod.value / 100
+				end
+			end
+		else
+			local typeAmountChances = { }
+			local explodeModList = activeSkill.skillModList:List(activeSkill.skillCfg, "ExplodeMod")
+			for _, explodeMod in ipairs(explodeModList) do
+				local amountChance = typeAmountChances[explodeMod.type] or { }
+				amountChance[explodeMod.amount] = (amountChance[explodeMod.amount] or 0) + explodeMod.value / 100
+				typeAmountChances[explodeMod.type] = amountChance
+			end
+			for type, amountChance in pairs(typeAmountChances) do
+				local physExplodeChance = 0
+				for amount, chance in pairs(amountChance) do
+					local amountXChance = amount * chance
+					if type == "RandomElement" then
+						activeSkill.skillData["FireEffectiveExplodePercentage"] = (activeSkill.skillData["FireEffectiveExplodePercentage"] or 0) + amountXChance / 3
+						activeSkill.skillData["ColdEffectiveExplodePercentage"] = (activeSkill.skillData["ColdEffectiveExplodePercentage"] or 0) + amountXChance / 3
+						activeSkill.skillData["LightningEffectiveExplodePercentage"] = (activeSkill.skillData["LightningEffectiveExplodePercentage"] or 0) + amountXChance / 3
+					else
+						activeSkill.skillData[type.."EffectiveExplodePercentage"] = (activeSkill.skillData[type.."EffectiveExplodePercentage"] or 0) + amountXChance
+					end
+					if type == "Physical" then
+						physExplodeChance = 1 - ((1 - physExplodeChance) * (1 - chance))
+					end
+					output.ExplodeChance = 1 - ((1 - output.ExplodeChance) * (1 - chance))
+				end
+				if type == "Physical" and physExplodeChance ~= 0 then
+					activeSkill.skillModList:NewMod("CalcArmourAsThoughDealing", "MORE", 100 / math.min(physExplodeChance, 1) - 100)
+				end
+			end
+		end
+		output.ExplodeChance = math.min(output.ExplodeChance * 100, 100)
+	end,
+	statSets = {
+		[1] = {
+			label = "This Source Only",
+			baseFlags = {
+				area = true,
+				monsterExplode = true,
+			},
+			baseMods = {
+				skill("radius", 22),
+				skill("showAverage", true),
+				skill("corpseExplosionLifeMultiplier", 0),
+				skill("explodeCorpse", true),
+				skill("hitChanceIsExplodeChance", true),
+			},
+			stats = {
+				"is_area_damage",
+				"base_skill_show_average_damage_instead_of_dps",
+				"display_skill_deals_secondary_damage",
+				"damage_cannot_be_reflected",
+				"skill_can_add_multiple_charges_per_action",
+			},
+			levels = {
+				[1] = { },
+			},
+		},
+		[2] = {
+			label = "This Source Only, Ignoring Chance",
+			baseFlags = {
+				area = true,
+				monsterExplode = true,
+			},
+			baseMods = {
+				skill("radius", 22),
+				skill("showAverage", true),
+				skill("corpseExplosionLifeMultiplier", 0),
+				skill("explodeCorpse", true),
+			},
+			stats = {
+				"is_area_damage",
+				"base_skill_show_average_damage_instead_of_dps",
+				"display_skill_deals_secondary_damage",
+				"damage_cannot_be_reflected",
+				"skill_can_add_multiple_charges_per_action",
+			},
+			levels = {
+				[1] = { },
+			},
+		},
+		[3] = {
+			label = "Average of All Sources",
+			baseFlags = {
+				area = true,
+				monsterExplode = true,
+			},
+			baseMods = {
+				skill("radius", 22),
+				skill("showAverage", true),
+				skill("corpseExplosionLifeMultiplier", 0),
+				skill("explodeCorpse", true),
+			},
+			stats = {
+				"is_area_damage",
+				"base_skill_show_average_damage_instead_of_dps",
+				"display_skill_deals_secondary_damage",
+				"damage_cannot_be_reflected",
+				"skill_can_add_multiple_charges_per_action",
+			},
+			levels = {
+				[1] = { },
+			},
+		},
+	}
+}
 
-			skills["ThornsPlayer"] = {
-				name = "Thorns",
-				hidden = true,
-				fromItem = true,
-				skillTypes = { [SkillType.Damage] = true },
-				cannotBeSupported = true,
-				qualityStats = {},
-				levels = {
-					[1] = { levelRequirement = 0 },
-				},
-				statSets = {
-					[1] = {
-						label = "Thorns",
-						incrementalEffectiveness = 0,
-						statDescriptionScope = "skill_stat_descriptions",
-						baseFlags = {
-							thorns = true,
-						},
-						baseMods = {
-						},
-						constantStats = {},
-						stats = {},
-						levels = {
-							[1] = {},
-						},
-					},
-				}
-			}
+skills["ThornsPlayer"] = {
+	name = "Thorns",
+	hidden = true,
+	fromItem = true,
+	skillTypes = { [SkillType.Damage] = true },
+	cannotBeSupported = true,
+	qualityStats = {},
+	levels = {
+		[1] = { levelRequirement = 0 },
+	},
+	statSets = {
+		[1] = {
+			label = "Thorns",
+			incrementalEffectiveness = 0,
+			statDescriptionScope = "skill_stat_descriptions",
+			baseFlags = {
+				thorns = true,
+			},
+			baseMods = {
+			},
+			constantStats = {},
+			stats = {},
+			levels = {
+				[1] = {},
+			},
+		},
+	}
+}
 
 skills["TriggeredAcceleratedGrowthOnDrenchPlayer"] = {
 	name = "Accelerated Growth",
@@ -22345,53 +22351,53 @@ skills["BlazingGlarePlayer"] = {
 	altQualityStats = {
 	},
 	levels = {
-		[1] = { cooldown = 1, critChance = 5, levelRequirement = 0, storedUses = 1, },
-		[2] = { cooldown = 1, critChance = 5, levelRequirement = 3, storedUses = 1, },
-		[3] = { cooldown = 1, critChance = 5, levelRequirement = 6, storedUses = 1, },
-		[4] = { cooldown = 1, critChance = 5, levelRequirement = 10, storedUses = 1, },
-		[5] = { cooldown = 1, critChance = 5, levelRequirement = 14, storedUses = 1, },
-		[6] = { cooldown = 1, critChance = 5, levelRequirement = 18, storedUses = 1, },
-		[7] = { cooldown = 1, critChance = 5, levelRequirement = 22, storedUses = 1, },
-		[8] = { cooldown = 1, critChance = 5, levelRequirement = 26, storedUses = 1, },
-		[9] = { cooldown = 1, critChance = 5, levelRequirement = 31, storedUses = 1, },
-		[10] = { cooldown = 1, critChance = 5, levelRequirement = 36, storedUses = 1, },
-		[11] = { cooldown = 1, critChance = 5, levelRequirement = 41, storedUses = 1, },
-		[12] = { cooldown = 1, critChance = 5, levelRequirement = 46, storedUses = 1, },
-		[13] = { cooldown = 1, critChance = 5, levelRequirement = 52, storedUses = 1, },
-		[14] = { cooldown = 1, critChance = 5, levelRequirement = 58, storedUses = 1, },
-		[15] = { cooldown = 1, critChance = 5, levelRequirement = 64, storedUses = 1, },
-		[16] = { cooldown = 1, critChance = 5, levelRequirement = 66, storedUses = 1, },
-		[17] = { cooldown = 1, critChance = 5, levelRequirement = 72, storedUses = 1, },
-		[18] = { cooldown = 1, critChance = 5, levelRequirement = 78, storedUses = 1, },
-		[19] = { cooldown = 1, critChance = 5, levelRequirement = 84, storedUses = 1, },
-		[20] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[21] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[22] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[23] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[24] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[25] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[26] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[27] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[28] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[29] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[30] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[31] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[32] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[33] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[34] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[35] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[36] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[37] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[38] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[39] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
-		[40] = { cooldown = 1, critChance = 5, levelRequirement = 90, storedUses = 1, },
+		[1] = { cooldown = 1, critChance = 7, levelRequirement = 0, storedUses = 1, },
+		[2] = { cooldown = 1, critChance = 7, levelRequirement = 3, storedUses = 1, },
+		[3] = { cooldown = 1, critChance = 7, levelRequirement = 6, storedUses = 1, },
+		[4] = { cooldown = 1, critChance = 7, levelRequirement = 10, storedUses = 1, },
+		[5] = { cooldown = 1, critChance = 7, levelRequirement = 14, storedUses = 1, },
+		[6] = { cooldown = 1, critChance = 7, levelRequirement = 18, storedUses = 1, },
+		[7] = { cooldown = 1, critChance = 7, levelRequirement = 22, storedUses = 1, },
+		[8] = { cooldown = 1, critChance = 7, levelRequirement = 26, storedUses = 1, },
+		[9] = { cooldown = 1, critChance = 7, levelRequirement = 31, storedUses = 1, },
+		[10] = { cooldown = 1, critChance = 7, levelRequirement = 36, storedUses = 1, },
+		[11] = { cooldown = 1, critChance = 7, levelRequirement = 41, storedUses = 1, },
+		[12] = { cooldown = 1, critChance = 7, levelRequirement = 46, storedUses = 1, },
+		[13] = { cooldown = 1, critChance = 7, levelRequirement = 52, storedUses = 1, },
+		[14] = { cooldown = 1, critChance = 7, levelRequirement = 58, storedUses = 1, },
+		[15] = { cooldown = 1, critChance = 7, levelRequirement = 64, storedUses = 1, },
+		[16] = { cooldown = 1, critChance = 7, levelRequirement = 66, storedUses = 1, },
+		[17] = { cooldown = 1, critChance = 7, levelRequirement = 72, storedUses = 1, },
+		[18] = { cooldown = 1, critChance = 7, levelRequirement = 78, storedUses = 1, },
+		[19] = { cooldown = 1, critChance = 7, levelRequirement = 84, storedUses = 1, },
+		[20] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[21] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[22] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[23] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[24] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[25] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[26] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[27] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[28] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[29] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[30] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[31] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[32] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[33] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[34] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[35] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[36] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[37] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[38] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[39] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
+		[40] = { cooldown = 1, critChance = 7, levelRequirement = 90, storedUses = 1, },
 	},
 	statSets = {
 		[1] = {
 			label = "Blazing Glare",
-			baseEffectiveness = 2.2599999904633,
+			baseEffectiveness = 3.4400000572205,
 			incrementalEffectiveness = 0.12999999523163,
-			damageIncrementalEffectiveness = 0.0082000000402331,
+			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
 				area = true, -- is_area_damage stat
@@ -22406,52 +22412,54 @@ skills["BlazingGlarePlayer"] = {
 				"spell_minimum_base_fire_damage",
 				"spell_maximum_base_fire_damage",
 				"is_area_damage",
+				"display_statset_hide_usage_stats",
+				"base_skill_show_average_damage_instead_of_dps",
 			},
 			notMinionStat = {
 				"spell_minimum_base_fire_damage",
 				"spell_maximum_base_fire_damage",
 			},
 			levels = {
-				[1] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 1, },
-				[2] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 3.4519999027252, },
-				[3] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 6.7670001983643, },
-				[4] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 10.307999610901, },
-				[5] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 14.074999809265, },
-				[6] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 18.068000793457, },
-				[7] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 22.287000656128, },
-				[8] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 26.732000350952, },
-				[9] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 31.40299987793, },
-				[10] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 36.299999237061, },
-				[11] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 41.423000335693, },
-				[12] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 46.771999359131, },
-				[13] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 52.34700012207, },
-				[14] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 58.147998809814, },
-				[15] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 64.175003051758, },
-				[16] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 70.428001403809, },
-				[17] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 76.906997680664, },
-				[18] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 83.611999511719, },
-				[19] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 90.542999267578, },
-				[20] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 97.699996948242, },
-				[21] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 105.08300018311, },
-				[22] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 112.69200134277, },
-				[23] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 120.52700042725, },
-				[24] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 128.58799743652, },
-				[25] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 136.875, },
-				[26] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 145.38800048828, },
-				[27] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 154.12699890137, },
-				[28] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 163.09199523926, },
-				[29] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 172.28300476074, },
-				[30] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 181.69999694824, },
-				[31] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 191.34300231934, },
-				[32] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 201.21200561523, },
-				[33] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 211.30700683594, },
-				[34] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 221.62800598145, },
-				[35] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 232.17500305176, },
-				[36] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 242.94799804688, },
-				[37] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 253.94700622559, },
-				[38] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 265.17199707031, },
-				[39] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 276.62298583984, },
-				[40] = { 300, 520, statInterpolation = { 1, 1, }, actorLevel = 288.29998779297, },
+				[1] = { 11, 16, statInterpolation = { 1, 1, }, actorLevel = 1, },
+				[2] = { 14, 22, statInterpolation = { 1, 1, }, actorLevel = 3.4519999027252, },
+				[3] = { 20, 30, statInterpolation = { 1, 1, }, actorLevel = 6.7670001983643, },
+				[4] = { 26, 39, statInterpolation = { 1, 1, }, actorLevel = 10.307999610901, },
+				[5] = { 33, 49, statInterpolation = { 1, 1, }, actorLevel = 14.074999809265, },
+				[6] = { 41, 61, statInterpolation = { 1, 1, }, actorLevel = 18.068000793457, },
+				[7] = { 49, 74, statInterpolation = { 1, 1, }, actorLevel = 22.287000656128, },
+				[8] = { 59, 89, statInterpolation = { 1, 1, }, actorLevel = 26.732000350952, },
+				[9] = { 71, 106, statInterpolation = { 1, 1, }, actorLevel = 31.40299987793, },
+				[10] = { 84, 126, statInterpolation = { 1, 1, }, actorLevel = 36.299999237061, },
+				[11] = { 98, 148, statInterpolation = { 1, 1, }, actorLevel = 41.423000335693, },
+				[12] = { 115, 173, statInterpolation = { 1, 1, }, actorLevel = 46.771999359131, },
+				[13] = { 134, 201, statInterpolation = { 1, 1, }, actorLevel = 52.34700012207, },
+				[14] = { 156, 233, statInterpolation = { 1, 1, }, actorLevel = 58.147998809814, },
+				[15] = { 180, 270, statInterpolation = { 1, 1, }, actorLevel = 64.175003051758, },
+				[16] = { 208, 312, statInterpolation = { 1, 1, }, actorLevel = 70.428001403809, },
+				[17] = { 240, 360, statInterpolation = { 1, 1, }, actorLevel = 76.906997680664, },
+				[18] = { 276, 415, statInterpolation = { 1, 1, }, actorLevel = 83.611999511719, },
+				[19] = { 318, 477, statInterpolation = { 1, 1, }, actorLevel = 90.542999267578, },
+				[20] = { 366, 548, statInterpolation = { 1, 1, }, actorLevel = 97.699996948242, },
+				[21] = { 420, 630, statInterpolation = { 1, 1, }, actorLevel = 105.08300018311, },
+				[22] = { 482, 724, statInterpolation = { 1, 1, }, actorLevel = 112.69200134277, },
+				[23] = { 554, 831, statInterpolation = { 1, 1, }, actorLevel = 120.52700042725, },
+				[24] = { 636, 954, statInterpolation = { 1, 1, }, actorLevel = 128.58799743652, },
+				[25] = { 731, 1096, statInterpolation = { 1, 1, }, actorLevel = 136.875, },
+				[26] = { 840, 1260, statInterpolation = { 1, 1, }, actorLevel = 145.38800048828, },
+				[27] = { 965, 1448, statInterpolation = { 1, 1, }, actorLevel = 154.12699890137, },
+				[28] = { 1110, 1666, statInterpolation = { 1, 1, }, actorLevel = 163.09199523926, },
+				[29] = { 1278, 1917, statInterpolation = { 1, 1, }, actorLevel = 172.28300476074, },
+				[30] = { 1472, 2208, statInterpolation = { 1, 1, }, actorLevel = 181.69999694824, },
+				[31] = { 1696, 2545, statInterpolation = { 1, 1, }, actorLevel = 191.34300231934, },
+				[32] = { 1957, 2936, statInterpolation = { 1, 1, }, actorLevel = 201.21200561523, },
+				[33] = { 2260, 3390, statInterpolation = { 1, 1, }, actorLevel = 211.30700683594, },
+				[34] = { 2612, 3918, statInterpolation = { 1, 1, }, actorLevel = 221.62800598145, },
+				[35] = { 3023, 4534, statInterpolation = { 1, 1, }, actorLevel = 232.17500305176, },
+				[36] = { 3501, 5252, statInterpolation = { 1, 1, }, actorLevel = 242.94799804688, },
+				[37] = { 4061, 6091, statInterpolation = { 1, 1, }, actorLevel = 253.94700622559, },
+				[38] = { 4715, 7073, statInterpolation = { 1, 1, }, actorLevel = 265.17199707031, },
+				[39] = { 5482, 8223, statInterpolation = { 1, 1, }, actorLevel = 276.62298583984, },
+				[40] = { 6382, 9572, statInterpolation = { 1, 1, }, actorLevel = 288.29998779297, },
 			},
 		},
 	}
@@ -23191,6 +23199,7 @@ skills["BloodstalkerPlayer"] = {
 				{ "skill_stealth_art_variation", 1 },
 				{ "base_skill_buff_movement_speed_+%_to_apply", 10 },
 				{ "bloodstalker_%_maximum_life_recovered_on_marked_kill", 15 },
+				{ "active_skill_unscalable_area_of_effect_radius", 50 },
 			},
 			stats = {
 				"skill_shade_base_maximum_life",
@@ -27882,46 +27891,46 @@ skills["HeraldOfChayulaActivePlayer"] = {
 	altQualityStats = {
 	},
 	levels = {
-		[1] = { levelRequirement = 0, },
-		[2] = { levelRequirement = 0, },
-		[3] = { levelRequirement = 0, },
-		[4] = { levelRequirement = 0, },
-		[5] = { levelRequirement = 0, },
-		[6] = { levelRequirement = 0, },
-		[7] = { levelRequirement = 0, },
-		[8] = { levelRequirement = 0, },
-		[9] = { levelRequirement = 0, },
-		[10] = { levelRequirement = 0, },
-		[11] = { levelRequirement = 0, },
-		[12] = { levelRequirement = 0, },
-		[13] = { levelRequirement = 0, },
-		[14] = { levelRequirement = 0, },
-		[15] = { levelRequirement = 0, },
-		[16] = { levelRequirement = 0, },
-		[17] = { levelRequirement = 0, },
-		[18] = { levelRequirement = 0, },
-		[19] = { levelRequirement = 0, },
-		[20] = { levelRequirement = 0, },
-		[21] = { levelRequirement = 0, },
-		[22] = { levelRequirement = 0, },
-		[23] = { levelRequirement = 0, },
-		[24] = { levelRequirement = 0, },
-		[25] = { levelRequirement = 0, },
-		[26] = { levelRequirement = 0, },
-		[27] = { levelRequirement = 0, },
-		[28] = { levelRequirement = 0, },
-		[29] = { levelRequirement = 0, },
-		[30] = { levelRequirement = 0, },
-		[31] = { levelRequirement = 0, },
-		[32] = { levelRequirement = 0, },
-		[33] = { levelRequirement = 0, },
-		[34] = { levelRequirement = 0, },
-		[35] = { levelRequirement = 0, },
-		[36] = { levelRequirement = 0, },
-		[37] = { levelRequirement = 0, },
-		[38] = { levelRequirement = 0, },
-		[39] = { levelRequirement = 0, },
-		[40] = { levelRequirement = 0, },
+		[1] = { attackTime = 600, levelRequirement = 0, },
+		[2] = { attackTime = 600, levelRequirement = 0, },
+		[3] = { attackTime = 600, levelRequirement = 0, },
+		[4] = { attackTime = 600, levelRequirement = 0, },
+		[5] = { attackTime = 600, levelRequirement = 0, },
+		[6] = { attackTime = 600, levelRequirement = 0, },
+		[7] = { attackTime = 600, levelRequirement = 0, },
+		[8] = { attackTime = 600, levelRequirement = 0, },
+		[9] = { attackTime = 600, levelRequirement = 0, },
+		[10] = { attackTime = 600, levelRequirement = 0, },
+		[11] = { attackTime = 600, levelRequirement = 0, },
+		[12] = { attackTime = 600, levelRequirement = 0, },
+		[13] = { attackTime = 600, levelRequirement = 0, },
+		[14] = { attackTime = 600, levelRequirement = 0, },
+		[15] = { attackTime = 600, levelRequirement = 0, },
+		[16] = { attackTime = 600, levelRequirement = 0, },
+		[17] = { attackTime = 600, levelRequirement = 0, },
+		[18] = { attackTime = 600, levelRequirement = 0, },
+		[19] = { attackTime = 600, levelRequirement = 0, },
+		[20] = { attackTime = 600, levelRequirement = 0, },
+		[21] = { attackTime = 600, levelRequirement = 0, },
+		[22] = { attackTime = 600, levelRequirement = 0, },
+		[23] = { attackTime = 600, levelRequirement = 0, },
+		[24] = { attackTime = 600, levelRequirement = 0, },
+		[25] = { attackTime = 600, levelRequirement = 0, },
+		[26] = { attackTime = 600, levelRequirement = 0, },
+		[27] = { attackTime = 600, levelRequirement = 0, },
+		[28] = { attackTime = 600, levelRequirement = 0, },
+		[29] = { attackTime = 600, levelRequirement = 0, },
+		[30] = { attackTime = 600, levelRequirement = 0, },
+		[31] = { attackTime = 600, levelRequirement = 0, },
+		[32] = { attackTime = 600, levelRequirement = 0, },
+		[33] = { attackTime = 600, levelRequirement = 0, },
+		[34] = { attackTime = 600, levelRequirement = 0, },
+		[35] = { attackTime = 600, levelRequirement = 0, },
+		[36] = { attackTime = 600, levelRequirement = 0, },
+		[37] = { attackTime = 600, levelRequirement = 0, },
+		[38] = { attackTime = 600, levelRequirement = 0, },
+		[39] = { attackTime = 600, levelRequirement = 0, },
+		[40] = { attackTime = 600, levelRequirement = 0, },
 	},
 	statSets = {
 		[1] = {
@@ -28660,12 +28669,39 @@ skills["InfernalStepPlayer"] = {
 		[39] = { attackSpeedMultiplier = -51, baseMultiplier = 10.08, levelRequirement = 90, cost = { Mana = 0, }, },
 		[40] = { attackSpeedMultiplier = -51, baseMultiplier = 10.86, levelRequirement = 90, cost = { Mana = 0, }, },
 	},
+	preDamageFunc = function(activeSkill, output, breakdown)
+		local strikes = activeSkill.skillData.baseFlickers + activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "AdditionalFlickersPerSacrificialFlame")
+		activeSkill.skillData.averageBurstHits = strikes
+		local speedMult = 1 + activeSkill.skillData.flickerMoreSpeed / 100
+		-- The first strike is at normal speed and the rest have more Attack Speed, so average it over the whole sequence
+		if strikes > 1 then
+			local averageMore = strikes / (1 + (strikes - 1) / speedMult)
+			activeSkill.skillModList:NewMod("Speed", "MORE", (averageMore - 1) * 100, "Infernal Step strikes", ModFlag.Attack)
+		end
+	end,
 	statSets = {
 		[1] = {
 			label = "Infernal Step",
 			baseEffectiveness = 0,
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "infernal_step",
+			statMap = {
+				["take_x_fire_damage_per_sacrificial_flame_stack_on_skill_use"] = {
+					skill("fireDamagePerFlame")
+				},
+				["passions_rebuke_extra_flickers_per_sacrificial_flame_stack"] = {
+					mod("AdditionalFlickersPerSacrificialFlame", "BASE", nil, 0, 0, { type = "Multiplier", var = "SacrificialFlame" }),
+				},
+				["flicker_strike_repeat_attack_speed_+%_final"] = {
+					skill("flickerMoreSpeed", nil)
+				},
+				["damage_+%_final_per_sacrificial_flame_stack"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "SacrificialFlame" })
+				},
+				["passions_rebuke_base_flicker_count"] = {
+					skill("baseFlickers", nil)
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -29882,7 +29918,7 @@ skills["KineticOverloadPlayer"] = {
 	fromItem = true, -- granted by UniqueKineticOverloadSkill1
 	color = 4,
 	description = "Raise your Crossbow to Block all incoming Blockable hits. While your Crossbow is raised Blocked Hits build up Heavy Stun on you. Releasing shortly after you Block a Hit creates a kinetic blast, dealing Physical damage to enemies in front of you. Deals more damage based on your Heavy Stun Buildup.",
-	skillTypes = { [SkillType.Channel] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.Melee] = true, [SkillType.NotUsedByDuplicants] = true, },
+	skillTypes = { [SkillType.Channel] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.Melee] = true, [SkillType.NotUsedByDuplicants] = true, [SkillType.ActiveBlock] = true, [SkillType.DoesNotBreakStealth] = true, },
 	weaponTypes = {
 		["Crossbow"] = true,
 	},
@@ -30147,7 +30183,7 @@ skills["MountedChargePlayer"] = {
 	icon = "Art/2DArt/SkillIcons/KnightChariotChargeSkill.dds",
 	fromTree = true, -- granted by AscendancyDuelist2Notable5
 	color = 4,
-	description = "Build Glory by Attacking enemies. When you have maximum Glory, you may Channel to ride into battle on the Liberator's Chariot, causing significant Stun buildup, pushing through enemies and exploding when crashing into obstacles that cannot be pushed. Provides a Banner Aura while Channelling which is placed when the charge ends. The speed of this Skill is affected by movement speed insteaf of Attack speed.",
+	description = "Build Glory by Attacking enemies. When you have maximum Glory, you may Channel to ride into battle on the Liberator's Chariot, causing significant Stun buildup and exploding when crashing into obstacles. Provides a Banner Aura while Channelling which is placed when the charge ends. The speed of this Skill is affected by movement speed instead of Attack speed.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.Channel] = true, [SkillType.Travel] = true, [SkillType.HasUsageCondition] = true, [SkillType.CanGainGlory] = true, [SkillType.Banner] = true, [SkillType.Duration] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -32339,7 +32375,7 @@ skills["PerfectDrawPlayer"] = {
 				{ "perfect_strike_timing_window_base_ms", 300 },
 				{ "base_melee_dash_range", 60 },
 				{ "perfect_draw_minimum_dash_range", 20 },
-				{ "active_skill_base_area_of_effect_radius", 26 },
+				{ "active_skill_base_area_of_effect_radius", 16 },
 				{ "channel_end_duration_as_%_of_use_time", 61 },
 				{ "base_maximum_channel_time_ms", 2500 },
 			},
@@ -32405,10 +32441,11 @@ skills["PerfectDrawPlayer"] = {
 				{ "perfect_strike_timing_window_base_ms", 300 },
 				{ "base_melee_dash_range", 60 },
 				{ "perfect_draw_minimum_dash_range", 20 },
-				{ "active_skill_base_area_of_effect_radius", 26 },
+				{ "active_skill_base_area_of_effect_radius", 16 },
 				{ "channel_end_duration_as_%_of_use_time", 61 },
 				{ "base_maximum_channel_time_ms", 2500 },
 				{ "base_melee_dash_range", 40 },
+				{ "melee_range_+", 10 },
 			},
 			stats = {
 				"attack_speed_cannot_be_modified",
@@ -35611,7 +35648,7 @@ skills["SummonSpiritOfNgamahuPlayer"] = {
 	icon = "Art/2DArt/SkillIcons/AshcallerAncestralSpirits.dds",
 	fromItem = true, -- granted by UniqueSummonSpiritOfNgamahu1
 	color = 4,
-	description = "Summons a Spirit of Ngamahu when you Hit enemies with Ancestrally Boosted Fire Spells. Spirits of Ngamahu seek out enemies and cast your Ancestral Flame spell.",
+	description = "While active, manifest a Spirit of Ngamahu when you or your Meta Minions Hit enemies with Ancestrally Boosted Fire Spells. Spirits of Ngamahu seek out enemies and cast your Ancestral Flame spell.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Duration] = true, [SkillType.Triggerable] = true, [SkillType.Fire] = true, [SkillType.UsableWhileMoving] = true, [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Persistent] = true, [SkillType.Buff] = true, [SkillType.AreaSpell] = true, },
 	castTime = 1,
 	qualityStats = {
@@ -35800,6 +35837,7 @@ skills["SpiritOfNgamahuSpell"] = {
 				"spell_minimum_base_fire_damage",
 				"spell_maximum_base_fire_damage",
 				"is_area_damage",
+				"usable_while_shapeshifted",
 			},
 			notMinionStat = {
 				"spell_minimum_base_fire_damage",
@@ -40136,7 +40174,7 @@ skills["WeaponmasterTriggeredBladePillarPlayer"] = {
 	fromTree = true, -- granted by AscendancyDuelist1StyleSelection1Choice1
 	color = 4,
 	description = "Your Blackguard training showed you the power of shocking brutality. Your Slams Trigger Blades of the Blackguard to erupt at their target location, dealing damage to nearby targets. These blades can be charged with Chaining Lightning beams, causing them to fire their own periodic Chain Lightning.",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.AttackInPlace] = true, [SkillType.Limit] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Sustained] = true, [SkillType.Duration] = true, [SkillType.BuriedBlade] = true, [SkillType.SpecialAncestralBoost] = true, [SkillType.Cooldown] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.AttackInPlace] = true, [SkillType.Limit] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Sustained] = true, [SkillType.Duration] = true, [SkillType.BuriedBlade] = true, [SkillType.SpecialAncestralBoost] = true, [SkillType.Cooldown] = true, [SkillType.Area] = true, },
 	weaponTypes = {
 		["Bow"] = true,
 		["Claw"] = true,
@@ -40749,7 +40787,7 @@ skills["BrinerotConduitPlayer"] = {
 	fromTree = true, -- granted by AscendancyDuelist1StyleSelection2Choice3
 	color = 4,
 	description = "Charge your weapon and hurl it at the target location, creating an electrified Conduit. Striking the Conduit Triggers Living Conduits to emerge and fire lightning bolts at enemies. Projectiles that pass through the Conduit cause it to Trigger deadly Brinerot Arcs. Reusing this Skill recalls your weapon.",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.ToggleSpawnedObjectTargetable_DefaultOn] = true, [SkillType.Cooldown] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Lightning] = true, [SkillType.ObjectDurability] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.ToggleSpawnedObjectTargetable_DefaultOn] = true, [SkillType.Cooldown] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Lightning] = true, [SkillType.ObjectDurability] = true, [SkillType.Melee] = true, [SkillType.Hit] = true, },
 	weaponTypes = {
 		["Claw"] = true,
 		["Dagger"] = true,
@@ -40819,6 +40857,7 @@ skills["BrinerotConduitPlayer"] = {
 			baseFlags = {
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				duration = true, -- duration stat with Duration type
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 30000 },
@@ -40827,7 +40866,7 @@ skills["BrinerotConduitPlayer"] = {
 				{ "movement_speed_+%_final_while_performing_action", -50 },
 				{ "movement_speed_acceleration_+%_per_second_while_performing_action", 160 },
 				{ "movement_speed_while_performing_action_locked_duration_%", 50 },
-				{ "active_skill_base_secondary_area_of_effect_radius", 50 },
+				{ "active_skill_base_secondary_area_of_effect_radius", 26 },
 			},
 			stats = {
 				"base_deal_no_damage",
@@ -40889,6 +40928,7 @@ skills["BrinerotConduitPlayer"] = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				duration = true, -- duration stat with Duration type
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 30000 },
@@ -40896,7 +40936,7 @@ skills["BrinerotConduitPlayer"] = {
 				{ "movement_speed_+%_final_while_performing_action", -50 },
 				{ "movement_speed_acceleration_+%_per_second_while_performing_action", 160 },
 				{ "movement_speed_while_performing_action_locked_duration_%", 50 },
-				{ "active_skill_base_secondary_area_of_effect_radius", 50 },
+				{ "active_skill_base_secondary_area_of_effect_radius", 26 },
 				{ "active_skill_base_area_of_effect_radius", 30 },
 			},
 			stats = {
@@ -41588,7 +41628,7 @@ skills["RedbladeForgePlayer"] = {
 	fromTree = true, -- granted by AscendancyDuelist1StyleSelection2Choice1
 	color = 4,
 	description = "Superheat your weapon and hurl it at the target location, encapsulating it in a molten sphere. Standing near the sphere periodically grants you Redblade-Forged, which is Consumed by your Strikes to unleash a fiery flare. Slams that hit the sphere cause an eruption of lava. Reusing this Skill recalls your weapon.",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.ToggleSpawnedObjectTargetable_DefaultOn] = true, [SkillType.Cooldown] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Fire] = true, [SkillType.ObjectDurability] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.ToggleSpawnedObjectTargetable_DefaultOn] = true, [SkillType.Cooldown] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Fire] = true, [SkillType.ObjectDurability] = true, [SkillType.Melee] = true, [SkillType.Hit] = true, },
 	weaponTypes = {
 		["Claw"] = true,
 		["Dagger"] = true,
@@ -41659,6 +41699,7 @@ skills["RedbladeForgePlayer"] = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				duration = true, -- duration stat with Duration type
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 10000 },
@@ -41733,6 +41774,7 @@ skills["RedbladeForgePlayer"] = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				duration = true, -- duration stat with Duration type
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 10000 },
@@ -41805,7 +41847,7 @@ skills["RedbladeForgeFlarePlayer"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/RedbladeForgeSkill.dds",
 	fromTree = true, -- granted by AscendancyDuelist1StyleSelection2Choice1
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.Fire] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.Fire] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Melee] = true, },
 	weaponTypes = {
 		["Claw"] = true,
 		["Dagger"] = true,
@@ -41874,6 +41916,7 @@ skills["RedbladeForgeFlarePlayer"] = {
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 50 },
@@ -41942,7 +41985,7 @@ skills["RedbladeForgeEruptionPlayer"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/RedbladeForgeSkill.dds",
 	fromTree = true, -- granted by AscendancyDuelist1StyleSelection2Choice1
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.Fire] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Cooldown] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.Fire] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Cooldown] = true, [SkillType.Melee] = true, },
 	weaponTypes = {
 		["Claw"] = true,
 		["Dagger"] = true,
@@ -42011,6 +42054,7 @@ skills["RedbladeForgeEruptionPlayer"] = {
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 32 },
@@ -42728,7 +42772,7 @@ skills["SandDiskPlayer"] = {
 	fromTree = true, -- granted by AscendancyDuelist1StyleSelection1Choice3
 	color = 4,
 	description = "Barely scraping a living surrounded by the sands of a harsh desert has taught you many tricks. Trigger a Sand Disk when you Heavy Stun a target.",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Duration] = true, [SkillType.Sustained] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Duration] = true, [SkillType.Sustained] = true, [SkillType.CreatesSandDisk] = true, },
 	castTime = 1,
 	qualityStats = {
 		{ "base_skill_effect_duration", 20, {  } },
@@ -42854,7 +42898,7 @@ skills["MutewindTempestPlayer"] = {
 	fromTree = true, -- granted by AscendancyDuelist1StyleSelection2Choice2
 	color = 4,
 	description = "Coat your weapon in frost and hurl it at the target location, enveloping it in an icy Tempest. Non-Returning Projectiles that touch the Tempest are copied and Trigger a burst of ice at the end of their flight. Slamming the Tempest Triggers bursts of ice under nearby enemies. Reusing this Skill recalls your weapon.",
-	skillTypes = { [SkillType.Attack] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.ToggleSpawnedObjectTargetable_DefaultOn] = true, [SkillType.Cooldown] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Cold] = true, [SkillType.ObjectDurability] = true, },
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.ToggleSpawnedObjectTargetable_DefaultOn] = true, [SkillType.Cooldown] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Cold] = true, [SkillType.ObjectDurability] = true, [SkillType.Melee] = true, [SkillType.Hit] = true, },
 	weaponTypes = {
 		["Claw"] = true,
 		["Dagger"] = true,
@@ -42925,6 +42969,7 @@ skills["MutewindTempestPlayer"] = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				duration = true, -- duration stat with Duration type
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 10000 },
@@ -43000,6 +43045,7 @@ skills["MutewindTempestPlayer"] = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				duration = true, -- duration stat with Duration type
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 10000 },
@@ -43455,4 +43501,4 @@ skills["WerewolfPackPlayer"] = {
 			},
 		},
 	}
-}			end
+}end
