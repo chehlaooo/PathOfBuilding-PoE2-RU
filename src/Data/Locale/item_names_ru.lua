@@ -2584,4 +2584,6 @@ for _, entry in pairs(catalog.bases)do
  end
 end
 catalog.bases=mapped
+catalog.uniques["Cradle of Blood"]={["Anemic Flask"]={name="Колыбель крови",wordId=3788094836}}
+catalog.uniques["Pale Sovereign's Demand"]={Diamond={name="Наказ Бледного владыки",wordId=1640238573}}
 return catalog

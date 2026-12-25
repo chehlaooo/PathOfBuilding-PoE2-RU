@@ -32676,4 +32676,16 @@ for shape,entries in pairs(reverse)do old.reverse[shape]=entries end
 
 old.forward["ambushing hits inflict poison"]={{pattern="^ambushing hits inflict poison$",text="Удары из засады отравляют врага",positions={}}}
 old.reverse["удары из засады отравляют врага"]={{pattern="^удары из засады отравляют врага$",text="Ambushing Hits inflict Poison",positions={}}}
+local blood={}
+old.reviewedItems["Cradle of Blood"]=blood
+blood["no mana recovery"]={{pattern="^no mana recovery$",text="Не восстанавливает ману",positions={}}}
+old.reverse["не восстанавливает ману"]={{pattern="^не восстанавливает ману$",text="No Mana Recovery",positions={}}}
+blood["gains # charges when you use a skill per #% of maximum life in that skill's upfront cost"]={{pattern="^gains ([%d%.,%(%)%-]+) charges when you use a skill per 1%% of maximum life in that skill's upfront cost$",text="При использовании умения получает {0} зарядов за каждый 1% максимума здоровья, потраченный на начальную стоимость умения",positions={1}}}
+old.reverse["при использовании умения получает # зарядов за каждый #% максимума здоровья, потраченный на начальную стоимость умения"]={{pattern="^при использовании умения получает ([%d%.,%(%)%-]+) зарядов за каждый 1%% максимума здоровья, потраченный на начальную стоимость умения$",text="Gains {0} Charges when you use a skill per 1% of maximum Life in that Skill's Upfront Cost",positions={1}}}
+blood["#% increased maximum charges"]={{pattern="^([%d%.,%(%)%-]+)%% increased maximum charges$",text="{0}% увеличение максимума зарядов",positions={1}}}
+old.reverse["#% увеличение максимума зарядов"]={{pattern="^([%d%.,%(%)%-]+)%% увеличение максимума зарядов$",text="{0}% increased maximum Charges",positions={1}}}
+blood["requires no charge to use"]={{pattern="^requires no charge to use$",text="Не требует зарядов для использования",positions={}}}
+old.reverse["не требует зарядов для использования"]={{pattern="^не требует зарядов для использования$",text="Requires no charge to use",positions={}}}
+blood["consumes all charges when used to grant bloodwell for # seconds"]={{pattern="^consumes all charges when used to grant bloodwell for ([%d%.,%(%)%-]+) seconds$",text="При использовании поглощает все заряды и дарует Колодец крови на {0} сек.",positions={1}}}
+old.reverse["при использовании поглощает все заряды и дарует колодец крови на # сек."]={{pattern="^при использовании поглощает все заряды и дарует колодец крови на ([%d%.,%(%)%-]+) сек%.$",text="Consumes all charges when used to grant Bloodwell for {0} seconds",positions={1}}}
 return old

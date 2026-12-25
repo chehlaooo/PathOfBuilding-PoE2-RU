@@ -43029,4 +43029,199 @@ e.stats["30% increased Life Recovery from Flasks"]="30% увеличение в�
 e.questLabels["30% increased Mana Recovery from Flasks"]="Восстановление маны"
 e.stats["30% increased Mana Recovery from Flasks"]="30% увеличение восстановления маны от флаконов"
 end
+-- RU028 exact
+do local e=current.nodes[32905] or {}; current.nodes[32905]=e; e.en="Entwined Realities"; e.name="Переплетённые реальности"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["Non-Keystone Passive Skills in Very Large Radius of allocated Keystone Passive Skills can be allocated without being connected to your tree"]="Неключевые пассивные умения в очень большом радиусе от изученных ключевых пассивных умений можно изучать без связи с вашим деревом"
+end
+do local e=current.nodes[15622] or {}; current.nodes[15622]=e; e.en="Target: Cadigan's Forge"; e.name="Цель: Кузня Кадигана"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["Chosen Skill has 100% increased Runic Ward Cost Efficiency and no base Reservation"]="У выбранного умения на 100% повышена эффективность затрат рунического барьера и нет базового удержания ресурсов"
+end
+do local e=current.nodes[26821] or {}; current.nodes[26821]=e; e.en="Cast Speed"; e.name="Скорость сотворения чар"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["3% increased Cast Speed"]="3% повышение скорости сотворения чар"
+end
+do local e=current.nodes[8618] or {}; current.nodes[8618]=e; e.en="Elemental Damage"; e.name="Урон от стихий"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["10% increased Elemental Damage"]="10% увеличение урона от стихий"
+end
+do local e=current.nodes[39228] or {}; current.nodes[39228]=e; e.en="Fire Penetration and Fire Damage"; e.name="Пробивание сопротивления огню и урон от огня"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["8% increased Fire Damage"]="8% увеличение урона от огня"
+e.stats["Damage Penetrates 6% Fire Resistance"]="Урон пробивает 6% сопротивления огню"
+end
+do local e=current.nodes[32427] or {}; current.nodes[32427]=e; e.en="Cold Penetration and Cold Damage"; e.name="Пробивание сопротивления холоду и урон от холода"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["8% increased Cold Damage"]="8% увеличение урона от холода"
+e.stats["Damage Penetrates 6% Cold Resistance"]="Урон пробивает 6% сопротивления холоду"
+end
+do local e=current.nodes[38300] or {}; current.nodes[38300]=e; e.en="Flammability Magnitude and Ignite Magnitude"; e.name="Величина воспламеняемости и поджога"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["10% increased Ignite Magnitude"]="10% увеличение силы поджога"
+e.stats["30% increased Flammability Magnitude"]="30% увеличение силы Горючести"
+end
+do local e=current.nodes[62603] or {}; current.nodes[62603]=e; e.en="Fire Penetration and Fire Damage"; e.name="Пробивание сопротивления огню и урон от огня"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["8% increased Fire Damage"]="8% увеличение урона от огня"
+e.stats["Damage Penetrates 6% Fire Resistance"]="Урон пробивает 6% сопротивления огню"
+end
+do local e=current.nodes[42127] or {}; current.nodes[42127]=e; e.en="Fire Penetration and Fire Damage"; e.name="Пробивание сопротивления огню и урон от огня"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["8% increased Fire Damage"]="8% увеличение урона от огня"
+e.stats["Damage Penetrates 6% Fire Resistance"]="Урон пробивает 6% сопротивления огню"
+end
+do local e=current.nodes[17025] or {}; current.nodes[17025]=e; e.en="Lightning Damage"; e.name="Урон от молнии"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["12% increased Lightning Damage"]="12% увеличение урона от молнии"
+end
+do local e=current.nodes[14363] or {}; current.nodes[14363]=e; e.en="Lightning Penetration and Lightning Damage"; e.name="Пробивание сопротивления молнии и урон от молнии"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["8% increased Lightning Damage"]="8% увеличение урона от молнии"
+e.stats["Damage Penetrates 6% Lightning Resistance"]="Урон пробивает 6% сопротивления молнии"
+end
+do local e=current.nodes[21855] or {}; current.nodes[21855]=e; e.en="Elemental Mastery"; e.name="Мастерство стихий"; e.stats=e.stats or {}; e.strictTree10=true
+end
+do local e=current.nodes[52548] or {}; current.nodes[52548]=e; e.en="Echoed Spell Area of Effect"; e.name="Область действия повторённых чар"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["Echoed Spells have 8% increased Area of Effect"]="8% увеличение области действия повторённых чар"
+end
+do local e=current.nodes[13333] or {}; current.nodes[13333]=e; e.en="Cold Damage"; e.name="Урон от холода"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["12% increased Cold Damage"]="12% увеличение урона от холода"
+end
+do local e=current.nodes[18086] or {}; current.nodes[18086]=e; e.en="Breath of Ice"; e.name="Дыхание холода"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["15% increased Cold Damage"]="15% увеличение урона от холода"
+end
+do local e=current.nodes[5084] or {}; current.nodes[5084]=e; e.en="Flammability Magnitude and Fire Damage"; e.name="Сила горючести и урон от огня"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["30% increased Flammability Magnitude"]="30% увеличение силы Горючести"
+e.stats["8% increased Fire Damage"]="8% увеличение урона от огня"
+end
+do local e=current.nodes[41573] or {}; current.nodes[41573]=e; e.en="Fire Penetration and Fire Damage"; e.name="Пробивание сопротивления огню и урон от огня"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["8% increased Fire Damage"]="8% увеличение урона от огня"
+e.stats["Damage Penetrates 6% Fire Resistance"]="Урон пробивает 6% сопротивления огню"
+end
+do local e=current.nodes[62844] or {}; current.nodes[62844]=e; e.en="Cold Penetration and Cold Damage"; e.name="Пробивание сопротивления холоду и урон от холода"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["8% increased Cold Damage"]="8% увеличение урона от холода"
+e.stats["Damage Penetrates 6% Cold Resistance"]="Урон пробивает 6% сопротивления холоду"
+end
+do local e=current.nodes[61529] or {}; current.nodes[61529]=e; e.en="Trap Mastery"; e.name="Мастерство ловушек"; e.stats=e.stats or {}; e.strictTree10=true
+end
+do local e=current.nodes[48699] or {}; current.nodes[48699]=e; e.en="Frostwalker"; e.name="Ледоход"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["5% reduced Movement Speed Penalty from using Cold Skills while moving"]="5% уменьшение штрафа к скорости передвижения во время использования умений холода"
+end
+do local e=current.nodes[62963] or {}; current.nodes[62963]=e; e.en="Flamewalker"; e.name="Огнеход"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["5% reduced Movement Speed Penalty from using Fire Skills while moving"]="5% уменьшение штрафа к скорости передвижения при использовании умений огня во время передвижения"
+end
+do local e=current.nodes[54911] or {}; current.nodes[54911]=e; e.en="Firestarter"; e.name="Несущий огонь"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["Enemies Ignited by you have -15% to Fire Resistance"]="У подожжённых вами врагов -15% к сопротивлению огню"
+end
+do local e=current.nodes[1700] or {}; current.nodes[1700]=e; e.en="Cold Damage"; e.name="Урон от холода"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["12% increased Cold Damage"]="12% увеличение урона от холода"
+end
+do local e=current.nodes[49751] or {}; current.nodes[49751]=e; e.en="Exposure Effect"; e.name="Эффект восприимчивости"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["15% increased Exposure Effect"]="15% усиление эффекта восприимчивости"
+end
+do local e=current.nodes[22031] or {}; current.nodes[22031]=e; e.en="Trap Cooldown Recovery Rate"; e.name="Скорость перезарядки ловушек"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["10% increased Cooldown Recovery Rate for throwing Traps"]="10% повышение скорости перезарядки броска ловушек"
+end
+do local e=current.nodes[46300] or {}; current.nodes[46300]=e; e.en="Flammability Magnitude and Fire Damage"; e.name="Сила горючести и урон от огня"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["30% increased Flammability Magnitude"]="30% увеличение силы Горючести"
+e.stats["8% increased Fire Damage"]="8% увеличение урона от огня"
+end
+do local e=current.nodes[52774] or {}; current.nodes[52774]=e; e.en="Flammability Magnitude and Fire Damage"; e.name="Сила горючести и урон от огня"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["30% increased Flammability Magnitude"]="30% увеличение силы Горючести"
+e.stats["8% increased Fire Damage"]="8% увеличение урона от огня"
+end
+do local e=current.nodes[43250] or {}; current.nodes[43250]=e; e.en="Adaptive Skin"; e.name="Привычная кожа"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["+2% to Maximum Resistances of each Elemental Damage Type you have been Hit with Recently"]="+2% к максимальному сопротивлению каждой стихии, урон от которой вы недавно получили от удара"
+end
+do local e=current.nodes[54612] or {}; current.nodes[54612]=e; e.en="Cast Speed"; e.name="Скорость сотворения чар"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["3% increased Cast Speed"]="3% повышение скорости сотворения чар"
+end
+do local e=current.nodes[64295] or {}; current.nodes[64295]=e; e.en="Trap Detonation Time"; e.name="Время до взрыва ловушки"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["10% reduced Trap Detonation Time"]="10% сокращение времени до взрыва ловушки"
+end
+do local e=current.nodes[64037] or {}; current.nodes[64037]=e; e.en="Infinite Incantation"; e.name="Бесконечное заклинание"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["6% increased Cast Speed per Spell Echoed Recently, up to 30%"]="6% повышение скорости сотворения чар за каждые недавно повторённые чары, вплоть до 30%"
+end
+do local e=current.nodes[61338] or {}; current.nodes[61338]=e; e.en="Breath of Lightning"; e.name="Дыхание молнии"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["15% increased Lightning Damage"]="15% увеличение урона от молнии"
+end
+do local e=current.nodes[61170] or {}; current.nodes[61170]=e; e.en="Fire Damage"; e.name="Урон от огня"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["12% increased Fire Damage"]="12% увеличение урона от огня"
+end
+do local e=current.nodes[9609] or {}; current.nodes[9609]=e; e.en="Prospero's Pact"; e.name="Пакт Просперо"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["First Trap: 11% chance for Damage with Hits to be Lucky"]="Первая ловушка — с вероятностью 11% урон от ударов удачлив"
+e.stats["Second Trap: 33% chance for Damage with Hits to be Lucky"]="Вторая ловушка — с вероятностью 33% урон от ударов удачлив"
+e.stats["Third Trap: 66% chance for Damage with Hits to be Lucky"]="Третья ловушка — с вероятностью 66% урон от ударов удачлив"
+e.stats["Traps Triggered by breaking Stealth grant bonuses to the skills they Trigger based on order Triggered:"]="Ловушки, сработавшие при выходе из скрытности, дают бонусы вызываемым ими умениям в порядке срабатывания"
+end
+do local e=current.nodes[36499] or {}; current.nodes[36499]=e; e.en="Trap Damage"; e.name="Урон ловушками"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["12% increased Trap Damage"]="12% увеличение урона от ловушек"
+end
+do local e=current.nodes[59154] or {}; current.nodes[59154]=e; e.en="Elemental Damage"; e.name="Урон от стихий"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["10% increased Elemental Damage"]="10% увеличение урона от стихий"
+end
+do local e=current.nodes[21560] or {}; current.nodes[21560]=e; e.en="Cold and Lightning Damage"; e.name="Урон от холода и молнии"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["10% increased Cold Damage"]="10% увеличение урона от холода"
+e.stats["10% increased Lightning Damage"]="10% увеличение урона от молнии"
+end
+do local e=current.nodes[58418] or {}; current.nodes[58418]=e; e.en="Expert Planning"; e.name="Экспертное планирование"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["Non-Instant Skills with Cooldowns have +1 Cooldown use"]="Немгновенные умения с перезарядкой получают +1 к числу использований до перезарядки"
+end
+do local e=current.nodes[11366] or {}; current.nodes[11366]=e; e.en="Volcanic Skin"; e.name="Вулканическая кожа"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["Gain 10% of Damage as Extra Fire Damage"]="Дарует 10% урона в виде дополнительного урона от огня"
+end
+do local e=current.nodes[53287] or {}; current.nodes[53287]=e; e.en="Engineering Enigma"; e.name="Инженерная энигма"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["Skills which Throw Traps have +1 Cooldown use"]="Умения, бросающие ловушки, получают +1 к числу использований до перезарядки"
+end
+do local e=current.nodes[57373] or {}; current.nodes[57373]=e; e.en="Flammability Magnitude and Ignite Magnitude"; e.name="Величина воспламеняемости и поджога"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["10% increased Ignite Magnitude"]="10% увеличение силы поджога"
+e.stats["30% increased Flammability Magnitude"]="30% увеличение силы Горючести"
+end
+do local e=current.nodes[16395] or {}; current.nodes[16395]=e; e.en="Harmony of Elements"; e.name="Гармония стихий"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["+1% to all Maximum Elemental Resistances"]="+1% ко всем максимальным сопротивлениям стихиям"
+e.stats["25% increased Exposure Effect"]="25% усиление эффекта восприимчивости"
+end
+do local e=current.nodes[55540] or {}; current.nodes[55540]=e; e.en="Trap Cooldown Recovery Rate"; e.name="Скорость перезарядки ловушек"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["10% increased Cooldown Recovery Rate for throwing Traps"]="10% повышение скорости перезарядки броска ловушек"
+end
+do local e=current.nodes[39696] or {}; current.nodes[39696]=e; e.en="Elemental Damage"; e.name="Урон от стихий"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["10% increased Elemental Damage"]="10% увеличение урона от стихий"
+end
+do local e=current.nodes[21486] or {}; current.nodes[21486]=e; e.en="Trap Damage"; e.name="Урон ловушками"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["12% increased Trap Damage"]="12% увеличение урона от ловушек"
+end
+do local e=current.nodes[35324] or {}; current.nodes[35324]=e; e.en="Burnout"; e.name="Выгорание"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["+1 to Level of all Fire Skills"]="+1 к уровню всех умений огня"
+end
+do local e=current.nodes[39192] or {}; current.nodes[39192]=e; e.en="Trap Damage"; e.name="Урон ловушками"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["12% increased Trap Damage"]="12% увеличение урона от ловушек"
+end
+do local e=current.nodes[39640] or {}; current.nodes[39640]=e; e.en="Shaper of Storms"; e.name="Несущая бурю"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["All Damage from Hits Contributes to Chill Magnitude"]="Весь урон от ударов влияет на силу охлаждения"
+end
+do local e=current.nodes[39716] or {}; current.nodes[39716]=e; e.en="Flammability Magnitude and Ignite Magnitude"; e.name="Величина воспламеняемости и поджога"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["10% increased Ignite Magnitude"]="10% увеличение силы поджога"
+e.stats["30% increased Flammability Magnitude"]="30% увеличение силы Горючести"
+end
+do local e=current.nodes[13515] or {}; current.nodes[13515]=e; e.en="Stormwalker"; e.name="Грозоход"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["5% reduced Movement Speed Penalty from using Lightning Skills while moving"]="5% уменьшение штрафа к скорости передвижения при использовании умений молнии в движении"
+end
+do local e=current.nodes[33964] or {}; current.nodes[33964]=e; e.en="Trap Detonation Time"; e.name="Время до взрыва ловушки"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["10% reduced Trap Detonation Time"]="10% сокращение времени до взрыва ловушки"
+end
+do local e=current.nodes[27417] or {}; current.nodes[27417]=e; e.en="Explosives Expert"; e.name="Специалист по взрывчатке"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["15% reduced Trap Detonation Time"]="15% сокращение времени до взрыва ловушки"
+e.stats["40% increased Critical Damage Bonus with Traps"]="40% увеличение бонуса к критическому урону ловушек"
+end
+do local e=current.nodes[17044] or {}; current.nodes[17044]=e; e.en="Cold and Lightning Damage"; e.name="Урон от холода и молнии"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["10% increased Cold Damage"]="10% увеличение урона от холода"
+e.stats["10% increased Lightning Damage"]="10% увеличение урона от молнии"
+end
+do local e=current.nodes[24655] or {}; current.nodes[24655]=e; e.en="Breath of Fire"; e.name="Огненное дыхание"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["15% increased Fire Damage"]="15% увеличение урона от огня"
+end
+do local e=current.nodes[25763] or {}; current.nodes[25763]=e; e.en="Fire Damage"; e.name="Урон от огня"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["12% increased Fire Damage"]="12% увеличение урона от огня"
+end
+do local e=current.nodes[4776] or {}; current.nodes[4776]=e; e.en="Lightning Penetration and Lightning Damage"; e.name="Пробивание сопротивления молнии и урон от молнии"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["8% increased Lightning Damage"]="8% увеличение урона от молнии"
+e.stats["Damage Penetrates 6% Lightning Resistance"]="Урон пробивает 6% сопротивления молнии"
+end
+do local e=current.nodes[19125] or {}; current.nodes[19125]=e; e.en="Potent Incantation"; e.name="Могучее заклинание"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["25% increased Mana Cost Efficiency while on Low Mana"]="25% увеличение эффективности расхода ресурсов при малом количестве маны"
+e.stats["25% increased Spell Damage"]="25% увеличение урона от чар"
+end
+do local e=current.nodes[17057] or {}; current.nodes[17057]=e; e.en="Lightning Damage"; e.name="Урон от молнии"; e.stats=e.stats or {}; e.strictTree10=true
+e.stats["12% increased Lightning Damage"]="12% увеличение урона от молнии"
+end
 return current

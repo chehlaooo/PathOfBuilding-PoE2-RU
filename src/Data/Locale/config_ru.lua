@@ -1,5 +1,10 @@
 -- Russian interface catalog
 return {
+["Flask charges consumed for Bloodwell:"]="Потрачено зарядов для «Колодца крови»:",
+["Bloodwell grants 1% of Damage as Extra Physical Damage per 10 Flask charges consumed.\nIf not specified, the Flask is assumed to be used at maximum charges."]="«Колодец крови» даёт 1% урона в виде дополнительного физического урона за каждые 10 потраченных зарядов флакона.\nЕсли поле пустое, расчёт использует максимум зарядов флакона.",
+["Used a Mana Flask in past 8 Seconds?"]="Использовали флакон ^x7070FFманы ^7за последние 8 секунд?",
+["Having a Mana flask active also counts as having used one in the past 8 seconds."]="Активный флакон маны также считается использованным за последние 8 секунд.",
+
 	["Soul Eater grants 1% increased Attack, Cast and Warcry Speed per stack. Base maximum: 45 stacks."] = "Пожиратель душ даёт 1% повышение скорости атак, сотворения чар и боевых кличей за каждый заряд. Базовый максимум — 45 зарядов.",
 	["# Carrion Golem = # Chaos Golem:"] = "Число големов трупов равно числу големов хаоса:",
 	["# Chaos Golem = # Stone Golem:"] = "Число големов хаоса равно числу каменных големов:",

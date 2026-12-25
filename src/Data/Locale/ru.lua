@@ -1,5 +1,8 @@
 -- Russian interface catalog
 return {
+["Min Runic Ward:"]="Мин. рун. барьер:",
+["Minimum Runic Ward on the item, including local modifiers and maximum quality."]="Минимум рунического барьера на предмете с учётом локальных свойств и максимального качества.",
+
 ["Quest"]="Задание",
 ["Interlude 2: Kima"]="Интерлюдия 2: Кима",
 ["Gem Quality"]="Качество камня",

@@ -1,27 +1,29 @@
 {
-  "tag": "v0.27.0-ru.1-beta.4",
-  "ruVersion": "0.27.0-ru.1-beta.4",
-  "pobVersion": "0.27.0",
+  "tag": "v0.28.0-ru.1-beta.6",
+  "ruVersion": "0.28.0-ru.1-beta.6",
+  "pobVersion": "0.28.0",
   "gameVersion": "1.0",
   "steamBuildId": 27464856,
   "upstream": "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2",
-  "upstreamCommit": "fe64d19f40608af7595d4a737441c7651aa33e2f",
+  "upstreamCommit": "e149e23ace8f0af29a50b385d0703c28b3b74701",
   "gameDataSources": {
     "russianGameSnapshot": "27464856 selected DAT/CSD + inherited beta 2",
-    "upstream027": "fe64d19f40608af7595d4a737441c7651aa33e2f"
+    "upstream027": "fe64d19f40608af7595d4a737441c7651aa33e2f",
+    "devAfter027": "e4c49200f27521d0cae3dc64c299f3cbd78efde8",
+    "upstream028": "e149e23ace8f0af29a50b385d0703c28b3b74701"
   },
   "repository": "chehlaooo/PathOfBuilding-PoE2-RU",
   "prerelease": true,
-  "buildDate": "2026-12-20",
+  "buildDate": "2026-12-25",
   "fontSha256": "21c15363eb66c733130b42450c5ec8b21396aa60d10f18017a03fa6d2618fdf9",
-  "archiveRoot": "PoB2-RU-0.27.0-ru.1-beta.4",
-  "archiveName": "PoB2-RU-0.27.0-ru.1-beta.4-Windows.zip",
+  "archiveRoot": "PoB2-RU-0.28.0-ru.1-beta.6",
+  "archiveName": "PoB2-RU-0.28.0-ru.1-beta.6-Windows.zip",
   "limitations": [
     "Community RU prerelease. Some inherited translations and English fallbacks.",
     "Not all effects and builds verified in game."
   ],
   "weaponSets": 2,
-  "upstreamRelease": "v0.27.0",
+  "upstreamRelease": "v0.28.0",
   "updaterProtocol": {
     "schema": 1,
     "mode": "file-delta-in-place",
@@ -31,5 +33,5 @@
     "legacyBootstrap": "full ZIP required once from old updater",
     "nonmatchingBaseVersion": "automatic full archive in sibling folder; same-tag modified files fail safely"
   },
-  "gamePatch": "1.0.0c"
+  "gamePatch": "1.0.1 (upstream tree)"
 }

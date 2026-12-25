@@ -24,6 +24,8 @@ for itemType, file in pairs({
 	["Weapon"] = "icon_weapon",
 	["Wand"] = "icon_weapon",
 	["Sceptre"] = "icon_weapon",
+	["Staff"] = "icon_weapon",
+	["Quarterstaff"] = "icon_weapon",
 	["Bow"] = "icon_bow",
 	["Quiver"] = "icon_quiver",
 	["Shield"] = "icon_shield",
@@ -2295,7 +2297,7 @@ function ItemsTabClass:UpdateDisplayItemVariantControls()
 			local selectedIndex
 			for _, variantId in ipairs(availableOptions) do
 				t_insert(list, {
-					label = item.variantList[variantId],
+					label = UILocale.jewel211(item.variantList[variantId]),
 					variantId = variantId,
 				})
 				if item.variantGroupSelections[groupId] == variantId then
@@ -2528,22 +2530,39 @@ function ItemsTabClass:GetValidRunesForItem(item)
 	local soulCoreTypes = item.socketedSoulCoreTypes
 	local uniqueItem = item.rarity == "UNIQUE" or item.rarity == "RELIC"
 	local jewellery = item.type == "Ring" or item.type == "Amulet" or item.type == "Belt"
+	local itemIsShield = item.base.tags and item.base.tags.shield
+	-- Rune names that already have a direct entry for this item's own type
+	local hasDirectEntry = { }
+	for _, rune in ipairs(runeModLines) do
+		if rune.slot == specificType then
+			hasDirectEntry[rune.name] = true
+		end
+	end
 	for _, rune in ipairs(runeModLines) do
 		if rune.slot == "None" then
 			t_insert(runes, rune)
-		elseif (rune.slot == baseType or rune.slot == specificType or (rune.type == "SoulCore" and soulCoreTypes[rune.slot])) and (not socketedItemType or rune.type == socketedItemType) and (not uniqueItem or rune.canSocketInUniqueItems) and (not jewellery or rune.canSocketInJewellery) then
-			local addedRune = addedRunes[rune.name]
-			if not addedRune then
-				addedRune = copyTable(rune, true)
-				addedRune.lines = { }
-				addedRune.modLines = { }
-				t_insert(runes, addedRune)
-				addedRunes[rune.name] = addedRune
+		else
+			local isDirectMatch = rune.slot == baseType or rune.slot == specificType
+			local isSoulCoreMatch = not isDirectMatch and rune.type == "SoulCore" and soulCoreTypes[rune.slot]
+			-- A shield base already gets its own shield-type entry (targe, buckler, etc.),
+			-- so the generic shield entry would be listed a second time
+			if isSoulCoreMatch and itemIsShield and rune.slot == "shield" and hasDirectEntry[rune.name] then
+				isSoulCoreMatch = false
 			end
-			addedRune.label = addedRune.label or rune.label
-			for index, line in ipairs(rune.lines) do
-				t_insert(addedRune.lines, line)
-				t_insert(addedRune.modLines, rune.modLines[index])
+			if (isDirectMatch or isSoulCoreMatch) and (not socketedItemType or rune.type == socketedItemType) and (not uniqueItem or rune.canSocketInUniqueItems) and (not jewellery or rune.canSocketInJewellery) then
+				local addedRune = addedRunes[rune.name]
+				if not addedRune then
+					addedRune = copyTable(rune, true)
+					addedRune.lines = { }
+					addedRune.modLines = { }
+					t_insert(runes, addedRune)
+					addedRunes[rune.name] = addedRune
+				end
+				addedRune.label = addedRune.label or rune.label
+				for index, line in ipairs(rune.lines) do
+					t_insert(addedRune.lines, line)
+					t_insert(addedRune.modLines, rune.modLines[index])
+				end
 			end
 		end
 	end
@@ -2847,7 +2866,7 @@ end
 
 -- Returns the slot icon matching the item's type, if there is one
 function ItemsTabClass:GetItemIcon(item)
-	return itemTypeIcons[item.type] or (item.base and item.base.weapon and itemTypeIcons["Weapon"])
+	return itemTypeIcons[item.type] or (item.base and item.base.weapon and itemTypeIcons["Weapon"] or (item.base and item.base.tags.shield and itemTypeIcons["Shield"]))
 end
 
 -- Returns the first slot in which the given item is equipped
@@ -2940,10 +2959,12 @@ function ItemsTabClass:IsItemValidForSlot(item, slotName, itemSet, flagState)
 			return not item.clusterJewel or item.clusterJewel.sizeIndex <= node.expansionJewel.size
 		end
 	elseif item.type == "Flask" and slotType == "Flask" then
-		if item.baseName:match("Life Flask") and slotName:match("Flask 1") then
+		local flaskType = item.base.subType
+		if (flaskType == "Life" and slotName:match("Flask 1")) or (flaskType == "Mana" and slotName:match("Flask 2")) then
 			return true
-		elseif item.baseName:match("Mana Flask") and slotName:match("Flask 2") then
-			return true
+		elseif (flaskType == "Life" and slotName:match("Flask 2")) or (flaskType == "Mana" and slotName:match("Flask 1")) then
+			local belt = self.items[itemSet.Belt.selItemId]
+			return belt and belt.baseModList:Flag(nil, "LifeManaFlaskAnySlot")
 		end
 	elseif item.base.subType == "Transcendent Arm" and slotType == "Arm" then
 		return true
@@ -2983,7 +3004,7 @@ function ItemsTabClass:IsItemValidForSlot(item, slotName, itemSet, flagState)
 		elseif weapon1Base.type == "Staff" and instrumentsOfPower then
 			return item.type == "Focus"
 		elseif weapon1Base == "Unarmed" or weapon1Base.tags.onehand or (giantsBlood and (weapon1Base.tags.axe or weapon1Base.tags.mace or weapon1Base.tags.sword)) then
-			return item.type == "Shield" or item.type == "Focus" or item.type == "Sceptre"
+			return item.type == "Targe" or item.type == "Buckler" or item.type == "Crest Shield" or item.type == "Tower Shield" or item.type == "Focus" or item.type == "Sceptre"
 					or (item.base.tags.one_hand_weapon and weapon1Base.type ~= "Wand" and weapon1Base.type ~= "Sceptre" and item.type ~= "Spear")
 					or (giantsBlood and (item.base.tags.axe or item.base.tags.mace or item.base.tags.sword))
 		end
@@ -3079,6 +3100,9 @@ function ItemsTabClass:CraftItem()
 				end
 				item.itemSocketCount = #item.sockets
 			end
+		end
+		if base.base.jewelSocketLimit then
+			item.jewelSocketCount = base.base.jewelSocketLimit
 		end
 		local raritySel = controls.rarity.selIndex
 		if base.base.flask
@@ -3764,7 +3788,7 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 				return modA.level > modB.level
 			end)
 		elseif sourceId == "ESSENCE" then
-			local itemType = (self.displayItem.type == "Staff" and self.displayItem.base.subType) or self.displayItem.type
+			local itemType = self.displayItem.type
 			for _, essence in pairs(self.build.data.essences) do
 				local modId = essence.mods[itemType]
 				if modId then
@@ -4449,12 +4473,12 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 					if affinity then
 						local mainEnv = self.build.calcsTab and self.build.calcsTab.mainEnv
 						local itemCount = mainEnv and mainEnv.modDB:GetMultiplier("AffinityItem"..affinity.tag) or 0
-						tooltip:AddLine(fontSizeSmall, s_format("^x7F7F7FPer Equipped Item with a %s modifier (%d):", affinity.tag:gsub("_", " "):gsub("^%l", string.upper), itemCount), "FONTIN SC")
+						tooltip:AddLine(fontSizeSmall, UILocale.language=="ru" and s_format("^x7F7F7FПредметов со свойством «%s» надето: %d", ({attack="Атака", evasion="Уклонение"})[affinity.tag] or affinity.tag, itemCount) or s_format("^x7F7F7FPer Equipped Item with a %s modifier (%d):", affinity.tag:gsub("_", " "):gsub("^%l", string.upper), itemCount), "FONTIN SC")
 						for i, affinityLine in ipairs(affinity) do
 							if affinityLine ~= "" then
 								local _, extra = modLib.parseMod(affinityLine)
 								local color = (extra and colorCodes.UNSUPPORTED) or (i <= itemCount and colorCodes.MAGIC) or "^x7F7F7F"
-								tooltip:AddLine(fontSizeSmall, color..i..": "..affinityLine, "FONTIN SC")
+								tooltip:AddLine(fontSizeSmall, color..i..": "..UILocale.jewel211(affinityLine), "FONTIN SC")
 							end
 						end
 					end

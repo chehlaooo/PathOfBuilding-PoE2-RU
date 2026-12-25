@@ -398,7 +398,12 @@ local function compoundItemModifier(text, direction)
 	end
 end
 
+local jewel211={["Lesser Elusion Affinity"]="Малое родство с уклонением",["Moderate Enhancement Affinity"]="Среднее родство с усилением",["12% increased Evasion Rating"]="Уклонение увеличено на 12%",["+100 to Evasion Rating"]="+100 к уклонению",["Gain Deflection Rating equal to 12% of Evasion Rating"]="Даёт отклонение урона в размере 12% от уклонения",["14% increased Attack Damage"]="Урон от атак увеличен на 14%",["+0.1 metres to Melee Strike Range"]="+0,1 м к дальности ударов ближнего боя",["4% increased Attack Speed"]="Скорость атаки повышена на 4%",["+0.2 metres to Melee Strike Range"]="+0,2 м к дальности ударов ближнего боя",["Strikes deal Splash Damage"]="Удары наносят урон по площади",["Grants Lesser Elusion Affinity"]="Дарует малое родство с уклонением",["Grants Moderate Enhancement Affinity"]="Дарует среднее родство с усилением"}
+function ui.jewel211(text)
+ return ui.language=="ru" and jewel211[text] or text
+end
 function ui.itemModifier(text, modifier, item)
+ if ui.language=="ru" and jewel211[text] and text:match("^Grants ") then return jewel211[text] end
 	if ui.language ~= "ru" then return text end
 	if item and item.title and (item.rarity == "UNIQUE" or item.rarity == "RELIC") then
 		local reviewed = translateItemModifier(text, "reviewedItems", item.title)
