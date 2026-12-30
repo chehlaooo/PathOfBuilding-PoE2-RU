@@ -603,21 +603,64 @@ function M.newPlainNumericEdit(anchor, rect, init, prompt, limit, integer, chang
 end
 
 
----@param str string String which will be encoded
----@return string? result The given string, gzipped and then Base64URL encoded
-function M.B64GzipEncode(str)
-	local b64 = require("base64")
-	local deflated = Deflate(str, true)
-	if not deflated then return end
-	return b64.encode(deflated):gsub("%+", "-"):gsub("/", "_")
+-- Some portable SimpleGraphic builds ignore Deflate's gzip flag. Use the
+-- packaged zlib for trade links only. Keep legacy zlib links readable.
+local tradeZlib
+local function tradeCodec(input, encode)
+	if type(input) ~= "string" or #input > 1048576 then return end
+	local ffi = require("ffi")
+	if not tradeZlib then
+		if not pcall(ffi.typeof, "pob_trade_stream") then
+			ffi.cdef[[
+				typedef struct {
+					const unsigned char *next_in; unsigned int avail_in; unsigned long total_in;
+					unsigned char *next_out; unsigned int avail_out; unsigned long total_out;
+					const char *msg; void *state; void *zalloc; void *zfree; void *opaque;
+					int data_type; unsigned long adler; unsigned long reserved;
+				} pob_trade_stream;
+				const char *zlibVersion(void);
+				int deflateInit2_(pob_trade_stream *,int,int,int,int,int,const char *,int);
+				int inflateInit2_(pob_trade_stream *,int,const char *,int);
+				int deflate(pob_trade_stream *,int);
+				int inflate(pob_trade_stream *,int);
+				int deflateEnd(pob_trade_stream *);
+				int inflateEnd(pob_trade_stream *);
+			]]
+		end
+		tradeZlib = ffi.load(GetRuntimePath() .. "/zlib1.dll")
+	end
+	local lib = tradeZlib
+	local stream = ffi.new("pob_trade_stream[1]")
+	local size = ffi.sizeof("pob_trade_stream")
+	local limit = encode and (#input * 2 + 128) or 1048576
+	local out = ffi.new("unsigned char[?]", limit)
+	stream[0].next_in, stream[0].avail_in = input, #input
+	stream[0].next_out, stream[0].avail_out = out, limit
+	local status
+	if encode then
+		-- 15 window bits + 16 = gzip. Finish in one call.
+		if lib.deflateInit2_(stream, 6, 8, 31, 8, 0, lib.zlibVersion(), size) ~= 0 then return end
+		status = lib.deflate(stream, 4)
+		lib.deflateEnd(stream)
+	else
+		-- 15 + 32 accepts gzip and zlib and verifies their checksums.
+		if lib.inflateInit2_(stream, 47, lib.zlibVersion(), size) ~= 0 then return end
+		status = lib.inflate(stream, 4)
+		lib.inflateEnd(stream)
+	end
+	if status ~= 1 or tonumber(stream[0].total_in) ~= #input then return end
+	return ffi.string(out, tonumber(stream[0].total_out))
 end
 
----@param str string String which will be decoded
----@return string? result The given string, Base64URL decoded and the ungzipped
-function M.B64GzipDecode(str)
-	local b64 = require("base64")
-	local data = b64.decode(str:gsub("%-", "+"):gsub("_", "/"))
+function M.B64GzipEncode(str)
+	local data = tradeCodec(str, true)
 	if not data then return end
-	return Inflate(data)
+	return (require("base64").encode(data):gsub("%+", "-"):gsub("/", "_"):gsub("=+$", ""))
+end
+
+function M.B64GzipDecode(str)
+	if type(str) ~= "string" or #str > 131072 or not str:match("^[%w%+/%-_]+=*$") then return end
+	local data = require("base64").decode(str:gsub("%-", "+"):gsub("_", "/"))
+	if data then return tradeCodec(data, false) end
 end
 return M

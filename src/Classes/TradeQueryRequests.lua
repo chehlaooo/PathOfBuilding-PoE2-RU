@@ -481,7 +481,7 @@ function TradeQueryRequestsClass:SearchWithURL(url, callback)
 	if #paths == 3 then
 		realm = paths[1]
 	end
-	league = paths[#paths-1]
+	league = paths[#paths-1]:gsub("%%(%x%x)", function(hex) return string.char(tonumber(hex, 16)) end)
 	queryId = paths[#paths]
 	local json = tradeHelpers.B64GzipDecode(queryId)
 	if not json then

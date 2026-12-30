@@ -1,6 +1,6 @@
 {
-  "tag": "v0.28.0-ru.1-beta.7",
-  "ruVersion": "0.28.0-ru.1-beta.7",
+  "tag": "v0.28.0-ru.2-beta.7",
+  "ruVersion": "0.28.0-ru.2-beta.7",
   "pobVersion": "0.28.0",
   "gameVersion": "1.0",
   "steamBuildId": 27464856,
@@ -17,8 +17,8 @@
   "prerelease": true,
   "buildDate": "2026-12-30",
   "fontSha256": "21c15363eb66c733130b42450c5ec8b21396aa60d10f18017a03fa6d2618fdf9",
-  "archiveRoot": "PoB2-RU-0.28.0-ru.1-beta.7",
-  "archiveName": "PoB2-RU-0.28.0-ru.1-beta.7-Windows.zip",
+  "archiveRoot": "PoB2-RU-0.28.0-ru.2-beta.7",
+  "archiveName": "PoB2-RU-0.28.0-ru.2-beta.7-Windows.zip",
   "limitations": [
     "Community RU prerelease. Some inherited translations and English fallbacks.",
     "Not all effects and builds verified in game."

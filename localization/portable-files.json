@@ -862,7 +862,7 @@
   {
     "path": "Classes/TradeHelpers.lua",
     "source": "src/Classes/TradeHelpers.lua",
-    "sha256": "d41c2d43c81a4ff20326c8b1191792f32ac9a5f7f59554c312e7d61eef588d22"
+    "sha256": "a030e10b90ef4263b067daeed85664c4225116d864f3b129ec5ae03c5c671a12"
   },
   {
     "path": "Classes/TradeQuery.lua",
@@ -882,7 +882,7 @@
   {
     "path": "Classes/TradeQueryRequests.lua",
     "source": "src/Classes/TradeQueryRequests.lua",
-    "sha256": "2f84787367e3d8e9e165260d0060b12b1eea8cef1a375e48d15d7ba140d97b35"
+    "sha256": "9955f156b58753bbea78d6990e5529e0030f11fc4ebb0aaa4f574850a237bec0"
   },
   {
     "path": "Classes/TradeStatWeightMultiplierListControl.lua",
@@ -7677,7 +7677,7 @@
   {
     "path": "Modules/Main.lua",
     "source": "src/Modules/Main.lua",
-    "sha256": "8cb9a74309e82a7b6c02460868cf43e5778d3e25ebc487588ddee4d18c103020"
+    "sha256": "cf62bb16de13165ce42965b3b232023fa953f306dad5d89f4afd4239ca346a9c"
   },
   {
     "path": "Modules/ModParser.lua",
@@ -7732,12 +7732,12 @@
   {
     "path": "README.md",
     "source": "localization/portable/README.md",
-    "sha256": "271a97cfe38ec49dcb9b1979492c5060cac8a8775dfcc096b8dc950244f26e53"
+    "sha256": "0f77d4d66b7897090d0e2bee6d4f32d3b49eeee1dc81cb803d6818932fbc70c3"
   },
   {
     "path": "RU-VERSION.json",
     "source": "localization/release.json",
-    "sha256": "628c7dbf34e6e320aa1a823f203aab82857c825873d4933f3bc3d2618f9988a9"
+    "sha256": "9ab172e6109d12c0fc64e15de11c5646c953425a5a8f7659e522f55ebd5b3115"
   },
   {
     "path": "SOURCE-PROVENANCE.md",
