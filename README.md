@@ -1,4 +1,4 @@
-[Скачать Windows ZIP](https://github.com/chehlaooo/PathOfBuilding-PoE2-RU/releases/download/v0.28.0-ru.1-beta.6/PoB2-RU-0.28.0-ru.1-beta.6-Windows.zip) · [Описание выпуска](https://github.com/chehlaooo/PathOfBuilding-PoE2-RU/releases/tag/v0.28.0-ru.1-beta.6)
+[Скачать Windows ZIP](https://github.com/chehlaooo/PathOfBuilding-PoE2-RU/releases/download/v0.28.0-ru.1-beta.7/PoB2-RU-0.28.0-ru.1-beta.7-Windows.zip) · [Описание выпуска](https://github.com/chehlaooo/PathOfBuilding-PoE2-RU/releases/tag/v0.28.0-ru.1-beta.7)
 
 ## Русская PoB 0.28.0 RU beta 6 для Path of Exile 2
 

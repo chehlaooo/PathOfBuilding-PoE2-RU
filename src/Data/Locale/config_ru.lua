@@ -1,11 +1,11 @@
 -- Russian interface catalog
 return {
+["Eat the Souls of enemies that die in your Presence.\n\nEach Soul grants 1% increased Skill Speed. You can have up to 50 eaten Souls, and lose a Soul every 0.5 seconds if you have not eaten one in the past 4 seconds."]="Вы поглощаете души врагов, погибающих в вашем присутствии.\n\nКаждая душа повышает скорость умений на 1%. Максимум — 50 душ. Если за последние 4 секунды вы не поглотили ни одной души, вы теряете по одной душе каждые 0,5 секунды.",
 ["Flask charges consumed for Bloodwell:"]="Потрачено зарядов для «Колодца крови»:",
 ["Bloodwell grants 1% of Damage as Extra Physical Damage per 10 Flask charges consumed.\nIf not specified, the Flask is assumed to be used at maximum charges."]="«Колодец крови» даёт 1% урона в виде дополнительного физического урона за каждые 10 потраченных зарядов флакона.\nЕсли поле пустое, расчёт использует максимум зарядов флакона.",
 ["Used a Mana Flask in past 8 Seconds?"]="Использовали флакон ^x7070FFманы ^7за последние 8 секунд?",
 ["Having a Mana flask active also counts as having used one in the past 8 seconds."]="Активный флакон маны также считается использованным за последние 8 секунд.",
 
-	["Soul Eater grants 1% increased Attack, Cast and Warcry Speed per stack. Base maximum: 45 stacks."] = "Пожиратель душ даёт 1% повышение скорости атак, сотворения чар и боевых кличей за каждый заряд. Базовый максимум — 45 зарядов.",
 	["# Carrion Golem = # Chaos Golem:"] = "Число големов трупов равно числу големов хаоса:",
 	["# Chaos Golem = # Stone Golem:"] = "Число големов хаоса равно числу каменных големов:",
 	["# Stone Golem = # Carrion Golem:"] = "Число каменных големов равно числу големов трупов:",
@@ -632,7 +632,6 @@ return {
 	["Small"] = "Малый",
 	["Some Skills, Items, Support Gems and other effects can Break Armour, which lowers a target's Armour by a specified amount.\nIf this brings the target's Armour value to 0, their Armour is Fully Broken for 12 seconds."] = "Некоторые умения, предметы, камни поддержки и эффекты понижают броню цели на определённое значение. Если броня падает до 0, она полностью разрушена в течение 12 сек.",
 	["Some skills and effects require a certain Combo count to use.\nCombo is built by successfully Striking Enemies."] = "Для ряда умений и эффектов требуется определённое число комбо. Комбо набираются при успешных ударах по противникам.",
-	["Soul Eater grants the following, up to a base of 45 stacks:\n\t5% increased Attack Speed\n\t5% increased Cast Speed\n\t1% increased character size per stack."] = "Пожиратель душ даёт за каждый эффект 5% повышение скорости атаки и сотворения чар, а также 1% увеличение размера персонажа. Базовый максимум 45 эффектов.",
 	["Source rate for Intuitive Link"] = "Частота срабатывания источника Интуитивной связи",
 	["Spawned a corpse Recently?"] = "Вы недавно создали труп?",
 	["Spawns 8-18 waves of balls depending on which fight and which ball phase, Cannot be Blocked, Dodged, or Suppressed"] = "Выпускает от 8 до 18 волн сфер в зависимости от версии боя и фазы. Урон нельзя блокировать, подавить или избежать уворотом.",

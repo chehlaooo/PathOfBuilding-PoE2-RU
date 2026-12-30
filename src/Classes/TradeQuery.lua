@@ -1311,7 +1311,7 @@ you can add them, copy the link here, and press "Price Item" to evaluate the ite
 	local clampItemIndex = function(index)
 		return m_min(m_max(index or 1, 1), self.sortedResultTbl[row_idx] and #self.sortedResultTbl[row_idx] or 1)
 	end
-	controls["changeButton" .. row_idx] = new("ButtonControl"):ButtonControl({ "LEFT", controls["name" .. row_idx], "LEFT" }, { 165 + 8, 0, 80, row_height }, "<< Search", function()
+	controls["changeButton" .. row_idx] = new("ButtonControl"):ButtonControl({ "LEFT", controls["name" .. row_idx], "LEFT" }, { 165 + 8, 0, 80, row_height }, UILocale.language == "ru" and "Назад" or "<< Search", function()
 		self:ResetResultRow(row_idx)
 	end)
 	controls["changeButton"..row_idx].shown = function() return self.resultTbl[row_idx] end
@@ -1415,8 +1415,9 @@ you can add them, copy the link here, and press "Price Item" to evaluate the ite
 				-- use trade sum to get the specific item. both min and max
 				-- weight on site uses floats but only shows integer in the api
 				-- e.g. weight of 172.3 shows up as 172 in the api
-				if exactQuery.query.stats[1].type == "weight" then
-					exactQuery.query.stats[1].value = { min = floor(itemResult.weight, 1) - 1, max = round(itemResult.weight, 1) + 1 }
+				local weight = tonumber(itemResult.weight)
+				if exactQuery.query.stats and exactQuery.query.stats[1] and exactQuery.query.stats[1].type == "weight" and weight then
+					exactQuery.query.stats[1].value = { min = floor(weight, 1) - 1, max = round(weight, 1) + 1 }
 				end
 				-- also apply trader name. this should make false positives
 				-- extremely unlikely. this doesn't seem to take up a filter slot
@@ -1427,7 +1428,7 @@ you can add them, copy the link here, and press "Price Item" to evaluate the ite
 
 				local exactQueryStr = dkjson.encode(exactQuery.query)
 
-				local encodedUrl = s_format("https://www.pathofexile.com/trade2/search/%s/%s", self.pbLeague, tradeHelpers.B64GzipEncode(exactQueryStr))
+				local encodedUrl = self.tradeQueryRequests:buildUrl(self.hostName .. "trade2/search", self.pbRealm, self.pbLeague, tradeHelpers.B64GzipEncode(exactQueryStr))
 
 				Copy(encodedUrl)
 				OpenURL(encodedUrl)
@@ -1438,7 +1439,7 @@ you can add them, copy the link here, and press "Price Item" to evaluate the ite
 		tooltip:Clear()
 		tooltip.center = true
 		local itemResult = self.itemIndexTbl[row_idx] and self.resultTbl[row_idx][self.itemIndexTbl[row_idx]]
-		local text = itemResult.whisper and "Copies the item purchase whisper to the clipboard" or
+		local text = itemResult.whisper and itemResult.priceType ~= "~b/o" and "Copies the item purchase whisper to the clipboard" or
 			"Opens the search page to show the item"
 		tooltip:AddLine(16, text)
 	end

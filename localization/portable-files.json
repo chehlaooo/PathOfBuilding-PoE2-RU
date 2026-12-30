@@ -527,7 +527,7 @@
   {
     "path": "Classes/CalcBreakdownControl.lua",
     "source": "src/Classes/CalcBreakdownControl.lua",
-    "sha256": "0707a01203c0acf9a2dd63fa87454cf39e427888504994e344615370cfbfc234"
+    "sha256": "36140172b692018a1731e8241d9efcad5eaeffe9d5a9968ebe4e097281395b27"
   },
   {
     "path": "Classes/CalcSectionControl.lua",
@@ -582,7 +582,7 @@
   {
     "path": "Classes/ConfigTab.lua",
     "source": "src/Classes/ConfigTab.lua",
-    "sha256": "2264a6f41599e910e5fee59f5ffcb204685119f5c771d71c6881bb80ffb0546f"
+    "sha256": "babc77f5e72842d93592d0f1a56dddaa7b6fd203338d9b31416f5845a89cf056"
   },
   {
     "path": "Classes/Control.lua",
@@ -637,7 +637,7 @@
   {
     "path": "Classes/ImportTab.lua",
     "source": "src/Classes/ImportTab.lua",
-    "sha256": "25b062e9258c39095248fe1eeedef5de6ad24c495fe8d71b475cf1f338f13715"
+    "sha256": "c12bc1dfcbe2af18c8d2be17a313cb0727f32c91a833f5ada8d20bd9605ce6ec"
   },
   {
     "path": "Classes/Item.lua",
@@ -732,7 +732,7 @@
   {
     "path": "Classes/PassiveSpec.lua",
     "source": "src/Classes/PassiveSpec.lua",
-    "sha256": "8aed2d6900319ff654b192d12c13d707c0e5494182c927dc40a713e1e174b577"
+    "sha256": "90fe836f378980aa620b23fd0c481eebc1e67344290aeb979c1310311273a008"
   },
   {
     "path": "Classes/PassiveSpecListControl.lua",
@@ -747,7 +747,7 @@
   {
     "path": "Classes/PassiveTreeView.lua",
     "source": "src/Classes/PassiveTreeView.lua",
-    "sha256": "b8eb72dc722d333e2bbfec41b20b3f39174de2a2963357ab5c6d159738af588c"
+    "sha256": "153148c37c803f2cc50f32427d184c43f1f6aeb4d58efc38471f760182a8805e"
   },
   {
     "path": "Classes/PathControl.lua",
@@ -867,7 +867,7 @@
   {
     "path": "Classes/TradeQuery.lua",
     "source": "src/Classes/TradeQuery.lua",
-    "sha256": "d71bcec79edd32558ab9c70ec03b7cb006ae48cf27eb75a5af0a5237d1f018aa"
+    "sha256": "12eb637aa4bf2a342f1e1fa0d6684b5e782b870885310c422ec7cc1f5700b00f"
   },
   {
     "path": "Classes/TradeQueryGenerator.lua",
@@ -1127,7 +1127,7 @@
   {
     "path": "Data/Gems.lua",
     "source": "src/Data/Gems.lua",
-    "sha256": "f69e409328e35729df8868402589f421502083cfee454390daeaa6179041efe4"
+    "sha256": "c482f6c14a22972e422be05fe4b0bbf05687463b46d63bc3b847bb66ef6f612f"
   },
   {
     "path": "Data/Global.lua",
@@ -1157,7 +1157,7 @@
   {
     "path": "Data/Locale/config_ru.lua",
     "source": "src/Data/Locale/config_ru.lua",
-    "sha256": "bd6d193c5287c8c1c87f0de2ca1f5cec937df9751486fde6828d1cd26f3cfade"
+    "sha256": "a13f4107bd243b5766555c90a2cf9dd55a94ac8a80a4568ddfdd1b691c35ea4d"
   },
   {
     "path": "Data/Locale/gem_stats_ru.lua",
@@ -1212,7 +1212,7 @@
   {
     "path": "Data/Locale/trade_ru.lua",
     "source": "src/Data/Locale/trade_ru.lua",
-    "sha256": "c3c46c6ab1040b52974464f4249704dc739714565eeddbe1a501264a41b2dd4f"
+    "sha256": "d9235ea591e196e86cb2340959a954398bb5cba3d764c389f96e29abe1115ef3"
   },
   {
     "path": "Data/Locale/tree_0_4_ru.lua",
@@ -1252,7 +1252,7 @@
   {
     "path": "Data/ModCache.lua",
     "source": "src/Data/ModCache.lua",
-    "sha256": "b3aeda70e2a9ed8310b7a5a191ea7323eceb82c5d14e5a82a471d095607e0a19"
+    "sha256": "9cb7253724576889b138205ce54eeefde3965daf356f4dd0cd79495c18a25dc7"
   },
   {
     "path": "Data/ModCharm.lua",
@@ -1272,7 +1272,7 @@
   {
     "path": "Data/ModIncursionLimb.lua",
     "source": "src/Data/ModIncursionLimb.lua",
-    "sha256": "1db95af27d44deff1407b020d77837bafa159245fff69a6a00947ac6e7ce69fa"
+    "sha256": "e5ad0e173291bac1695a02a668aa6b45f105b3a8bb51c0dd9eef5d9d4f1ed861"
   },
   {
     "path": "Data/ModItem.lua",
@@ -1332,12 +1332,12 @@
   {
     "path": "Data/RenamedBases_1_0.lua",
     "source": "src/Data/RenamedBases_1_0.lua",
-    "sha256": "147fad944cd6c73f0e9849740a55d9e94d8138e0971564e8e40cba7062c04baf"
+    "sha256": "79ffc788fc21b48cf5140cabf7d9ac8e635a680ea07321de45c7c71e94092f3e"
   },
   {
     "path": "Data/SkillStatMap.lua",
     "source": "src/Data/SkillStatMap.lua",
-    "sha256": "192b75666ff08148f66722801ed0e431d8ccb130af0f4060735cb3f95b57d8e9"
+    "sha256": "a40548b041e080afa742787180b913ecc3172b1512538a45742d63e4cef456de"
   },
   {
     "path": "Data/Skills/SkillAssets.lua",
@@ -1352,7 +1352,7 @@
   {
     "path": "Data/Skills/act_int.lua",
     "source": "src/Data/Skills/act_int.lua",
-    "sha256": "99a4613e1abf88dc78b3871c7a1f4a9fab6c7ab933488108a88d94141ffe56ee"
+    "sha256": "cc2360dbe848680d1367abfbf3d19ac215790ccf0a33b7ee30c61be57767c97f"
   },
   {
     "path": "Data/Skills/act_str.lua",
@@ -1397,12 +1397,12 @@
   {
     "path": "Data/Skills/other.lua",
     "source": "src/Data/Skills/other.lua",
-    "sha256": "7faed06db3d8c4f2981f25eec7c9587293608e06f291b63ced3980dca2bbeed9"
+    "sha256": "40b5e4ed37fdbfa696559a74a9b51772954d2190ab19d443d327ae8c160824cd"
   },
   {
     "path": "Data/Skills/spectre.lua",
     "source": "src/Data/Skills/spectre.lua",
-    "sha256": "740feeb9bba9df5ae10df50bd63c4a0be4ae38316d80494553117d7666595746"
+    "sha256": "4c808cb1bb3e3390825fdad93ad2123a7fff34664060e8538e7d78618bce7e6c"
   },
   {
     "path": "Data/Skills/sup_dex.lua",
@@ -1422,7 +1422,7 @@
   {
     "path": "Data/Spectres.lua",
     "source": "src/Data/Spectres.lua",
-    "sha256": "a631480458aa3a6965e18d64bf24b259250cbab0935f1f2a01e3a1b6920c39de"
+    "sha256": "ba5581326413f6ca30382246cca7269a9d6f49ed6d93ea3fc15f8ea04efef99b"
   },
   {
     "path": "Data/StatDescriptions/Specific_Skill_Stat_Descriptions/abyssal_living_bomb.lua",
@@ -7137,7 +7137,7 @@
   {
     "path": "Export/Scripts/minions.lua",
     "source": "src/Export/Scripts/minions.lua",
-    "sha256": "7cf470feffae09065987e4875cf47f1e64ad9fcb2e7311a144c876326ea4ce8d"
+    "sha256": "03c51361ec0434f3f3266f0e8e88cd5b2af52f355c08a8ccb3364127ad78c78a"
   },
   {
     "path": "Export/Scripts/miscdata.lua",
@@ -7152,7 +7152,7 @@
   {
     "path": "Export/Scripts/mods.lua",
     "source": "src/Export/Scripts/mods.lua",
-    "sha256": "549dcd08a163e886ad27caef836dff92b61d5e8709ff564e7e10a84004f720ba"
+    "sha256": "b0a6307fc5010db75a04a04c40f7c7fa199eb12a3e3638090cc53a895422142d"
   },
   {
     "path": "Export/Scripts/pantheons.lua",
@@ -7232,7 +7232,7 @@
   {
     "path": "Export/Skills/act_int.txt",
     "source": "src/Export/Skills/act_int.txt",
-    "sha256": "8a2201a8b6084638c09b1e3bc81be3ac656c95ba6725275f9b15d3203b270cbe"
+    "sha256": "7a1a737b4c0569b7afbc37d6ecc73475a92b911922e2f7172de06459aa7caddc"
   },
   {
     "path": "Export/Skills/act_str.txt",
@@ -7252,12 +7252,12 @@
   {
     "path": "Export/Skills/other.txt",
     "source": "src/Export/Skills/other.txt",
-    "sha256": "6d11e4478c31c712c18cefde5f2dd49a5f76a37f63db3db9345f53c5b4f42551"
+    "sha256": "a7ca4d56f9295be9524c26237b7329ae8078861ab83d767f693d89f0c255e4e0"
   },
   {
     "path": "Export/Skills/spectre.txt",
     "source": "src/Export/Skills/spectre.txt",
-    "sha256": "3c77742d3a3216448878125a87a503c56e313ab567878a3586bcf95feceba287"
+    "sha256": "29a22c4042dd3fa14dc98ee167756f9f66eff4daa5f41cc1c42c91bf96567f65"
   },
   {
     "path": "Export/Skills/sup_dex.txt",
@@ -7572,7 +7572,7 @@
   {
     "path": "Modules/CalcActiveSkill.lua",
     "source": "src/Modules/CalcActiveSkill.lua",
-    "sha256": "23b60380c4272f49cc4ab69a800dc310758bf5987f77f11eb19b271153cc71fa"
+    "sha256": "bef63f2a3d027dddd971ffae6aa48d7810dd1c74f9656fb5fa36121b2ec165a5"
   },
   {
     "path": "Modules/CalcBase.lua",
@@ -7587,7 +7587,7 @@
   {
     "path": "Modules/CalcDefence.lua",
     "source": "src/Modules/CalcDefence.lua",
-    "sha256": "c5c374b78d2229682ef114e4d45e8b315567eaa3a955555c6e07802ff2140b10"
+    "sha256": "d8bf847c6c18f4d11e2ea6378ed8137fc03218a790602096f9aff9823541a8b1"
   },
   {
     "path": "Modules/CalcFormat.lua",
@@ -7597,12 +7597,12 @@
   {
     "path": "Modules/CalcOffence.lua",
     "source": "src/Modules/CalcOffence.lua",
-    "sha256": "7aeb2847f659f4ff40073af28684c03a8f1129ec9daa8047274f3c16c7077f92"
+    "sha256": "f408d6347bb36e1e21d909e76f17d468c8cfeb16d7eecb7a6027bd6b9f6d968d"
   },
   {
     "path": "Modules/CalcPerform.lua",
     "source": "src/Modules/CalcPerform.lua",
-    "sha256": "c20d6b8b8d4041b93ee2a70abdb103264d8ae0287b60bd69488caaa3913ae6c1"
+    "sha256": "4be06f0fe79be03a27bebd71dd5f5dee1a6b2e97f93e717592033bd0fcb585e1"
   },
   {
     "path": "Modules/CalcSections.lua",
@@ -7612,7 +7612,7 @@
   {
     "path": "Modules/CalcSetup.lua",
     "source": "src/Modules/CalcSetup.lua",
-    "sha256": "ff29cd1f39d37deb62309067d68d0caffe0a314213b8529e0d3df5f5c407628f"
+    "sha256": "75ec39dde62cee105a0618f11f8a39b7c69470cd34cca7d96b5bc4c0dc67ee2c"
   },
   {
     "path": "Modules/CalcTools.lua",
@@ -7647,12 +7647,12 @@
   {
     "path": "Modules/ConfigOptions.lua",
     "source": "src/Modules/ConfigOptions.lua",
-    "sha256": "fb594b0a659b6cde09f578250980cf0240dd663a8dc9ca5867ffe8eee184ff52"
+    "sha256": "063f8c1246f88b9d5c017ee043adfe2e2fecf52789e640841ae9cae0d9bca044"
   },
   {
     "path": "Modules/Data.lua",
     "source": "src/Modules/Data.lua",
-    "sha256": "df7400f52152999a90613f13372fd75959428767af781335647bc8e2a3f7f306"
+    "sha256": "a685bc73af801d1ab294431545237c61907d1f032cff78942c3f3d26dce07ea4"
   },
   {
     "path": "Modules/DataLegionLookUpTableHelper.lua",
@@ -7677,12 +7677,12 @@
   {
     "path": "Modules/Main.lua",
     "source": "src/Modules/Main.lua",
-    "sha256": "fe72d63d98abe6fdce05d1e56afca0ea4f48e8ddc54746cb69e31d69a3733566"
+    "sha256": "8cb9a74309e82a7b6c02460868cf43e5778d3e25ebc487588ddee4d18c103020"
   },
   {
     "path": "Modules/ModParser.lua",
     "source": "src/Modules/ModParser.lua",
-    "sha256": "18e66121fba5479ee466cc08e0a86239dafe305d424bf8c8216fd35570311b99"
+    "sha256": "4e617d1bf322bd7ee0c28fc50d15140fd0096a4334aa6a0b750f9717891eb7f0"
   },
   {
     "path": "Modules/ModTools.lua",
@@ -7707,7 +7707,7 @@
   {
     "path": "Modules/UILocale.lua",
     "source": "src/Modules/UILocale.lua",
-    "sha256": "d8b2c2c765e75721f2cd969e6bdbb2b686dfc1564a45cd0fe7662b286831d3a5"
+    "sha256": "b269c175a8d75cbb9352838645d10cea960daf9a2aa64ed871d093e7392f6530"
   },
   {
     "path": "Modules/Utils.lua",
@@ -7737,7 +7737,7 @@
   {
     "path": "RU-VERSION.json",
     "source": "localization/release.json",
-    "sha256": "9d9f476d7ebf980448e95cc6acaaebf2559c69bc244db3942291579d1a6c8530"
+    "sha256": "628c7dbf34e6e320aa1a823f203aab82857c825873d4933f3bc3d2618f9988a9"
   },
   {
     "path": "SOURCE-PROVENANCE.md",

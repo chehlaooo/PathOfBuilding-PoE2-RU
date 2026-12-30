@@ -247,7 +247,7 @@ function calcs.doActorLifeManaSpiritReservation(actor)
 				end
 			end
 			-- No way to match through skill types as they are all generic.
-			if activeSkill.activeEffect.srcInstance.nameSpec == "Enduring Legacy" and activeSkill.activeEffect.srcInstance.supportEffect and activeSkill.activeEffect.srcInstance.supportEffect.isSupporting then
+			if activeSkill.activeEffect.srcInstance?.nameSpec == "Enduring Legacy" and activeSkill.activeEffect.srcInstance.supportEffect and activeSkill.activeEffect.srcInstance.supportEffect.isSupporting then
 				local instances = 0
 				for _ in pairs(activeSkill.activeEffect.srcInstance.supportEffect.isSupporting) do
 					instances = instances + 1
@@ -1531,8 +1531,9 @@ function calcs.defence(env, actor)
 
 		local enemyAccuracy = round(calcLib.val(enemyDB, "Accuracy"))
 		if modDB:Flag(nil, "EnemyAccuracyDistancePenalty") then
-			local enemyDistance = m_max(m_min(modDB:Sum("BASE", nil, "Multiplier:enemyDistance"), 120), 20)
-			local accuracyPenalty = 1 - ((enemyDistance - 20) / 100) * (1 - 0.1)
+			local falloffStart, falloffEnd = data.misc.AccuracyFalloffStart, data.misc.AccuracyFalloffEnd
+			local enemyDistance = m_max(m_min(modDB:Sum("BASE", nil, "Multiplier:enemyDistance"), falloffEnd), falloffStart)
+			local accuracyPenalty = 1 - (enemyDistance - falloffStart) / (falloffEnd - falloffStart) * data.misc.MaxAccuracyRangePenalty / 100
 			enemyAccuracy = m_floor(enemyAccuracy * accuracyPenalty)
 		end
 

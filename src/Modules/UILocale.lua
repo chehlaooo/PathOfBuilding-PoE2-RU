@@ -195,6 +195,9 @@ function ui.fitTradeTotal(control, maxWidth)
 end
 
 function ui.tradeActionLabel(action, price)
+	if ui.language == "ru" and action == "Search" then
+		return "Открыть на сайте"
+	end
 	local text = price and ui.format(action .. " for %s", price) or ui.translate(action)
 	if ui.language == "ru" and ui.measureRaw(16, "VAR", text) > 141 then return ui.translate(action) end
 	return text

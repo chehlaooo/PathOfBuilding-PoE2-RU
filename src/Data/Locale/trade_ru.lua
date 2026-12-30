@@ -105,7 +105,7 @@ return {
 	["Notable Passive Skills in Radius also grant Charms gain # charge per Second"] = "Значимые пассивные умения в радиусе также даруют Обереги получают зарядов в секунду: #",
 	["Notable Passive Skills in Radius also grant Hits have #% increased Critical Hit Chance against you"] = "Значимые пассивные умения в радиусе также даруют #% увеличение шанса критического удара ударами по вам",
 	["Note that even if you are authenticated, you can click this button again to show the search link."] = "Повторное нажатие показывает ссылку на поиск, в том числе после авторизации.",
-	["Opens the search page to show the item"] = "Открывает страницу поиска с этим предметом.",
+	["Opens the search page to show the item"] = "Открывает поиск на сайте торговли с фильтром по продавцу и копирует ссылку.",
 	["Orb of Alchemy"] = "Сфера алхимии",
 	["Orb of Annulment"] = "Сфера отмены",
 	["Orb of Augmentation"] = "Сфера усиления",
